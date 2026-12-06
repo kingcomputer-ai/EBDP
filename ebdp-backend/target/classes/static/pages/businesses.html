@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Businesses | EBDP Debre Birhan</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Blue Accent Bar -->
+  <div class="ebdp-top-bar"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light navbar-ebdp sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="../index.html">
+        <img src="../images/logo.png" alt="EBDP Logo" height="40" class="rounded-2 me-2 shadow-sm" onerror="this.onerror=null;this.src='../images/logo.svg'">
+        <span>EBDP <span class="brand-badge">Debre Birhan</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="businesses.html">Browse Businesses</a></li>
+        </ul>
+        <ul class="navbar-nav ms-auto align-items-lg-center" id="navbar-auth-section">
+          <!-- Populated by auth.js -->
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header-blue py-4 shadow-sm">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h2 class="fw-bold mb-1">Debre Birhan Business Directory</h2>
+          <p class="mb-0 text-white-50">Explore approved service providers, cafes, shops, guest houses, and technicians</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+          <span class="badge bg-white text-primary px-3 py-2 fs-6 shadow-sm" id="result-count-badge">Loading...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content & Filters -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3">
+          <div class="card card-ebdp p-3 sticky-top" style="top: 80px; z-index: 10;">
+            <h5 class="fw-bold mb-3"><i class="bi bi-funnel-fill text-primary me-2"></i>Filter Results</h5>
+            <form id="filter-form">
+              <!-- Keyword Search -->
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-muted">Keyword or Shop Name</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white"><i class="bi bi-search text-primary"></i></span>
+                  <input type="text" id="filter-query" class="form-control" placeholder="Search keywords...">
+                </div>
+              </div>
+
+              <!-- Category -->
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-muted">Service Category</label>
+                <select id="filter-category" class="form-select">
+                  <option value="">All Categories</option>
+                </select>
+              </div>
+
+              <!-- Rating Filter -->
+              <div class="mb-4">
+                <label class="form-label small fw-semibold text-muted">Minimum Rating</label>
+                <select id="filter-rating" class="form-select">
+                  <option value="0">Any Rating</option>
+                  <option value="4">4.0 Stars &amp; Above</option>
+                  <option value="3">3.0 Stars &amp; Above</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 fw-bold mb-2">
+                <i class="bi bi-check2-circle me-1"></i> Apply Filters
+              </button>
+              <button type="button" id="reset-filter-btn" class="btn btn-outline-secondary btn-sm w-100">
+                Reset Filters
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Business Listings Grid -->
+        <div class="col-lg-9">
+          <!-- Active Filter Pill Bar -->
+          <div class="d-flex align-items-center justify-content-between mb-3" id="filter-pills-bar">
+            <span class="text-muted small" id="search-summary-text">Showing all verified listings</span>
+          </div>
+
+          <div class="row g-4" id="businesses-list">
+            <div class="col-12 text-center py-5">
+              <div class="spinner-border text-primary" role="status"></div>
+              <p class="mt-2 text-muted">Loading local businesses...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer mt-auto py-4 bg-dark text-white-50">
+    <div class="container text-center small">
+      &copy; 2026 EBDP Debre Birhan. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS Modules -->
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Populate Categories Filter
+      try {
+        const categories = await api.categories.getAll();
+        const select = document.getElementById('filter-category');
+        categories.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.name;
+          select.appendChild(opt);
+        });
+
+        // Parse URL params
+        const paramCat = utils.getQueryParam('categoryId');
+        const paramQuery = utils.getQueryParam('query');
+        if (paramCat) select.value = paramCat;
+        if (paramQuery) document.getElementById('filter-query').value = paramQuery;
+      } catch (e) {
+        console.error('Error fetching categories:', e);
+      }
+
+      // 2. Fetch & Render Businesses
+      await fetchAndRenderBusinesses();
+
+      // Filter submit handler
+      document.getElementById('filter-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await fetchAndRenderBusinesses();
+      });
+
+      // Reset button
+      document.getElementById('reset-filter-btn').addEventListener('click', async () => {
+        document.getElementById('filter-query').value = '';
+        document.getElementById('filter-category').value = '';
+        document.getElementById('filter-rating').value = '0';
+        await fetchAndRenderBusinesses();
+      });
+    });
+
+    async function fetchAndRenderBusinesses() {
+      const query = document.getElementById('filter-query').value.trim();
+      const categoryId = document.getElementById('filter-category').value;
+      const minRating = parseFloat(document.getElementById('filter-rating').value) || 0;
+      const container = document.getElementById('businesses-list');
+      const badge = document.getElementById('result-count-badge');
+      const summaryText = document.getElementById('search-summary-text');
+
+      container.innerHTML = `
+        <div class="col-12 text-center py-5">
+          <div class="spinner-border text-primary" role="status"></div>
+        </div>
+      `;
+
+      try {
+        let businesses = await api.businesses.search({ categoryId, query });
+
+        // Filter client-side by rating if chosen
+        if (minRating > 0) {
+          businesses = businesses.filter(b => (b.averageRating || 0) >= minRating);
+        }
+
+        badge.textContent = `${businesses.length} Found`;
+        summaryText.textContent = `Displaying ${businesses.length} approved business(es) in Debre Birhan`;
+
+        if (businesses.length === 0) {
+          container.innerHTML = `
+            <div class="col-12">
+              <div class="card card-ebdp text-center py-5">
+                <i class="bi bi-search text-muted fs-1 mb-2"></i>
+                <h5 class="fw-bold">No Businesses Found</h5>
+                <p class="text-muted small">No verified businesses match your search criteria. Try different keywords or clear filters.</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        businesses.forEach(b => {
+          const catFallback = b.category ? b.category.imageUrl : null;
+          const imgSrc = utils.getImageSrc(b.imageUrl, catFallback);
+          html += `
+            <div class="col-md-6">
+              <div class="card h-100 card-ebdp">
+                <div class="business-card-img-wrapper">
+                  <img src="${imgSrc}"
+                       class="business-card-img"
+                       alt="${utils.escapeHtml(b.name)}"
+                       loading="lazy"
+                       onerror="this.onerror=null;this.src=utils.getFallbackSrc()">
+                  <span class="business-card-category-badge">
+                    <i class="bi bi-tag-fill me-1"></i>${utils.escapeHtml(b.category ? b.category.name : 'Category')}
+                  </span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                      <i class="bi bi-patch-check-fill me-1"></i>Approved
+                    </span>
+                    ${utils.renderStars(b.averageRating)}
+                  </div>
+                  <h5 class="card-title fw-bold text-dark mb-1">${utils.escapeHtml(b.name)}</h5>
+                  <p class="card-text text-muted small flex-grow-1">${utils.escapeHtml(b.description || '')}</p>
+
+                  <div class="border-top pt-3 mt-3">
+                    <div class="small text-muted mb-1">
+                      <i class="bi bi-geo-alt-fill text-danger me-1"></i> ${utils.escapeHtml(b.address || 'Debre Birhan')}
+                    </div>
+                    <div class="small text-muted mb-3">
+                      <i class="bi bi-telephone-fill text-primary me-1"></i> ${utils.escapeHtml(b.phone || 'Available on request')}
+                    </div>
+                    <a href="business-details.html?id=${b.id}" class="btn btn-outline-primary btn-sm w-100 fw-semibold">
+                      View Profile &amp; Services <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        container.innerHTML = html;
+      } catch (err) {
+        container.innerHTML = `
+          <div class="col-12">
+            <div class="alert alert-danger">Error loading businesses: ${err.message}</div>
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

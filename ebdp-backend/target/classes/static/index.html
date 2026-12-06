@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EBDP - Ethiopian Business Digital Platform | Debre Birhan</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Blue Accent Bar -->
+  <div class="ebdp-top-bar"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light navbar-ebdp sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="images/logo.png" alt="EBDP Logo" height="42" class="rounded-2 me-2 shadow-sm" onerror="this.onerror=null;this.src='images/logo.svg'">
+        <span>EBDP <span class="brand-badge">Debre Birhan</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/businesses.html">Browse Businesses</a></li>
+        </ul>
+        <ul class="navbar-nav ms-auto align-items-lg-center" id="navbar-auth-section">
+          <!-- Populated dynamically by auth.js -->
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Ethiopian Local Business Banner -->
+  <section class="hero-section text-center">
+    <div class="container py-4">
+      <span class="badge bg-white text-primary fw-bold px-3 py-2 rounded-pill mb-3 shadow-sm">
+        <i class="bi bi-geo-alt-fill me-1"></i> Debre Birhan, Ethiopia &bull; Digital Business Directory
+      </span>
+      <h1 class="display-5 fw-bold mb-3">Find Trusted Local Businesses &amp; Services in Debre Birhan</h1>
+      <p class="lead mb-4 text-white mx-auto" style="max-width: 720px; opacity: 0.92;">
+        Connect with verified shops, restaurants, cafes, home service experts, IT technicians, training centers, and guest houses across Debre Birhan city.
+      </p>
+
+      <!-- Search Form -->
+      <div class="hero-search-box mx-auto text-dark" style="max-width: 860px;">
+        <form id="hero-search-form" class="row g-2 align-items-center">
+          <div class="col-md-5">
+            <div class="input-group">
+              <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search text-primary"></i></span>
+              <input type="text" id="hero-query" class="form-control border-start-0" placeholder="e.g. laptop repair, cafe, retail shop, lodge...">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="input-group">
+              <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-grid text-primary"></i></span>
+              <select id="hero-category" class="form-select border-start-0">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100 fw-bold py-2">
+              <i class="bi bi-search me-1"></i> Search Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Categories Grid -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="text-primary fw-bold small text-uppercase">Explore Debre Birhan</span>
+          <h2 class="fw-bold mb-1">Browse by Category</h2>
+          <p class="text-muted mb-0">Discover verified Ethiopian local businesses organized by specialty</p>
+        </div>
+        <a href="pages/businesses.html" class="btn btn-outline-primary btn-sm fw-semibold">View All <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="row g-4" id="categories-grid">
+        <div class="col-12 text-center py-4">
+          <div class="spinner-border text-primary" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Approved Businesses -->
+  <section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="text-primary fw-bold small text-uppercase">Verified Directory</span>
+          <h2 class="fw-bold mb-1">Featured Businesses in Debre Birhan</h2>
+          <p class="text-muted mb-0">Top-rated local businesses reviewed and approved by city administrators</p>
+        </div>
+        <a href="pages/businesses.html" class="btn btn-outline-primary btn-sm fw-semibold">See More <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="row g-4" id="featured-businesses">
+        <div class="col-12 text-center py-4">
+          <div class="spinner-border text-primary" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-2">How EBDP Works</h2>
+      <p class="text-muted mb-5">Empowering residents, local businesses, and administrators in Debre Birhan</p>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 card-ebdp p-4">
+            <div class="icon-circle mb-3 bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mx-auto" style="width: 64px; height: 64px;">
+              <i class="bi bi-search fs-3"></i>
+            </div>
+            <h5 class="fw-bold">1. Discover Local Services</h5>
+            <p class="text-muted small mb-0">Search approved providers by specialty, read authentic reviews, compare prices, and get phone contacts instantly.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 card-ebdp p-4">
+            <div class="icon-circle mb-3 bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mx-auto" style="width: 64px; height: 64px;">
+              <i class="bi bi-briefcase fs-3"></i>
+            </div>
+            <h5 class="fw-bold">2. Business Owners Register</h5>
+            <p class="text-muted small mb-0">Showcase your storefront with real photos, services, pricing, and location to reach thousands of customers.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 card-ebdp p-4">
+            <div class="icon-circle mb-3 bg-dark text-white rounded-circle d-inline-flex align-items-center justify-content-center mx-auto" style="width: 64px; height: 64px;">
+              <i class="bi bi-shield-check fs-3"></i>
+            </div>
+            <h5 class="fw-bold">3. Admin Verified &amp; Moderated</h5>
+            <p class="text-muted small mb-0">Every business listing and photo is carefully vetted and approved by administrators to ensure community trust.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Stats Bar -->
+  <section class="py-5 page-header-blue text-white">
+    <div class="container text-center">
+      <div class="row g-4" id="stats-counter-row">
+        <div class="col-6 col-md-3">
+          <h2 class="fw-bold text-white mb-0" id="stat-businesses">-</h2>
+          <span class="text-white-50 small text-uppercase">Verified Businesses</span>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 class="fw-bold text-warning mb-0" id="stat-categories">-</h2>
+          <span class="text-white-50 small text-uppercase">Service Categories</span>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 class="fw-bold text-white mb-0" id="stat-reviews">-</h2>
+          <span class="text-white-50 small text-uppercase">Customer Reviews</span>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2 class="fw-bold text-info mb-0" id="stat-users">-</h2>
+          <span class="text-white-50 small text-uppercase">Registered Members</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer mt-auto py-4 bg-dark text-white-50">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center mb-2">
+            <img src="images/logo.png" alt="EBDP Logo" height="36" class="rounded-2 me-2 bg-white p-1" onerror="this.onerror=null;this.src='images/logo.svg'">
+            <h5 class="text-white fw-bold mb-0">EBDP - Debre Birhan</h5>
+          </div>
+          <p class="small mb-2">Ethiopian Business Digital Platform connects residents, visitors, and students in Debre Birhan with reliable local businesses.</p>
+          <p class="small text-muted mb-0">Debre Birhan University &bull; College of Computing &bull; Department of Computer Science</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-white fw-semibold mb-3">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="index.html">Home</a></li>
+            <li class="mb-2"><a href="pages/businesses.html">Browse Businesses</a></li>
+            <li class="mb-2"><a href="pages/login.html">Login</a></li>
+            <li class="mb-2"><a href="pages/register.html">Register</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-white fw-semibold mb-3">Project Info</h6>
+          <p class="small text-muted mb-1">CoSc3053 Advanced Programming Project</p>
+          <p class="small text-white-50 mb-0">Debre Birhan, Amhara Region, Ethiopia</p>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="text-center small">
+        &copy; 2026 EBDP Debre Birhan. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS Modules -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Load Categories with Realistic Images
+      try {
+        const categories = await api.categories.getAll();
+        const catSelect = document.getElementById('hero-category');
+        const catGrid = document.getElementById('categories-grid');
+
+        let selectOptions = '<option value="">All Categories</option>';
+        let gridHtml = '';
+
+        categories.forEach(cat => {
+          selectOptions += `<option value="${cat.id}">${utils.escapeHtml(cat.name)}</option>`;
+          const imgSrc = utils.getImageSrc(cat.imageUrl);
+          gridHtml += `
+            <div class="col-6 col-md-4 col-lg-3">
+              <a href="pages/businesses.html?categoryId=${cat.id}" class="category-card h-100">
+                <div class="category-card-img-wrapper">
+                  <img src="${imgSrc}"
+                       class="category-card-img"
+                       alt="${utils.escapeHtml(cat.name)}"
+                       loading="lazy"
+                       onerror="this.onerror=null;this.src=utils.getFallbackSrc()">
+                </div>
+                <div class="category-card-body">
+                  <h6 class="fw-bold text-dark mb-1">${utils.escapeHtml(cat.name)}</h6>
+                  <p class="text-muted small mb-0 text-truncate">${utils.escapeHtml(cat.description || '')}</p>
+                </div>
+              </a>
+            </div>
+          `;
+        });
+
+        catSelect.innerHTML = selectOptions;
+        catGrid.innerHTML = gridHtml || '<p class="text-muted text-center">No categories found.</p>';
+        document.getElementById('stat-categories').textContent = categories.length;
+      } catch (err) {
+        console.error('Failed to load categories', err);
+      }
+
+      // 2. Load Featured Businesses (APPROVED only) with Business Images
+      try {
+        const businesses = await api.businesses.search({});
+        const container = document.getElementById('featured-businesses');
+        let html = '';
+
+        const displayList = businesses.slice(0, 6);
+        if (displayList.length === 0) {
+          container.innerHTML = `
+            <div class="col-12 text-center py-5">
+              <i class="bi bi-building-exclamation fs-1 text-muted"></i>
+              <p class="mt-2 text-muted">No businesses approved yet. Check back soon!</p>
+            </div>
+          `;
+        } else {
+          displayList.forEach(b => {
+            const catFallback = b.category ? b.category.imageUrl : null;
+            const imgSrc = utils.getImageSrc(b.imageUrl, catFallback);
+            html += `
+              <div class="col-md-6 col-lg-4">
+                <div class="card h-100 card-ebdp">
+                  <div class="business-card-img-wrapper">
+                    <img src="${imgSrc}"
+                         class="business-card-img"
+                         alt="${utils.escapeHtml(b.name)}"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src=utils.getFallbackSrc()">
+                    <span class="business-card-category-badge">
+                      <i class="bi bi-tag-fill me-1"></i>${utils.escapeHtml(b.category ? b.category.name : 'Service')}
+                    </span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                        <i class="bi bi-patch-check-fill me-1"></i>Verified
+                      </span>
+                      ${utils.renderStars(b.averageRating)}
+                    </div>
+                    <h5 class="card-title fw-bold text-dark mb-1">${utils.escapeHtml(b.name)}</h5>
+                    <p class="card-text text-muted small flex-grow-1">${utils.escapeHtml(b.description || 'Professional local services in Debre Birhan.')}</p>
+
+                    <div class="border-top pt-3 mt-3">
+                      <div class="small text-muted mb-1">
+                        <i class="bi bi-geo-alt-fill text-danger me-1"></i> ${utils.escapeHtml(b.address || 'Debre Birhan')}
+                      </div>
+                      <div class="small text-muted mb-3">
+                        <i class="bi bi-telephone-fill text-primary me-1"></i> ${utils.escapeHtml(b.phone || 'Available on request')}
+                      </div>
+                      <a href="pages/business-details.html?id=${b.id}" class="btn btn-outline-primary btn-sm w-100 fw-semibold">
+                        View Profile &amp; Services <i class="bi bi-arrow-right ms-1"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+          container.innerHTML = html;
+        }
+
+        // Quick Stats Update
+        document.getElementById('stat-businesses').textContent = businesses.length;
+      } catch (err) {
+        console.error('Failed to load featured businesses', err);
+      }
+
+      // 3. Load Stats
+      try {
+        const stats = await api.admin.getStats();
+        if (stats) {
+          document.getElementById('stat-businesses').textContent = stats.approvedBusinesses || '0';
+          document.getElementById('stat-categories').textContent = stats.totalCategories || '0';
+          document.getElementById('stat-reviews').textContent = stats.totalReviews || '0';
+          document.getElementById('stat-users').textContent = stats.totalUsers || '0';
+        }
+      } catch (e) {
+        // Fallback stats if public user
+        document.getElementById('stat-reviews').textContent = '4+';
+        document.getElementById('stat-users').textContent = '5+';
+      }
+
+      // 4. Hero Search Handler
+      document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const query = document.getElementById('hero-query').value.trim();
+        const categoryId = document.getElementById('hero-category').value;
+        const params = new URLSearchParams();
+        if (query) params.append('query', query);
+        if (categoryId) params.append('categoryId', categoryId);
+        window.location.href = `pages/businesses.html?${params.toString()}`;
+      });
+    });
+  </script>
+</body>
+</html>

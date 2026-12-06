@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Details | EBDP Debre Birhan</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Blue Accent Bar -->
+  <div class="ebdp-top-bar"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light navbar-ebdp sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="../index.html">
+        <img src="../images/logo.png" alt="EBDP Logo" height="40" class="rounded-2 me-2 shadow-sm" onerror="this.onerror=null;this.src='../images/logo.svg'">
+        <span>EBDP <span class="brand-badge">Debre Birhan</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="businesses.html">Browse Businesses</a></li>
+        </ul>
+        <ul class="navbar-nav ms-auto align-items-lg-center" id="navbar-auth-section">
+          <!-- Populated by auth.js -->
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Container for Dynamic Details -->
+  <div class="container py-5" id="main-container">
+    <div class="text-center py-5" id="loading-spinner">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2 text-muted">Loading business details...</p>
+    </div>
+
+    <div id="business-content" style="display: none;">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="businesses.html">Businesses</a></li>
+          <li class="breadcrumb-item active" id="breadcrumb-title">Details</li>
+        </ol>
+      </nav>
+
+      <!-- Business Cover Banner Image -->
+      <div class="mb-4 position-relative">
+        <img id="business-hero-img"
+             src="../images/fallback.svg"
+             class="business-detail-hero-img"
+             alt="Business Cover Photo"
+             onerror="this.onerror=null;this.src=utils.getFallbackSrc()">
+      </div>
+
+      <!-- Business Header Card -->
+      <div class="card card-ebdp mb-4">
+        <div class="card-body p-4 p-md-5">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-primary" id="business-category-badge">Category</span>
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                  <i class="bi bi-patch-check-fill text-primary me-1"></i>Verified &amp; Approved
+                </span>
+              </div>
+              <h1 class="fw-bold text-dark mb-2" id="business-name">Business Name</h1>
+              <p class="text-muted mb-3" id="business-description">Description goes here</p>
+
+              <div class="d-flex flex-wrap gap-4 text-muted small">
+                <div><i class="bi bi-geo-alt-fill text-danger me-1"></i> <span id="business-address">Debre Birhan</span></div>
+                <div><i class="bi bi-telephone-fill text-primary me-1"></i> <a href="#" id="business-phone" class="text-decoration-none text-dark fw-bold">Phone</a></div>
+                <div><i class="bi bi-person-fill text-primary me-1"></i> Owner: <span id="business-owner">Owner</span></div>
+              </div>
+            </div>
+
+            <div class="col-md-4 text-md-end mt-4 mt-md-0 border-start ps-md-4">
+              <div class="p-3 bg-light rounded-3 text-center border">
+                <h6 class="text-uppercase text-muted small mb-1">Customer Rating</h6>
+                <div class="display-6 fw-bold text-primary" id="rating-number">0.0</div>
+                <div id="rating-stars" class="mb-1"></div>
+                <small class="text-muted" id="rating-count">Based on 0 reviews</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-column: Services and Reviews -->
+      <div class="row g-4">
+        <!-- Offered Services Column -->
+        <div class="col-lg-7">
+          <div class="card card-ebdp mb-4">
+            <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
+              <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-tools text-primary me-2"></i>Services &amp; Pricing</h5>
+              <span class="badge bg-primary-subtle text-primary" id="services-count-badge">0 services</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="list-group list-group-flush" id="services-list">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Reviews Column -->
+        <div class="col-lg-5">
+          <!-- Write Review Card -->
+          <div class="card card-ebdp mb-4">
+            <div class="card-header bg-white py-3 border-bottom">
+              <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-pencil-square text-primary me-2"></i>Leave a Review</h5>
+            </div>
+            <div class="card-body p-4" id="review-form-container">
+              <!-- Dynamically rendered based on login state -->
+            </div>
+          </div>
+
+          <!-- Existing Reviews List Card -->
+          <div class="card card-ebdp">
+            <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+              <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-chat-left-text text-primary me-2"></i>Customer Reviews</h5>
+              <span class="badge bg-light text-dark border" id="reviews-count-badge">0</span>
+            </div>
+            <div class="card-body p-4" id="reviews-list-container">
+              <div class="text-muted text-center py-4">No reviews yet. Be the first to review!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer mt-auto py-4 bg-dark text-white-50">
+    <div class="container text-center small">
+      &copy; 2026 EBDP Debre Birhan. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS Modules -->
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+
+  <script>
+    let businessId = null;
+    let selectedRating = 5;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      businessId = utils.getQueryParam('id');
+      if (!businessId) {
+        window.location.href = 'businesses.html';
+        return;
+      }
+
+      await loadBusinessDetails();
+      await renderReviewBox();
+    });
+
+    async function loadBusinessDetails() {
+      try {
+        const business = await api.businesses.getById(businessId);
+        const services = await api.businesses.getServices(businessId);
+        const reviews = await api.businesses.getReviews(businessId);
+
+        document.getElementById('loading-spinner').style.display = 'none';
+        document.getElementById('business-content').style.display = 'block';
+
+        // Set Business Image with category/default fallback
+        const catFallback = business.category ? business.category.imageUrl : null;
+        const heroImg = document.getElementById('business-hero-img');
+        heroImg.src = utils.getImageSrc(business.imageUrl, catFallback);
+        heroImg.alt = business.name || 'Business Image';
+
+        // Set Details
+        document.getElementById('breadcrumb-title').textContent = business.name;
+        document.getElementById('business-name').textContent = business.name;
+        document.getElementById('business-description').textContent = business.description || 'No description provided.';
+        document.getElementById('business-category-badge').textContent = business.category ? business.category.name : 'Service';
+        document.getElementById('business-address').textContent = business.address || 'Debre Birhan';
+
+        const phoneEl = document.getElementById('business-phone');
+        phoneEl.textContent = business.phone || 'N/A';
+        phoneEl.href = business.phone ? `tel:${business.phone}` : '#';
+
+        document.getElementById('business-owner').textContent = business.owner ? business.owner.username : 'Registered Owner';
+
+        const avgRating = business.averageRating || 0;
+        document.getElementById('rating-number').textContent = avgRating > 0 ? avgRating.toFixed(1) : 'New';
+        document.getElementById('rating-stars').innerHTML = utils.renderStars(avgRating);
+        document.getElementById('rating-count').textContent = `Based on ${reviews.length} review(s)`;
+
+        // Services list
+        const servicesContainer = document.getElementById('services-list');
+        document.getElementById('services-count-badge').textContent = `${services.length} services`;
+
+        if (services.length === 0) {
+          servicesContainer.innerHTML = '<div class="p-4 text-center text-muted">No specific service packages listed yet. Contact business for inquiries.</div>';
+        } else {
+          let sHtml = '';
+          services.forEach(s => {
+            sHtml += `
+              <div class="list-group-item p-3 d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="fw-bold mb-1">${utils.escapeHtml(s.name)}</h6>
+                  <p class="text-muted small mb-0">${utils.escapeHtml(s.description || '')}</p>
+                </div>
+                <div class="text-end">
+                  <span class="badge bg-primary-subtle text-primary fs-6 fw-bold px-3 py-2">
+                    ${utils.escapeHtml(s.priceInfo || 'Negotiable')}
+                  </span>
+                </div>
+              </div>
+            `;
+          });
+          servicesContainer.innerHTML = sHtml;
+        }
+
+        // Reviews list
+        const reviewsContainer = document.getElementById('reviews-list-container');
+        document.getElementById('reviews-count-badge').textContent = reviews.length;
+
+        if (reviews.length === 0) {
+          reviewsContainer.innerHTML = '<div class="text-muted text-center py-4">No reviews yet. Be the first to leave a review!</div>';
+        } else {
+          let rHtml = '';
+          reviews.forEach(r => {
+            rHtml += `
+              <div class="border-bottom pb-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="text-dark"><i class="bi bi-person-circle text-primary me-1"></i>${utils.escapeHtml(r.customer ? r.customer.username : 'Customer')}</strong>
+                  ${utils.renderStars(r.rating)}
+                </div>
+                <p class="text-muted small mb-1">${utils.escapeHtml(r.comment || '')}</p>
+                <small class="text-muted" style="font-size: 0.75rem;">${utils.formatDate(r.createdAt)}</small>
+              </div>
+            `;
+          });
+          reviewsContainer.innerHTML = rHtml;
+        }
+
+      } catch (err) {
+        document.getElementById('loading-spinner').innerHTML = `
+          <div class="alert alert-danger">Error: ${err.message}</div>
+          <a href="businesses.html" class="btn btn-outline-secondary mt-2">Back to Directory</a>
+        `;
+      }
+    }
+
+    async function renderReviewBox() {
+      const container = document.getElementById('review-form-container');
+      const user = auth.getUser();
+
+      if (!user) {
+        container.innerHTML = `
+          <div class="text-center py-3">
+            <i class="bi bi-lock fs-1 text-primary"></i>
+            <h6 class="fw-bold mt-2">Log in to Review</h6>
+            <p class="text-muted small">Only registered customers can rate and review local businesses.</p>
+            <a href="login.html?redirect=${encodeURIComponent(window.location.href)}" class="btn btn-sm btn-primary px-4 fw-semibold">Login</a>
+          </div>
+        `;
+        return;
+      }
+
+      if (user.role !== 'CUSTOMER') {
+        container.innerHTML = `
+          <div class="alert alert-info small mb-0">
+            <i class="bi bi-info-circle me-1"></i> You are logged in as <strong>${user.role}</strong>. Only <strong>Customers</strong> can submit reviews (BR3).
+          </div>
+        `;
+        return;
+      }
+
+      // Check if already reviewed (BR3)
+      try {
+        const check = await api.customer.hasReviewed(businessId);
+        if (check && check.hasReviewed) {
+          container.innerHTML = `
+            <div class="alert alert-primary small mb-0">
+              <i class="bi bi-check-circle me-1"></i> You have already submitted a review for this business (Rule BR3: One review per customer).
+            </div>
+          `;
+          return;
+        }
+      } catch (e) {
+        console.warn('Could not verify existing review', e);
+      }
+
+      // Render Interactive Review Form
+      container.innerHTML = `
+        <form id="submit-review-form">
+          <div class="mb-3 text-center">
+            <label class="form-label small fw-semibold text-muted d-block">Your Rating (1 to 5 Stars)</label>
+            <div class="d-inline-flex gap-2" id="star-picker">
+              <i class="bi bi-star-fill star-interactive active" data-rating="1"></i>
+              <i class="bi bi-star-fill star-interactive active" data-rating="2"></i>
+              <i class="bi bi-star-fill star-interactive active" data-rating="3"></i>
+              <i class="bi bi-star-fill star-interactive active" data-rating="4"></i>
+              <i class="bi bi-star-fill star-interactive active" data-rating="5"></i>
+            </div>
+            <div class="small fw-bold text-primary mt-1" id="rating-label">5 - Excellent</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold text-muted">Your Experience &amp; Feedback</label>
+            <textarea id="review-comment" class="form-control" rows="3" placeholder="Describe the quality of service, punctuality, and overall satisfaction..." required maxlength="500"></textarea>
+            <div class="form-text small text-end"><span id="char-count">0</span>/500 characters</div>
+          </div>
+
+          <button type="submit" id="submit-review-btn" class="btn btn-primary w-100 fw-bold">
+            <i class="bi bi-send me-1"></i> Submit Review
+          </button>
+        </form>
+      `;
+
+      // Character counter
+      const textarea = document.getElementById('review-comment');
+      textarea.addEventListener('input', () => {
+        document.getElementById('char-count').textContent = textarea.value.length;
+      });
+
+      // Star picker interactive behavior
+      const stars = document.querySelectorAll('.star-interactive');
+      const ratingLabels = ['', '1 - Poor', '2 - Fair', '3 - Good', '4 - Very Good', '5 - Excellent'];
+
+      stars.forEach(s => {
+        s.addEventListener('click', () => {
+          selectedRating = parseInt(s.getAttribute('data-rating'));
+          document.getElementById('rating-label').textContent = ratingLabels[selectedRating];
+          stars.forEach(st => {
+            const val = parseInt(st.getAttribute('data-rating'));
+            if (val <= selectedRating) {
+              st.classList.remove('bi-star');
+              st.classList.add('bi-star-fill', 'active');
+            } else {
+              st.classList.remove('bi-star-fill', 'active');
+              st.classList.add('bi-star');
+            }
+          });
+        });
+      });
+
+      // Form submission
+      document.getElementById('submit-review-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const comment = document.getElementById('review-comment').value.trim();
+        const btn = document.getElementById('submit-review-btn');
+
+        if (!comment) {
+          utils.showToast('Please provide a comment for your review.', 'warning');
+          return;
+        }
+
+        try {
+          btn.disabled = true;
+          btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Submitting...';
+
+          await api.customer.submitReview(businessId, {
+            rating: selectedRating,
+            comment: comment
+          });
+
+          utils.showToast('Thank you! Your review has been published.', 'success');
+          await loadBusinessDetails();
+          await renderReviewBox();
+        } catch (err) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="bi bi-send me-1"></i> Submit Review';
+          utils.showToast(err.message || 'Failed to submit review.', 'danger');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

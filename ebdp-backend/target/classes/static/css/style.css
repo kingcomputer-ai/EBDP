@@ -1,0 +1,434 @@
+/* ============================================================
+   Ethiopian Business Digital Platform (EBDP)
+   Debre Birhan, Ethiopia
+   Modern Blue & White Professional Stylesheet
+============================================================ */
+
+:root {
+  --primary-color: #1d4ed8;       /* Modern Royal Blue */
+  --primary-hover: #1e40af;       /* Deep Navy Blue */
+  --primary-light: #eff6ff;       /* Crisp Ice Blue Tint */
+  --primary-border: #bfdbfe;      /* Subtle Blue Border */
+  --secondary-color: #0284c7;     /* Sky/Cyan Accent */
+  --accent-gold: #f59e0b;         /* Warm Star Accent */
+  --danger-color: #ef4444;        /* Crimson Red */
+  --success-color: #10b981;       /* Emerald Success */
+  --dark-slate: #0f172a;          /* Midnight Slate */
+  --text-main: #1e293b;           /* Slate 800 */
+  --text-muted: #64748b;          /* Slate 500 */
+  --light-bg: #f8fafc;            /* Clean Off-White */
+  --card-bg: #ffffff;             /* Pure White */
+  --card-border: #e2e8f0;         /* Slate 200 */
+  --card-shadow: 0 4px 16px rgba(30, 58, 138, 0.06);
+  --card-hover-shadow: 0 12px 28px rgba(30, 58, 138, 0.12);
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: var(--text-main);
+  background-color: var(--light-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Top Accent Bar */
+.ebdp-top-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 50%, #38bdf8 100%);
+}
+
+/* Navbar */
+.navbar-ebdp {
+  background: #ffffff;
+  border-bottom: 1px solid var(--card-border);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.navbar-ebdp .navbar-brand {
+  font-weight: 800;
+  color: #1e3a8a !important;
+  letter-spacing: -0.5px;
+}
+
+.navbar-ebdp .nav-link {
+  font-weight: 600;
+  color: #334155 !important;
+  padding: 8px 14px;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.navbar-ebdp .nav-link:hover,
+.navbar-ebdp .nav-link.active {
+  color: var(--primary-color) !important;
+  background-color: var(--primary-light);
+}
+
+.brand-badge {
+  background: var(--primary-light);
+  color: var(--primary-color);
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+  margin-left: 6px;
+  border: 1px solid var(--primary-border);
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  background-color: #0f172a;
+  background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 58, 138, 0.82) 100%),
+                    url('../images/hero-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  padding: 85px 0 75px;
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+}
+
+.hero-search-box {
+  background: #ffffff;
+  border-radius: var(--border-radius-lg);
+  padding: 16px 20px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Modern Blue Buttons */
+.btn-primary, .btn-success {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover, .btn-success:hover {
+  background-color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+}
+
+.btn-outline-primary, .btn-outline-success {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  font-weight: 600;
+  border-radius: var(--border-radius-sm);
+}
+
+.btn-outline-primary:hover, .btn-outline-success:hover {
+  background-color: var(--primary-color) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-color) !important;
+}
+
+/* Cards & Layout */
+.card-ebdp {
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background: var(--card-bg);
+  overflow: hidden;
+}
+
+.card-ebdp:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-hover-shadow);
+  border-color: var(--primary-border);
+}
+
+/* Business Card Image Layouts */
+.business-card-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 195px;
+  overflow: hidden;
+  background-color: #f1f5f9;
+}
+
+.business-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card-ebdp:hover .business-card-img {
+  transform: scale(1.05);
+}
+
+.business-card-category-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.business-card-status-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+/* Category Card with Realistic Image */
+.category-card {
+  padding: 0;
+  text-align: left;
+  border-radius: var(--border-radius-md);
+  background: #fff;
+  border: 1px solid var(--card-border);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.category-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-4px);
+  box-shadow: var(--card-hover-shadow);
+  color: inherit;
+}
+
+.category-card-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 135px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.category-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.category-card:hover .category-card-img {
+  transform: scale(1.06);
+}
+
+.category-card-body {
+  padding: 14px 16px;
+}
+
+/* Business Details Header Image */
+.business-detail-hero-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--card-border);
+}
+
+/* Business Thumbnails (Admin & Lists) */
+.business-thumb-sm {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--card-border);
+}
+
+/* Image Upload & Preview Container (Owner Dashboard) */
+.image-upload-dropzone {
+  border: 2px dashed #93c5fd;
+  background: #f8fafc;
+  border-radius: var(--border-radius-md);
+  padding: 24px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.image-upload-dropzone:hover {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+}
+
+.image-preview-card {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 180px;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.image-preview-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Status Badges */
+.badge-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.badge-approved {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.badge-rejected {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* Star Ratings */
+.star-rating {
+  color: var(--accent-gold);
+  font-size: 0.95rem;
+}
+
+.star-interactive {
+  font-size: 1.8rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.star-interactive.active,
+.star-interactive:hover {
+  color: var(--accent-gold);
+}
+
+/* Dashboard Metric Cards */
+.stat-card {
+  border-left: 4px solid var(--primary-color);
+  border-radius: var(--border-radius-sm);
+  background: #ffffff;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  border-top: 1px solid var(--card-border);
+  border-right: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.stat-card.pending {
+  border-left-color: #f59e0b;
+}
+
+.stat-card.approved {
+  border-left-color: #10b981;
+}
+
+.stat-card.rejected {
+  border-left-color: #ef4444;
+}
+
+.stat-card.users {
+  border-left-color: #2563eb;
+}
+
+/* Auth Cards */
+.auth-card {
+  max-width: 480px;
+  margin: 40px auto;
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+}
+
+.auth-header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: white;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+/* Toast Container */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+}
+
+/* Footer */
+footer {
+  background-color: #0f172a;
+  color: #94a3b8;
+  padding-top: 45px;
+  margin-top: auto;
+  border-top: 1px solid #1e293b;
+}
+
+footer a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: #38bdf8;
+}
+
+/* Modern Blue Page Header & Nav Pills */
+.page-header-blue {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: #ffffff;
+}
+
+.nav-pills .nav-link {
+  color: #334155;
+  background-color: #ffffff;
+  border: 1px solid var(--card-border);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  background-color: var(--primary-color) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-color) !important;
+}
+
+.list-group-item.active {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}

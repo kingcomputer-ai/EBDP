@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | EBDP Debre Birhan</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="ebdp-top-bar"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light navbar-ebdp sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand d-flex align-items-center" href="../index.html">
+        <img src="../images/logo.png" alt="EBDP Logo" height="38" class="rounded-2 me-2 shadow-sm" onerror="this.onerror=null;this.src='../images/logo.svg'">
+        <span>EBDP <span class="badge bg-primary ms-1">ADMIN PORTAL</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="adminNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house me-1"></i> Public Site</a></li>
+          <li class="nav-item"><a class="nav-link" href="businesses.html">Directory</a></li>
+        </ul>
+        <ul class="navbar-nav ms-auto align-items-center" id="navbar-auth-section">
+          <!-- Populated by auth.js -->
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Hero Bar -->
+  <section class="page-header-blue py-4 shadow-sm">
+    <div class="container-fluid px-lg-4">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h3 class="fw-bold mb-1"><i class="bi bi-speedometer2 me-2"></i>Debre Birhan Platform Administration</h3>
+          <p class="text-white-50 small mb-0">Review business submissions &amp; photos, manage users, configure categories, and generate reports</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+          <span class="badge bg-white text-primary px-3 py-2 shadow-sm">
+            <i class="bi bi-shield-check me-1"></i> System Administrator
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metric Statistics Cards -->
+  <div class="container-fluid px-lg-4 py-4">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card pending">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="text-muted small fw-bold text-uppercase">Pending Verifications</div>
+              <h2 class="fw-bold mb-0 text-warning" id="stat-pending">0</h2>
+            </div>
+            <div class="fs-1 text-warning"><i class="bi bi-hourglass-split"></i></div>
+          </div>
+          <small class="text-muted">Awaiting admin review</small>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="stat-card approved">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="text-muted small fw-bold text-uppercase">Approved Businesses</div>
+              <h2 class="fw-bold mb-0 text-success" id="stat-approved">0</h2>
+            </div>
+            <div class="fs-1 text-success"><i class="bi bi-patch-check-fill"></i></div>
+          </div>
+          <small class="text-muted">Live in search results</small>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="stat-card users">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="text-muted small fw-bold text-uppercase">Registered Users</div>
+              <h2 class="fw-bold mb-0 text-primary" id="stat-users">0</h2>
+            </div>
+            <div class="fs-1 text-primary"><i class="bi bi-people-fill"></i></div>
+          </div>
+          <small class="text-muted">Customers &amp; Owners</small>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="text-muted small fw-bold text-uppercase">Total Reviews</div>
+              <h2 class="fw-bold mb-0 text-dark" id="stat-reviews">0</h2>
+            </div>
+            <div class="fs-1 text-primary"><i class="bi bi-chat-quote-fill"></i></div>
+          </div>
+          <small class="text-muted">Platform customer reviews</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Navigation Tabs -->
+    <div class="card card-ebdp border-0 shadow-sm">
+      <div class="card-header bg-white border-bottom p-0">
+        <ul class="nav nav-tabs card-header-tabs m-0 px-3" id="adminTabs" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active py-3 fw-bold text-dark d-flex align-items-center gap-2" id="pending-tab" data-bs-toggle="tab" data-bs-target="#tab-pending" type="button">
+              <i class="bi bi-clock-history text-warning"></i>
+              <span>Verification Requests</span>
+              <span class="badge bg-warning text-dark" id="pending-tab-badge">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link py-3 fw-bold text-dark d-flex align-items-center gap-2" id="businesses-tab" data-bs-toggle="tab" data-bs-target="#tab-businesses" type="button">
+              <i class="bi bi-building text-primary"></i>
+              <span>All Businesses</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link py-3 fw-bold text-dark d-flex align-items-center gap-2" id="users-tab" data-bs-toggle="tab" data-bs-target="#tab-users" type="button">
+              <i class="bi bi-people text-primary"></i>
+              <span>Manage Users</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link py-3 fw-bold text-dark d-flex align-items-center gap-2" id="categories-tab" data-bs-toggle="tab" data-bs-target="#tab-categories" type="button">
+              <i class="bi bi-tags text-info"></i>
+              <span>Categories</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link py-3 fw-bold text-dark d-flex align-items-center gap-2" id="reports-tab" data-bs-toggle="tab" data-bs-target="#tab-reports" type="button">
+              <i class="bi bi-file-earmark-bar-graph text-primary"></i>
+              <span>Reports &amp; Analytics</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link py-3 fw-bold text-dark d-flex align-items-center gap-2" id="settings-tab" data-bs-toggle="tab" data-bs-target="#tab-settings" type="button">
+              <i class="bi bi-gear-wide-connected text-dark"></i>
+              <span>Platform Settings</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-body p-4">
+        <div class="tab-content" id="adminTabsContent">
+
+          <!-- ========================================== -->
+          <!-- TAB 1: PENDING BUSINESS REQUESTS (FR9) -->
+          <!-- ========================================== -->
+          <div class="tab-pane fade show active" id="tab-pending" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Pending Business Submissions</h5>
+              <button class="btn btn-outline-primary btn-sm" onclick="loadPendingBusinesses()">
+                <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle border">
+                <thead class="table-light">
+                  <tr>
+                    <th>Photo</th>
+                    <th>Business Name</th>
+                    <th>Category</th>
+                    <th>Owner</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Submitted</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pending-table-body">
+                  <tr><td colspan="8" class="text-center py-4"><div class="spinner-border text-primary"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- TAB 2: ALL BUSINESSES (Manage Businesses) -->
+          <!-- ========================================== -->
+          <div class="tab-pane fade" id="tab-businesses" role="tabpanel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+              <h5 class="fw-bold mb-0">Platform Businesses Directory</h5>
+              <div class="d-flex gap-2">
+                <select id="biz-status-filter" class="form-select form-select-sm" style="width: 180px;" onchange="loadAllBusinesses()">
+                  <option value="">All Statuses</option>
+                  <option value="APPROVED">APPROVED Only</option>
+                  <option value="PENDING">PENDING Only</option>
+                  <option value="REJECTED">REJECTED Only</option>
+                </select>
+                <button class="btn btn-outline-primary btn-sm" onclick="loadAllBusinesses()">
+                  <i class="bi bi-arrow-clockwise"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle border">
+                <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Owner</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="all-biz-table-body">
+                  <tr><td colspan="8" class="text-center py-4"><div class="spinner-border text-primary"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- TAB 3: MANAGE USERS (FR10) -->
+          <!-- ========================================== -->
+          <div class="tab-pane fade" id="tab-users" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">User Account Management</h5>
+              <button class="btn btn-outline-primary btn-sm" onclick="loadUsers()">
+                <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle border">
+                <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email Address</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Registered</th>
+                    <th class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body">
+                  <tr><td colspan="7" class="text-center py-4"><div class="spinner-border text-primary"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- TAB 4: MANAGE CATEGORIES (FR11) -->
+          <!-- ========================================== -->
+          <div class="tab-pane fade" id="tab-categories" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">Service Categories</h5>
+              <button class="btn btn-primary btn-sm fw-bold" data-bs-toggle="modal" data-bs-target="#newCategoryModal">
+                <i class="bi bi-plus-circle me-1"></i> Add Category
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle border">
+                <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="categories-table-body">
+                  <tr><td colspan="5" class="text-center py-4"><div class="spinner-border text-primary"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- TAB 5: REPORTS & ANALYTICS -->
+          <!-- ========================================== -->
+          <div class="tab-pane fade" id="tab-reports" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h5 class="fw-bold mb-0"><i class="bi bi-graph-up me-2 text-primary"></i>Platform Statistical Reports</h5>
+              <button class="btn btn-outline-primary btn-sm" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Print / Export Report
+              </button>
+            </div>
+
+            <div class="row g-4" id="report-summary-view">
+              <div class="col-12 text-center py-5">
+                <div class="spinner-border text-primary"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- TAB 6: PLATFORM SETTINGS -->
+          <!-- ========================================== -->
+          <div class="tab-pane fade" id="tab-settings" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h5 class="fw-bold mb-0"><i class="bi bi-sliders me-2 text-primary"></i>Platform Configuration &amp; Moderation Rules</h5>
+              <button type="button" class="btn btn-outline-danger btn-sm" onclick="handleResetDemoData()">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Demo Data to Default
+              </button>
+            </div>
+
+            <div class="row g-4">
+              <!-- General System Settings -->
+              <div class="col-lg-6">
+                <div class="card card-ebdp h-100">
+                  <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-geo-alt-fill text-primary me-2"></i>Platform Identity &amp; Location</h6>
+                  </div>
+                  <div class="card-body p-4">
+                    <form id="admin-platform-form">
+                      <div class="mb-3">
+                        <label class="form-label small fw-semibold text-muted">Platform Name</label>
+                        <input type="text" id="cfg-platform-name" class="form-control" value="Ethiopian Business Digital Platform (EBDP)" required>
+                      </div>
+                      <div class="row g-2 mb-3">
+                        <div class="col-6">
+                          <label class="form-label small fw-semibold text-muted">City / Focus Area</label>
+                          <input type="text" id="cfg-city" class="form-control" value="Debre Birhan" required>
+                        </div>
+                        <div class="col-6">
+                          <label class="form-label small fw-semibold text-muted">Region / Country</label>
+                          <input type="text" id="cfg-region" class="form-control" value="Amhara Region, Ethiopia" required>
+                        </div>
+                      </div>
+                      <div class="row g-2 mb-3">
+                        <div class="col-6">
+                          <label class="form-label small fw-semibold text-muted">Support Email</label>
+                          <input type="email" id="cfg-email" class="form-control" value="support@ebdp.et" required>
+                        </div>
+                        <div class="col-6">
+                          <label class="form-label small fw-semibold text-muted">Support Phone</label>
+                          <input type="text" id="cfg-phone" class="form-control" value="+251 11 681 2020" required>
+                        </div>
+                      </div>
+                      <button type="submit" class="btn btn-primary fw-bold">
+                        <i class="bi bi-check2-circle me-1"></i> Save Platform Details
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Moderation & Business Rules Settings -->
+              <div class="col-lg-6">
+                <div class="card card-ebdp h-100">
+                  <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-shield-check text-primary me-2"></i>Business Rules Enforcement (BR1 - BR8)</h6>
+                  </div>
+                  <div class="card-body p-4">
+                    <form id="admin-rules-form">
+                      <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="cfg-approval" checked>
+                        <label class="form-check-label fw-semibold" for="cfg-approval">Require Administrator Approval for new businesses (Rule BR1)</label>
+                        <div class="form-text small">When enabled, newly created businesses remain PENDING until approved.</div>
+                      </div>
+
+                      <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="cfg-duplicate-reviews" checked>
+                        <label class="form-check-label fw-semibold" for="cfg-duplicate-reviews">Limit reviews to one per customer per business (Rule BR3)</label>
+                        <div class="form-text small">Enforces authentic ratings and prevents rating inflation.</div>
+                      </div>
+
+                      <div class="row g-2 mb-3">
+                        <div class="col-6">
+                          <label class="form-label small fw-semibold text-muted">Min Allowed Rating (BR4)</label>
+                          <input type="number" id="cfg-min-rating" class="form-control" value="1" min="1" max="1" readonly>
+                        </div>
+                        <div class="col-6">
+                          <label class="form-label small fw-semibold text-muted">Max Allowed Rating (BR4)</label>
+                          <input type="number" id="cfg-max-rating" class="form-control" value="5" min="5" max="5" readonly>
+                        </div>
+                      </div>
+
+                      <button type="submit" class="btn btn-primary fw-bold">
+                        <i class="bi bi-shield-lock me-1"></i> Update Moderation Rules
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Admin Security Settings -->
+              <div class="col-12">
+                <div class="card card-ebdp">
+                  <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-key-fill text-primary me-2"></i>Administrator Security &amp; Password</h6>
+                  </div>
+                  <div class="card-body p-4">
+                    <form id="admin-password-form" class="row g-3 align-items-end">
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted">Current Password</label>
+                        <input type="password" id="admin-curr-pass" class="form-control" placeholder="Enter current admin password" required>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted">New Admin Password</label>
+                        <input type="password" id="admin-new-pass" class="form-control" placeholder="At least 6 characters" required minlength="6">
+                      </div>
+                      <div class="col-md-4">
+                        <button type="submit" class="btn btn-outline-primary fw-bold w-100">
+                          <i class="bi bi-lock-fill me-1"></i> Update Admin Password
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: Inspect Business Photo & Details before Approval -->
+  <!-- ============================================================ -->
+  <div class="modal fade" id="inspectBizModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header page-header-blue">
+          <h5 class="modal-title fw-bold"><i class="bi bi-eye me-2"></i>Review Business Submission</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <img id="inspect-biz-img"
+                 src="../images/fallback.svg"
+                 class="w-100 rounded-3 border"
+                 style="height: 260px; object-fit: cover;"
+                 alt="Submitted Business Photo"
+                 onerror="this.onerror=null;this.src=utils.getFallbackSrc()">
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h4 class="fw-bold mb-0" id="inspect-biz-name">Business Name</h4>
+            <span id="inspect-biz-status-badge"></span>
+          </div>
+          <div class="mb-3">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle" id="inspect-biz-cat">Category</span>
+          </div>
+          <p class="text-muted" id="inspect-biz-desc"></p>
+          <div class="row g-2 small text-muted border-top pt-3">
+            <div class="col-md-4"><i class="bi bi-person text-primary me-1"></i> Owner: <strong id="inspect-biz-owner"></strong></div>
+            <div class="col-md-4"><i class="bi bi-telephone text-primary me-1"></i> Phone: <strong id="inspect-biz-phone"></strong></div>
+            <div class="col-md-4"><i class="bi bi-geo-alt text-danger me-1"></i> Address: <strong id="inspect-biz-address"></strong></div>
+          </div>
+        </div>
+        <div class="modal-footer" id="inspect-biz-actions">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: Reject Business with Reason -->
+  <!-- ============================================================ -->
+  <div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title fw-bold"><i class="bi bi-x-circle me-2"></i>Reject Business Registration</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="reject-form">
+          <input type="hidden" id="reject-biz-id">
+          <div class="modal-body p-4">
+            <p class="small text-muted mb-3">Please specify why this business submission is being rejected. The business owner will see this feedback and can edit and resubmit (BR8).</p>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-muted">Rejection Reason *</label>
+              <textarea id="reject-reason" class="form-control" rows="3" placeholder="e.g. Please provide a valid shop license or clarify the exact service address in Debre Birhan..." required maxlength="255"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-danger fw-bold">Confirm Rejection</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: Add Category (FR11) -->
+  <!-- ============================================================ -->
+  <div class="modal fade" id="newCategoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header page-header-blue">
+          <h5 class="modal-title fw-bold"><i class="bi bi-folder-plus me-2"></i>Add Service Category</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="new-category-form">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-muted">Category Name *</label>
+              <input type="text" id="cat-name" class="form-control" placeholder="e.g. Solar &amp; Clean Energy" required maxlength="60">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-muted">Description</label>
+              <textarea id="cat-desc" class="form-control" rows="2" placeholder="Brief explanation of services in this category" maxlength="255"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-muted">Image Path / URL (Optional)</label>
+              <input type="text" id="cat-img" class="form-control" placeholder="/images/categories/shops-retail.jpg">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary fw-bold">Create Category</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: Edit Category (FR11) -->
+  <!-- ============================================================ -->
+  <div class="modal fade" id="editCategoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header page-header-blue">
+          <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2"></i>Edit Category</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="edit-category-form">
+          <input type="hidden" id="edit-cat-id">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-muted">Category Name *</label>
+              <input type="text" id="edit-cat-name" class="form-control" required maxlength="60">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-muted">Description</label>
+              <textarea id="edit-cat-desc" class="form-control" rows="2" maxlength="255"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-muted">Image Path / URL</label>
+              <input type="text" id="edit-cat-img" class="form-control" placeholder="/images/categories/...">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary fw-bold">Update Category</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer mt-auto py-4 bg-dark text-white-50 border-top">
+    <div class="container-fluid px-lg-4 text-center small">
+      &copy; 2026 EBDP Debre Birhan &bull; Administration Module
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS Modules -->
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+
+  <script>
+    let cachedCategories = [];
+    let cachedAllBusinesses = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Role protection (ADMIN only)
+      if (!auth.requireRole('ADMIN', 'login.html')) return;
+
+      await loadStats();
+      await loadPendingBusinesses();
+      await loadAllBusinesses();
+      await loadUsers();
+      await loadCategories();
+      await loadReports();
+      await loadPlatformSettings();
+
+      // Form bindings
+      document.getElementById('reject-form').addEventListener('submit', handleConfirmReject);
+      document.getElementById('new-category-form').addEventListener('submit', handleCreateCategory);
+      document.getElementById('edit-category-form').addEventListener('submit', handleUpdateCategory);
+
+      // Settings Forms
+      document.getElementById('admin-platform-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const platformName = document.getElementById('cfg-platform-name').value.trim();
+        const city = document.getElementById('cfg-city').value.trim();
+        const region = document.getElementById('cfg-region').value.trim();
+        const supportEmail = document.getElementById('cfg-email').value.trim();
+        const supportPhone = document.getElementById('cfg-phone').value.trim();
+        try {
+          await api.admin.updateSettings({ platformName, city, region, supportEmail, supportPhone });
+          utils.showToast('Platform details saved successfully!', 'success');
+        } catch (err) {
+          utils.showToast(err.message || 'Failed to save settings', 'danger');
+        }
+      });
+
+      document.getElementById('admin-rules-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const requireAdminApproval = document.getElementById('cfg-approval').checked;
+        const allowDuplicateReviews = !document.getElementById('cfg-duplicate-reviews').checked;
+        try {
+          await api.admin.updateSettings({ requireAdminApproval, allowDuplicateReviews });
+          utils.showToast('Moderation and business rules updated!', 'success');
+        } catch (err) {
+          utils.showToast(err.message || 'Failed to update rules', 'danger');
+        }
+      });
+
+      document.getElementById('admin-password-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const currentPassword = document.getElementById('admin-curr-pass').value;
+        const newPassword = document.getElementById('admin-new-pass').value;
+        try {
+          const res = await api.user.changePassword({ currentPassword, newPassword });
+          utils.showToast(res.message || 'Admin password changed successfully!', 'success');
+          document.getElementById('admin-password-form').reset();
+        } catch (err) {
+          utils.showToast(err.message || 'Failed to change admin password', 'danger');
+        }
+      });
+    });
+
+    async function loadPlatformSettings() {
+      try {
+        const settings = await api.admin.getSettings();
+        if (settings) {
+          if (settings.platformName) document.getElementById('cfg-platform-name').value = settings.platformName;
+          if (settings.city) document.getElementById('cfg-city').value = settings.city;
+          if (settings.region) document.getElementById('cfg-region').value = settings.region;
+          if (settings.supportEmail) document.getElementById('cfg-email').value = settings.supportEmail;
+          if (settings.supportPhone) document.getElementById('cfg-phone').value = settings.supportPhone;
+          if (typeof settings.requireAdminApproval === 'boolean') {
+            document.getElementById('cfg-approval').checked = settings.requireAdminApproval;
+          }
+          if (typeof settings.allowDuplicateReviews === 'boolean') {
+            document.getElementById('cfg-duplicate-reviews').checked = !settings.allowDuplicateReviews;
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load settings:', err);
+      }
+    }
+
+    async function handleResetDemoData() {
+      if (!confirm('Are you sure you want to reset all data back to the clean initial demo state? Any newly registered businesses will be reset.')) return;
+      try {
+        await api.admin.resetDemoData();
+        utils.showToast('Platform data reset to initial demo state!', 'success');
+        setTimeout(() => window.location.reload(), 1000);
+      } catch (err) {
+        utils.showToast(err.message || 'Reset failed', 'danger');
+      }
+    }
+
+    async function loadStats() {
+      try {
+        const stats = await api.admin.getStats();
+        document.getElementById('stat-pending').textContent = stats.pendingBusinesses || '0';
+        document.getElementById('stat-approved').textContent = stats.approvedBusinesses || '0';
+        document.getElementById('stat-users').textContent = stats.totalUsers || '0';
+        document.getElementById('stat-reviews').textContent = stats.totalReviews || '0';
+        document.getElementById('pending-tab-badge').textContent = stats.pendingBusinesses || '0';
+      } catch (err) {
+        console.error('Failed to load stats:', err);
+      }
+    }
+
+    // Open Inspect Modal for a business (shows full photo & details)
+    function inspectBusiness(id) {
+      const b = cachedAllBusinesses.find(x => x.id === id);
+      if (!b) return;
+
+      const catFallback = b.category ? b.category.imageUrl : null;
+      const img = document.getElementById('inspect-biz-img');
+      img.src = utils.getImageSrc(b.imageUrl, catFallback);
+      img.alt = b.name;
+
+      document.getElementById('inspect-biz-name').textContent = b.name;
+      document.getElementById('inspect-biz-cat').textContent = b.category ? b.category.name : 'Category';
+      document.getElementById('inspect-biz-desc').textContent = b.description || 'No description provided.';
+      document.getElementById('inspect-biz-owner').textContent = b.owner ? b.owner.username : '-';
+      document.getElementById('inspect-biz-phone').textContent = b.phone || '-';
+      document.getElementById('inspect-biz-address').textContent = b.address || '-';
+
+      const badgeHtml = b.status === 'APPROVED' ? '<span class="badge badge-approved">APPROVED</span>' :
+                        b.status === 'PENDING' ? '<span class="badge badge-pending">PENDING</span>' :
+                        '<span class="badge badge-rejected">REJECTED</span>';
+      document.getElementById('inspect-biz-status-badge').innerHTML = badgeHtml;
+
+      let actionsHtml = '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>';
+      if (b.status !== 'APPROVED') {
+        actionsHtml += `<button type="button" class="btn btn-success fw-bold" data-bs-dismiss="modal" onclick="approveBusiness(${b.id})"><i class="bi bi-check-lg me-1"></i> Approve</button>`;
+      }
+      if (b.status !== 'REJECTED') {
+        actionsHtml += `<button type="button" class="btn btn-danger fw-bold" data-bs-dismiss="modal" onclick="openRejectModal(${b.id})"><i class="bi bi-x-lg me-1"></i> Reject</button>`;
+      }
+      document.getElementById('inspect-biz-actions').innerHTML = actionsHtml;
+
+      new bootstrap.Modal(document.getElementById('inspectBizModal')).show();
+    }
+
+    // 1. Pending Businesses (FR9) - displays business thumbnails
+    async function loadPendingBusinesses() {
+      const tbody = document.getElementById('pending-table-body');
+      try {
+        const list = await api.admin.getBusinesses('PENDING');
+        document.getElementById('pending-tab-badge').textContent = list.length;
+        document.getElementById('stat-pending').textContent = list.length;
+
+        if (list.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8" class="text-center py-4 text-muted">
+                <i class="bi bi-check2-all text-primary fs-3 d-block mb-1"></i>
+                No pending business registration requests. All caught up!
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        let html = '';
+        list.forEach(b => {
+          const catFallback = b.category ? b.category.imageUrl : null;
+          const imgSrc = utils.getImageSrc(b.imageUrl, catFallback);
+          html += `
+            <tr>
+              <td>
+                <img src="${imgSrc}"
+                     class="business-thumb-sm"
+                     style="cursor: pointer;"
+                     title="Click to inspect business photo"
+                     onclick="inspectBusiness(${b.id})"
+                     alt="${utils.escapeHtml(b.name)}"
+                     onerror="this.onerror=null;this.src=utils.getFallbackSrc()">
+              </td>
+              <td class="fw-bold">
+                <a href="javascript:void(0)" class="text-decoration-none text-dark" onclick="inspectBusiness(${b.id})">${utils.escapeHtml(b.name)}</a>
+              </td>
+              <td><span class="badge bg-primary-subtle text-primary border border-primary-subtle">${utils.escapeHtml(b.category ? b.category.name : '-')}</span></td>
+              <td><span class="small text-muted"><i class="bi bi-person me-1"></i>${utils.escapeHtml(b.owner ? b.owner.username : '-')}</span></td>
+              <td class="small">${utils.escapeHtml(b.phone || '-')}</td>
+              <td class="small text-muted">${utils.escapeHtml(b.address || '-')}</td>
+              <td class="small text-muted">${utils.formatDate(b.createdAt)}</td>
+              <td class="text-end text-nowrap">
+                <button class="btn btn-outline-primary btn-sm me-1" title="Inspect Photo & Details" onclick="inspectBusiness(${b.id})">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button class="btn btn-success btn-sm fw-bold me-1" onclick="approveBusiness(${b.id})">
+                  <i class="bi bi-check-lg me-1"></i> Approve
+                </button>
+                <button class="btn btn-outline-danger btn-sm" onclick="openRejectModal(${b.id})">
+                  <i class="bi bi-x-lg me-1"></i> Reject
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+        tbody.innerHTML = html;
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-danger">Failed to load pending businesses: ${err.message}</td></tr>`;
+      }
+    }
+
+    // Approve Business (FR9)
+    async function approveBusiness(id) {
+      if (!confirm('Approve this business for public listing in Debre Birhan?')) return;
+      try {
+        await api.admin.approveBusiness(id);
+        utils.showToast('Business successfully APPROVED!', 'success');
+        await loadStats();
+        await loadPendingBusinesses();
+        await loadAllBusinesses();
+        await loadReports();
+      } catch (err) {
+        utils.showToast(err.message || 'Failed to approve business', 'danger');
+      }
+    }
+
+    // Open Reject Modal
+    function openRejectModal(id) {
+      document.getElementById('reject-biz-id').value = id;
+      document.getElementById('reject-reason').value = '';
+      const modal = new bootstrap.Modal(document.getElementById('rejectModal'));
+      modal.show();
+    }
+
+    // Confirm Reject (FR9)
+    async function handleConfirmReject(e) {
+      e.preventDefault();
+      const id = document.getElementById('reject-biz-id').value;
+      const reason = document.getElementById('reject-reason').value.trim();
+
+      try {
+        await api.admin.rejectBusiness(id, reason);
+        utils.showToast('Business registration REJECTED with note.', 'warning');
+        const modal = bootstrap.Modal.getInstance(document.getElementById('rejectModal'));
+        modal.hide();
+        await loadStats();
+        await loadPendingBusinesses();
+        await loadAllBusinesses();
+        await loadReports();
+      } catch (err) {
+        utils.showToast(err.message || 'Failed to reject business', 'danger');
+      }
+    }
+
+    // 2. All Businesses List
+    async function loadAllBusinesses() {
+      const tbody = document.getElementById('all-biz-table-body');
+      const filter = document.getElementById('biz-status-filter').value;
+      try {
+        const allList = await api.admin.getBusinesses(null);
+        cachedAllBusinesses = allList;
+        const list = filter ? allList.filter(b => b.status === filter) : allList;
+
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">No businesses found.</td></tr>';
+          return;
+        }
+
+        let html = '';
+        list.forEach(b => {
+          let badge = b.status === 'APPROVED' ? '<span class="badge badge-approved">APPROVED</span>' :
+                      b.status === 'PENDING' ? '<span class="badge badge-pending">PENDING</span>' :
+                      '<span class="badge badge-rejected">REJECTED</span>';
+          const catFallback = b.category ? b.category.imageUrl : null;
+          const imgSrc = utils.getImageSrc(b.imageUrl, catFallback);
+
+          html += `
+            <tr>
+              <td>#${b.id}</td>
+              <td>
+                <img src="${imgSrc}"
+                     class="business-thumb-sm"
+                     style="cursor: pointer;"
+                     onclick="inspectBusiness(${b.id})"
+                     alt="${utils.escapeHtml(b.name)}"
+                     onerror="this.onerror=null;this.src=utils.getFallbackSrc()">
+              </td>
+              <td class="fw-bold">${utils.escapeHtml(b.name)}</td>
+              <td>${utils.escapeHtml(b.category ? b.category.name : '-')}</td>
+              <td>${utils.escapeHtml(b.owner ? b.owner.username : '-')}</td>
+              <td>${utils.escapeHtml(b.phone || '-')}</td>
+              <td>${badge}</td>
+              <td class="text-end text-nowrap">
+                <button class="btn btn-outline-primary btn-sm py-0 me-1" onclick="inspectBusiness(${b.id})">View</button>
+                ${b.status !== 'APPROVED' ? `
+                  <button class="btn btn-outline-success btn-sm py-0 me-1" onclick="approveBusiness(${b.id})">Approve</button>
+                ` : ''}
+                ${b.status !== 'REJECTED' ? `
+                  <button class="btn btn-outline-danger btn-sm py-0" onclick="openRejectModal(${b.id})">Reject</button>
+                ` : ''}
+              </td>
+            </tr>
+          `;
+        });
+        tbody.innerHTML = html;
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-danger">${err.message}</td></tr>`;
+      }
+    }
+
+    // 3. Manage Users (FR10)
+    async function loadUsers() {
+      const tbody = document.getElementById('users-table-body');
+      try {
+        const users = await api.admin.getUsers();
+        let html = '';
+        users.forEach(u => {
+          const statusBadge = u.enabled
+            ? '<span class="badge bg-success">Active</span>'
+            : '<span class="badge bg-secondary">Disabled</span>';
+
+          const btnAction = u.enabled
+            ? `<button class="btn btn-outline-danger btn-sm" onclick="toggleUser(${u.id})"><i class="bi bi-person-x"></i> Disable</button>`
+            : `<button class="btn btn-outline-success btn-sm" onclick="toggleUser(${u.id})"><i class="bi bi-person-check"></i> Enable</button>`;
+
+          html += `
+            <tr>
+              <td>#${u.id}</td>
+              <td class="fw-bold">${utils.escapeHtml(u.username)}</td>
+              <td>${utils.escapeHtml(u.email)}</td>
+              <td><span class="badge bg-primary">${u.role}</span></td>
+              <td>${statusBadge}</td>
+              <td class="small text-muted">${utils.formatDate(u.createdAt)}</td>
+              <td class="text-end">
+                ${u.username === 'admin' ? '<span class="text-muted small">Protected</span>' : btnAction}
+              </td>
+            </tr>
+          `;
+        });
+        tbody.innerHTML = html;
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-danger">${err.message}</td></tr>`;
+      }
+    }
+
+    async function toggleUser(id) {
+      try {
+        await api.admin.toggleUserStatus(id);
+        utils.showToast('User status updated!', 'success');
+        await loadUsers();
+      } catch (err) {
+        utils.showToast(err.message || 'Failed to update user', 'danger');
+      }
+    }
+
+    // 4. Categories Management (FR11)
+    async function loadCategories() {
+      const tbody = document.getElementById('categories-table-body');
+      try {
+        cachedCategories = await api.categories.getAll();
+        let html = '';
+        cachedCategories.forEach(c => {
+          const imgSrc = utils.getImageSrc(c.imageUrl);
+          html += `
+            <tr>
+              <td>#${c.id}</td>
+              <td>
+                <img src="${imgSrc}"
+                     class="business-thumb-sm"
+                     alt="${utils.escapeHtml(c.name)}"
+                     onerror="this.onerror=null;this.src=utils.getFallbackSrc()">
+              </td>
+              <td class="fw-bold">${utils.escapeHtml(c.name)}</td>
+              <td class="text-muted small">${utils.escapeHtml(c.description || '-')}</td>
+              <td class="text-end text-nowrap">
+                <button class="btn btn-outline-primary btn-sm me-1" onclick="openEditCategoryModal(${c.id})">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-outline-danger btn-sm" onclick="deleteCategory(${c.id})">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+        tbody.innerHTML = html;
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-danger">${err.message}</td></tr>`;
+      }
+    }
+
+    async function handleCreateCategory(e) {
+      e.preventDefault();
+      const name = document.getElementById('cat-name').value.trim();
+      const description = document.getElementById('cat-desc').value.trim();
+      const imageUrl = document.getElementById('cat-img').value.trim();
+      try {
+        await api.admin.addCategory({ name, description, imageUrl: imageUrl || null });
+        utils.showToast('Category created!', 'success');
+        const modal = bootstrap.Modal.getInstance(document.getElementById('newCategoryModal'));
+        modal.hide();
+        document.getElementById('new-category-form').reset();
+        await loadCategories();
+        await loadStats();
+      } catch (err) {
+        utils.showToast(err.message || 'Failed to create category', 'danger');
+      }
+    }
+
+    function openEditCategoryModal(id) {
+      const c = cachedCategories.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('edit-cat-id').value = c.id;
+      document.getElementById('edit-cat-name').value = c.name;
+      document.getElementById('edit-cat-desc').value = c.description || '';
+      document.getElementById('edit-cat-img').value = c.imageUrl || '';
+      const modal = new bootstrap.Modal(document.getElementById('editCategoryModal'));
+      modal.show();
+    }
+
+    async function handleUpdateCategory(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-cat-id').value;
+      const name = document.getElementById('edit-cat-name').value.trim();
+      const description = document.getElementById('edit-cat-desc').value.trim();
+      const imageUrl = document.getElementById('edit-cat-img').value.trim();
+      try {
+        await api.admin.updateCategory(id, { name, description, imageUrl });
+        utils.showToast('Category updated!', 'success');
+        const modal = bootstrap.Modal.getInstance(document.getElementById('editCategoryModal'));
+        modal.hide();
+        await loadCategories();
+      } catch (err) {
+        utils.showToast(err.message || 'Failed to update category', 'danger');
+      }
+    }
+
+    async function deleteCategory(id) {
+      if (!confirm('Are you sure you want to delete this category?')) return;
+      try {
+        await api.admin.deleteCategory(id);
+        utils.showToast('Category deleted.', 'success');
+        await loadCategories();
+        await loadStats();
+      } catch (err) {
+        utils.showToast(err.message || 'Failed to delete category', 'danger');
+      }
+    }
+
+    // 5. Reports & Analytics
+    async function loadReports() {
+      const container = document.getElementById('report-summary-view');
+      try {
+        const report = await api.admin.getReports();
+
+        let categoryRows = '';
+        if (report.businessesByCategory) {
+          for (const [catName, count] of Object.entries(report.businessesByCategory)) {
+            categoryRows += `
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                ${utils.escapeHtml(catName)}
+                <span class="badge bg-primary rounded-pill">${count} business(es)</span>
+              </li>
+            `;
+          }
+        }
+
+        container.innerHTML = `
+          <div class="col-md-6">
+            <div class="card h-100 p-4 border">
+              <h6 class="fw-bold mb-3 text-dark"><i class="bi bi-pie-chart text-primary me-2"></i>Platform Summary</h6>
+              <table class="table table-sm">
+                <tbody>
+                  <tr><td>Total Registered Users:</td><th class="text-end">${report.totalUsers}</th></tr>
+                  <tr><td>- Customers:</td><td class="text-end">${report.totalCustomers}</td></tr>
+                  <tr><td>- Business Owners:</td><td class="text-end">${report.totalOwners}</td></tr>
+                  <tr><td>- Administrators:</td><td class="text-end">${report.totalAdmins}</td></tr>
+                  <tr><td colspan="2"><hr class="my-1"></td></tr>
+                  <tr><td>Total Businesses Registered:</td><th class="text-end">${report.totalBusinesses}</th></tr>
+                  <tr><td>- Approved &amp; Public:</td><td class="text-end text-success fw-bold">${report.approvedBusinesses}</td></tr>
+                  <tr><td>- Pending Approval:</td><td class="text-end text-warning fw-bold">${report.pendingBusinesses}</td></tr>
+                  <tr><td>- Rejected:</td><td class="text-end text-danger fw-bold">${report.rejectedBusinesses}</td></tr>
+                  <tr><td colspan="2"><hr class="my-1"></td></tr>
+                  <tr><td>Total Service Categories:</td><th class="text-end">${report.totalCategories}</th></tr>
+                  <tr><td>Total Customer Reviews:</td><th class="text-end">${report.totalReviews}</th></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100 p-4 border">
+              <h6 class="fw-bold mb-3 text-dark"><i class="bi bi-bar-chart text-primary me-2"></i>Business Distribution by Category</h6>
+              <ul class="list-group list-group-flush small">
+                ${categoryRows || '<li class="list-group-item text-muted">No data available</li>'}
+              </ul>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        container.innerHTML = `<div class="col-12"><div class="alert alert-danger">${err.message}</div></div>`;
+      }
+    }
+  </script>
+</body>
+</html>
