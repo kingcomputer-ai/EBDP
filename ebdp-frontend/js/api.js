@@ -7,10 +7,7 @@
  * 2. Instant Local Storage Demo DB (automatic fallback if backend server is not running yet)
  */
 
-const API_BASE = window.location.origin.includes(':8080')
-  ? `${window.location.origin}/api`
-  : 'http://localhost:8080/api';
-
+const API_BASE = '/api';
 // ============================================================
 // LOCAL STORAGE MOCK DATABASE (Offline Fallback Engine)
 // ============================================================
@@ -241,7 +238,7 @@ const api = {
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 second timeout
+      const timeoutId = setTimeout(() => controller.abort(), 3000); // 2 second timeout
       config.signal = controller.signal;
 
       const response = await fetch(`${API_BASE}${endpoint}`, config);
