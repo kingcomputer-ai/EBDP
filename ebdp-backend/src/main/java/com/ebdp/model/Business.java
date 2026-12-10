@@ -49,7 +49,7 @@ public class Business {
     @Column(name = "rejection_reason", length = 255)
     private String rejectionReason;
 
-    @Column(name = "image_url", columnDefinition = "LONGTEXT")
+    @Column(name = "image_url", columnDefinition = "TEXT")
     private String imageUrl;
 
     @Column(name = "created_at", updatable = false)
