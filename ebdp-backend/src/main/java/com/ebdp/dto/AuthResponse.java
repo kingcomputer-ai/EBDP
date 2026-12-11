@@ -10,6 +10,8 @@ public class AuthResponse {
     private String username;
     private String email;
     private Role role;
+    private String phone;
+    private String profileImage;
 
     public AuthResponse() {
     }
@@ -20,12 +22,18 @@ public class AuthResponse {
     }
 
     public AuthResponse(boolean success, String message, Long id, String username, String email, Role role) {
+        this(success, message, id, username, email, role, null, null);
+    }
+
+    public AuthResponse(boolean success, String message, Long id, String username, String email, Role role, String phone, String profileImage) {
         this.success = success;
         this.message = message;
         this.id = id;
         this.username = username;
         this.email = email;
         this.role = role;
+        this.phone = phone;
+        this.profileImage = profileImage;
     }
 
     public boolean isSuccess() {
@@ -67,6 +75,14 @@ public class AuthResponse {
     public void setEmail(String email) {
         this.email = email;
     }
+
+    public String getPhone() { return phone; }
+
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getProfileImage() { return profileImage; }
+
+    public void setProfileImage(String profileImage) { this.profileImage = profileImage; }
 
     public Role getRole() {
         return role;
