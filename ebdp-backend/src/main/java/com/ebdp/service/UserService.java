@@ -106,6 +106,25 @@ public class UserService {
     }
 
     @Transactional
+    public User updateUsername(Long id, String newUsername, String currentPassword) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("User not found."));
+        if (currentPassword == null || !passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
+            throw new IllegalArgumentException("Current password is incorrect.");
+        }
+        if (newUsername == null) throw new IllegalArgumentException("New username is required.");
+        String normalized = newUsername.trim();
+        if (normalized.length() < 3 || normalized.length() > 50 || !normalized.matches("^[A-Za-z0-9_.-]+$")) {
+            throw new IllegalArgumentException("Username must be 3-50 characters and use only letters, numbers, dots, underscores, or hyphens.");
+        }
+        if (!normalized.equalsIgnoreCase(user.getUsername()) && userRepository.existsByUsername(normalized)) {
+            throw new IllegalArgumentException("That username is already taken.");
+        }
+        user.setUsername(normalized);
+        return userRepository.save(user);
+    }
+
+    @Transactional
     public void changePassword(Long id, String currentPassword, String newPassword) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + id));
