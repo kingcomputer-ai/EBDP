@@ -770,6 +770,37 @@
         }
       });
 
+      document.getElementById('cfg-fee-type').addEventListener('change', () => {
+        const isPercent = document.getElementById('cfg-fee-type').value === 'PERCENTAGE';
+        const value = document.getElementById('cfg-fee-value');
+        value.max = isPercent ? '100' : '1000000';
+        document.getElementById('cfg-fee-help').textContent = isPercent ? '0–100% for percentage fees.' : 'Enter a fixed ETB amount (0–1,000,000).';
+      });
+
+      document.getElementById('admin-commerce-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const feeType = document.getElementById('cfg-fee-type').value;
+        const feeValue = Number(document.getElementById('cfg-fee-value').value);
+        if (!Number.isFinite(feeValue) || feeValue < 0 || (feeType === 'PERCENTAGE' && feeValue > 100) || (feeType === 'FLAT' && feeValue > 1000000)) {
+          utils.showToast('Enter a valid fee value.', 'danger');
+          return;
+        }
+        const payload = {
+          feeEnabled: document.getElementById('cfg-fee-enabled').checked,
+          feeType,
+          feeValue,
+          telebirrEnabled: document.getElementById('cfg-telebirr-enabled').checked,
+          cbeBirrEnabled: document.getElementById('cfg-cbe-enabled').checked,
+          paymentNotice: document.getElementById('cfg-payment-notice').value.trim()
+        };
+        try {
+          await api.admin.updateSettings(payload);
+          utils.showToast('Fee and payment settings saved!', 'success');
+        } catch (err) {
+          utils.showToast(err.message || 'Failed to save fee and payment settings.', 'danger');
+        }
+      });
+
       document.getElementById('admin-password-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const currentPassword = document.getElementById('admin-curr-pass').value;
@@ -799,6 +830,13 @@
           if (typeof settings.allowDuplicateReviews === 'boolean') {
             document.getElementById('cfg-duplicate-reviews').checked = !settings.allowDuplicateReviews;
           }
+          document.getElementById('cfg-fee-enabled').checked = Boolean(settings.feeEnabled);
+          document.getElementById('cfg-fee-type').value = settings.feeType || 'PERCENTAGE';
+          document.getElementById('cfg-fee-value').value = Number(settings.feeValue || 0);
+          document.getElementById('cfg-telebirr-enabled').checked = Boolean(settings.telebirrEnabled);
+          document.getElementById('cfg-cbe-enabled').checked = Boolean(settings.cbeBirrEnabled);
+          document.getElementById('cfg-payment-notice').value = settings.paymentNotice || '';
+          document.getElementById('cfg-fee-type').dispatchEvent(new Event('change'));
         }
       } catch (err) {
         console.warn('Could not load settings:', err);
