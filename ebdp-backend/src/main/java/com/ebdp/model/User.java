@@ -39,6 +39,13 @@ public class User {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    @Column(length = 30)
+    private String phone;
+
+    @JsonIgnore
+    @Column(name = "profile_image", columnDefinition = "TEXT")
+    private String profileImage;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
@@ -93,6 +100,14 @@ public class User {
     public void setRole(Role role) {
         this.role = role;
     }
+
+    public String getPhone() { return phone; }
+
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getProfileImage() { return profileImage; }
+
+    public void setProfileImage(String profileImage) { this.profileImage = profileImage; }
 
     public boolean isEnabled() {
         return enabled;
