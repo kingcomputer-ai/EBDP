@@ -109,7 +109,9 @@ public class AuthController {
                 user.getId(),
                 user.getUsername(),
                 user.getEmail(),
-                user.getRole()
+                user.getRole(),
+                user.getPhone(),
+                user.getProfileImage()
         );
         return ResponseEntity.ok(response);
     }
