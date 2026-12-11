@@ -61,6 +61,40 @@
 
   <!-- Main Content -->
   <div class="container py-5">
+    <!-- Live Owner Overview -->
+    <section class="row g-3 mb-4" aria-label="Business overview">
+      <div class="col-6 col-lg">
+        <div class="card card-ebdp h-100"><div class="card-body d-flex align-items-center gap-3">
+          <span class="rounded-3 bg-primary-subtle text-primary p-3"><i class="bi bi-buildings fs-4"></i></span>
+          <div><div class="small text-muted">My Businesses</div><div class="h4 fw-bold mb-0" id="owner-stat-total">—</div></div>
+        </div></div>
+      </div>
+      <div class="col-6 col-lg">
+        <div class="card card-ebdp h-100"><div class="card-body d-flex align-items-center gap-3">
+          <span class="rounded-3 bg-success-subtle text-success p-3"><i class="bi bi-check-circle fs-4"></i></span>
+          <div><div class="small text-muted">Approved</div><div class="h4 fw-bold mb-0" id="owner-stat-approved">—</div></div>
+        </div></div>
+      </div>
+      <div class="col-6 col-lg">
+        <div class="card card-ebdp h-100"><div class="card-body d-flex align-items-center gap-3">
+          <span class="rounded-3 bg-warning-subtle text-warning p-3"><i class="bi bi-hourglass-split fs-4"></i></span>
+          <div><div class="small text-muted">Pending</div><div class="h4 fw-bold mb-0" id="owner-stat-pending">—</div></div>
+        </div></div>
+      </div>
+      <div class="col-6 col-lg">
+        <div class="card card-ebdp h-100"><div class="card-body d-flex align-items-center gap-3">
+          <span class="rounded-3 bg-danger-subtle text-danger p-3"><i class="bi bi-x-circle fs-4"></i></span>
+          <div><div class="small text-muted">Rejected</div><div class="h4 fw-bold mb-0" id="owner-stat-rejected">—</div></div>
+        </div></div>
+      </div>
+      <div class="col-6 col-lg">
+        <div class="card card-ebdp h-100"><div class="card-body d-flex align-items-center gap-3">
+          <span class="rounded-3 bg-info-subtle text-info p-3"><i class="bi bi-chat-left-text fs-4"></i></span>
+          <div><div class="small text-muted">Reviews</div><div class="h4 fw-bold mb-0" id="owner-stat-reviews">—</div></div>
+        </div></div>
+      </div>
+    </section>
+
     <!-- Owner Navigation Tabs -->
     <ul class="nav nav-pills mb-4 gap-2" id="ownerTabs" role="tablist">
       <li class="nav-item">
@@ -78,10 +112,16 @@
     <div class="tab-content" id="ownerTabsContent">
       <!-- TAB 1: BUSINESSES -->
       <div class="tab-pane fade show active" id="owner-tab-businesses" role="tabpanel">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
           <h4 class="fw-bold text-dark mb-0"><i class="bi bi-buildings text-primary me-2"></i>My Registered Businesses</h4>
-          <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2" id="owner-biz-count">0 businesses</span>
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2" id="owner-biz-count">0 businesses</span>
+            <button class="btn btn-outline-primary btn-sm fw-semibold" id="owner-refresh-btn" type="button">
+              <i class="bi bi-arrow-clockwise me-1"></i><span>Refresh</span>
+            </button>
+          </div>
         </div>
+        <p class="small text-muted mb-3">Last updated: <span id="owner-last-updated">Not yet updated</span> <span id="owner-refresh-status" class="ms-1" aria-live="polite"></span></p>
 
         <!-- Businesses Cards / Status Container -->
         <div id="businesses-container">
@@ -463,6 +503,15 @@
       await loadCategories();
       await loadOwnerBusinesses();
 
+      document.getElementById('owner-refresh-btn').addEventListener('click', () => loadOwnerBusinesses({ manual: true }));
+      // Keep the dashboard current while it is visible; avoid background polling in hidden tabs.
+      setInterval(() => {
+        if (!document.hidden) loadOwnerBusinesses();
+      }, 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) loadOwnerBusinesses();
+      });
+
       // New Business submit
       document.getElementById('new-business-form').addEventListener('submit', handleCreateBusiness);
       // Edit Business submit
@@ -590,11 +639,23 @@
       }
     }
 
-    async function loadOwnerBusinesses() {
+    async function loadOwnerBusinesses(options = {}) {
       const container = document.getElementById('businesses-container');
+      const refreshBtn = document.getElementById('owner-refresh-btn');
+      const refreshStatus = document.getElementById('owner-refresh-status');
+      if (refreshBtn) refreshBtn.disabled = true;
+      if (refreshStatus) refreshStatus.textContent = 'Updating…';
       try {
         myBusinesses = await api.owner.getMyBusinesses();
         document.getElementById('owner-biz-count').textContent = `${myBusinesses.length} business(es)`;
+        const count = status => myBusinesses.filter(b => b.status === status).length;
+        document.getElementById('owner-stat-total').textContent = myBusinesses.length;
+        document.getElementById('owner-stat-approved').textContent = count('APPROVED');
+        document.getElementById('owner-stat-pending').textContent = count('PENDING');
+        document.getElementById('owner-stat-rejected').textContent = count('REJECTED');
+        document.getElementById('owner-stat-reviews').textContent = myBusinesses.reduce((sum, b) => sum + (Number(b.reviewCount) || 0), 0);
+        document.getElementById('owner-last-updated').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (refreshStatus) refreshStatus.textContent = 'Up to date';
 
         if (myBusinesses.length === 0) {
           container.innerHTML = `
@@ -715,7 +776,10 @@
 
         container.innerHTML = html;
       } catch (err) {
-        container.innerHTML = `<div class="alert alert-danger">Failed to load businesses: ${err.message}</div>`;
+        if (!myBusinesses.length) container.innerHTML = `<div class="alert alert-danger">Failed to load businesses: ${utils.escapeHtml(err.message || 'Please try again.')}</div>`;
+        if (refreshStatus) refreshStatus.textContent = 'Update failed — try again';
+      } finally {
+        if (refreshBtn) refreshBtn.disabled = false;
       }
     }
 
