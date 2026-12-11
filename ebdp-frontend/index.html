@@ -11,7 +11,20 @@
   <!-- Custom CSS -->
   <link href="css/style.css" rel="stylesheet">
 </head>
-<body>
+<body>\n
+  <!-- EBDP Welcome / Initial Page Loader -->
+  <div id="ebdp-page-loader" class="ebdp-page-loader" role="status" aria-live="polite" aria-label="Loading EBDP">
+    <div class="ebdp-loader-content">
+      <div class="ebdp-loader-logo-wrap">
+        <img src="images/logo.png" alt="EBDP" class="ebdp-loader-logo" onerror="this.onerror=null;this.src='images/logo.svg'">
+      </div>
+      <div class="ebdp-loader-title">Welcome to <span>EBDP</span></div>
+      <p class="ebdp-loader-subtitle">Ethiopian Business Digital Platform</p>
+      <div class="ebdp-loader-track" aria-hidden="true"><span></span></div>
+      <div class="ebdp-loader-caption">Preparing your local business directory...</div>
+    </div>
+  </div>
+
 
   <!-- Top Blue Accent Bar -->
   <div class="ebdp-top-bar"></div>
@@ -138,7 +151,11 @@
               </button>
             </li>
           </ul>
-          <a href="pages/businesses.html" class="btn btn-outline-primary btn-sm fw-semibold">See All <i class="bi bi-arrow-right"></i></a>
+          <div class="d-flex align-items-center gap-2">
+            <span id="homepage-last-updated" class="small text-muted d-none d-md-inline">Loading live data...</span>
+            <button type="button" id="refresh-home-data" class="btn btn-outline-primary btn-sm fw-semibold"><i class="bi bi-arrow-clockwise me-1"></i> Refresh</button>
+            <a href="pages/businesses.html" class="btn btn-outline-primary btn-sm fw-semibold">See All <i class="bi bi-arrow-right"></i></a>
+          </div>
         </div>
       </div>
 
@@ -259,29 +276,12 @@
     let activeHomeTab = 'featured';
     let activeSuggestionIdx = -1;
 
+    let homepageRefreshInProgress = false;
+
     document.addEventListener('DOMContentLoaded', async () => {
-      // Load categories & approved businesses in parallel (only 2 API requests)
-      try {
-        const [categories, businesses] = await Promise.all([
-          api.categories.getAll(),
-          api.businesses.search({})
-        ]);
+      await refreshHomepageData();
 
-        cachedCategories = Array.isArray(categories) ? categories : [];
-        cachedBusinesses = Array.isArray(businesses) ? businesses : [];
-
-        renderCategoriesSection(cachedCategories, cachedBusinesses);
-        renderHomeBusinessesTab(activeHomeTab);
-        updateRealMetrics(cachedCategories, cachedBusinesses);
-      } catch (err) {
-        console.error('Failed to load homepage data:', err);
-        document.getElementById('categories-grid').innerHTML =
-          '<div class="col-12"><div class="alert alert-danger">Unable to load categories right now.</div></div>';
-        document.getElementById('featured-businesses').innerHTML =
-          '<div class="col-12"><div class="alert alert-danger">Unable to load businesses right now.</div></div>';
-      }
-
-      // Bind Interactive Business Tabs (Featured / Popular / Recently Added)
+      // Interactive Business Tabs (Featured / Popular / Recently Added)
       document.querySelectorAll('#home-business-tabs button[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('#home-business-tabs button').forEach(b => b.classList.remove('active'));
@@ -291,9 +291,56 @@
         });
       });
 
-      // Setup Hero Search Suggestions & Submit
+      // Manual refresh keeps the directory current without reloading the page.
+      const refreshButton = document.getElementById('refresh-home-data');
+      if (refreshButton) refreshButton.addEventListener('click', refreshHomepageData);
+
+      // Refresh when a visitor returns to this tab; background tabs are not polled.
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshHomepageData();
+      });
+      window.setInterval(() => {
+        if (!document.hidden) refreshHomepageData();
+      }, 60000);
+
       setupHeroSearch();
     });
+
+    async function refreshHomepageData() {
+      if (homepageRefreshInProgress) return;
+      homepageRefreshInProgress = true;
+      const refreshButton = document.getElementById('refresh-home-data');
+      const refreshLabel = refreshButton ? refreshButton.innerHTML : '';
+      if (refreshButton) {
+        refreshButton.disabled = true;
+        refreshButton.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Updating';
+      }
+
+      try {
+        const [categories, businesses] = await Promise.all([
+          api.categories.getAll(),
+          api.businesses.search({})
+        ]);
+        cachedCategories = Array.isArray(categories) ? categories : [];
+        cachedBusinesses = Array.isArray(businesses) ? businesses : [];
+        renderCategoriesSection(cachedCategories, cachedBusinesses);
+        renderHomeBusinessesTab(activeHomeTab);
+        updateRealMetrics(cachedCategories, cachedBusinesses);
+        const updatedAt = document.getElementById('homepage-last-updated');
+        if (updatedAt) updatedAt.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      } catch (err) {
+        console.error('Failed to refresh homepage data:', err);
+        const errorMessage = '<div class="col-12"><div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-0"><span><i class="bi bi-wifi-off me-2"></i>Could not refresh live data. Check your connection and try again.</span><button type="button" class="btn btn-sm btn-outline-primary" onclick="refreshHomepageData()">Try Again</button></div></div>';
+        if (!cachedCategories.length) document.getElementById('categories-grid').innerHTML = errorMessage;
+        if (!cachedBusinesses.length) document.getElementById('featured-businesses').innerHTML = errorMessage;
+      } finally {
+        homepageRefreshInProgress = false;
+        if (refreshButton) {
+          refreshButton.disabled = false;
+          refreshButton.innerHTML = refreshLabel || '<i class="bi bi-arrow-clockwise me-1"></i> Refresh';
+        }
+      }
+    }
 
     function renderCategoriesSection(categories, businesses) {
       const catSelect = document.getElementById('hero-category');
