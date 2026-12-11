@@ -1,7 +1,7 @@
 /* ============================================================
    Ethiopian Business Digital Platform (EBDP)
    Debre Birhan, Ethiopia
-   Modern Blue & White Professional Stylesheet
+   Ethiopian Green & Gold Professional Stylesheet
 ============================================================ */
 
 :root {
@@ -565,3 +565,104 @@ footer a:hover {
 .filter-chip button:hover {
   opacity: 1;
 }
+
+
+/* ============================================================
+   EBDP Ethiopian Green & Gold Theme Refresh
+   Keeps the existing layout and interactions; updates colors only.
+============================================================ */
+:root {
+  --primary-color: #167447;
+  --primary-hover: #105b37;
+  --primary-light: #eaf5ee;
+  --primary-border: #b8d9c4;
+  --secondary-color: #267c52;
+  --accent-gold: #d6a52c;
+  --accent-green: #167447;
+  --accent-green-soft: #eaf5ee;
+  --accent-green-border: #b8d9c4;
+  --dark-slate: #123629;
+  --card-shadow: 0 4px 16px rgba(18, 54, 41, 0.07);
+  --card-hover-shadow: 0 12px 28px rgba(18, 54, 41, 0.13);
+}
+.ebdp-top-bar {
+  background: linear-gradient(90deg, #12633d 0%, #1b8050 55%, #d6a52c 100%);
+}
+.navbar-ebdp .navbar-brand { color: #145c3b !important; }
+.navbar-ebdp .nav-link:hover,
+.navbar-ebdp .nav-link.active {
+  color: var(--primary-color) !important;
+  background-color: var(--primary-light);
+}
+.hero-section {
+  background-color: #123629;
+  background-image: linear-gradient(135deg, rgba(12, 48, 34, 0.91) 0%, rgba(22, 116, 71, 0.82) 100%), url('../images/hero-banner.jpg');
+}
+.btn-primary, .btn-success {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+.btn-primary:hover, .btn-success:hover {
+  background-color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  box-shadow: 0 4px 12px rgba(22, 116, 71, 0.24);
+}
+.btn-outline-primary, .btn-outline-success {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+.btn-outline-primary:hover, .btn-outline-success:hover {
+  background-color: var(--primary-color) !important;
+  color: #fff !important;
+}
+.card-ebdp:hover { border-color: var(--primary-border); }
+.business-card-category-badge { color: var(--primary-color); }
+.category-card:hover { border-color: var(--primary-color); }
+.image-upload-dropzone { border-color: var(--primary-border); }
+.image-upload-dropzone:hover {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+}
+.stat-card { border-left-color: var(--primary-color); }
+.stat-card.users { border-left-color: #167447; }
+.auth-header {
+  background: linear-gradient(135deg, #124b32 0%, #1b8050 100%);
+}
+footer {
+  background-color: #102f25;
+  border-top-color: #1b4937;
+}
+footer a:hover { color: #e3bb55; }
+.page-header-blue {
+  background: linear-gradient(120deg, #124b32 0%, #167447 72%, #1b8050 100%);
+}
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link,
+.list-group-item.active {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+.badge-verified-green {
+  background-color: #eaf5ee;
+  color: #145c3b;
+  border-color: #b8d9c4;
+}
+.clickable-card:focus-visible { outline-color: rgba(22, 116, 71, 0.45); }
+.suggestion-item:hover,
+.suggestion-item.active {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+}
+.filter-chip {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  border-color: var(--primary-border);
+}
+/* Bootstrap utility overrides used throughout the existing pages */
+.text-primary { color: #167447 !important; }
+.bg-primary { background-color: #167447 !important; }
+.border-primary { border-color: #167447 !important; }
+.btn-link { color: #167447; }
+.btn-link:hover { color: #105b37; }
+.spinner-border.text-primary { color: #167447 !important; }
+.text-warning { color: #c18a16 !important; }
