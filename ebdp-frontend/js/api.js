@@ -372,6 +372,21 @@ const api = {
       throw new Error('User not found');
     }
 
+    if (endpoint === '/auth/username' && method === 'PUT') {
+      if (!currentUser) throw new Error('Not authenticated');
+      const users = localDB.get('users');
+      const idx = users.findIndex(u => u.id === currentUser.id);
+      if (idx < 0) throw new Error('User not found');
+      const next = (body.newUsername || '').trim();
+      if (!/^[A-Za-z0-9_.-]{3,50}$/.test(next)) throw new Error('Username must be 3-50 characters and use only letters, numbers, dots, underscores, or hyphens.');
+      if (users.some((u, i) => i !== idx && u.username.toLowerCase() === next.toLowerCase())) throw new Error('That username is already taken.');
+      users[idx].username = next;
+      localDB.save('users', users);
+      const updated = { ...currentUser, username: next };
+      localStorage.setItem('ebdp_user', JSON.stringify(updated));
+      return { success: true, message: 'Username updated successfully!', ...updated };
+    }
+
     if (endpoint === '/auth/change-password' && method === 'PUT') {
       if (!currentUser) throw new Error('Not authenticated');
       if (!body.newPassword || body.newPassword.length < 6) {
@@ -832,6 +847,7 @@ const api = {
   user: {
     updateProfile(payload) { return api.request('/auth/profile', { method: 'PUT', body: payload }); },
     changePassword(payload) { return api.request('/auth/change-password', { method: 'PUT', body: payload }); }
+    updateUsername(payload) { return api.request('/auth/username', { method: 'PUT', body: payload }); }
   },
 
   // Admin

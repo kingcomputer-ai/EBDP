@@ -133,6 +133,21 @@ public class AuthController {
         }
     }
 
+    @PutMapping("/username")
+    public ResponseEntity<?> updateUsername(@AuthenticationPrincipal UserPrincipal principal,
+                                             @RequestBody java.util.Map<String, String> body) {
+        if (principal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        try {
+            User updated = userService.updateUsername(principal.getId(), body.get("newUsername"), body.get("currentPassword"));
+            principal.getUser().setUsername(updated.getUsername());
+            return ResponseEntity.ok(new AuthResponse(true, "Username updated successfully!",
+                    updated.getId(), updated.getUsername(), updated.getEmail(), updated.getRole(),
+                    updated.getPhone(), updated.getProfileImage()));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(new AuthResponse(false, e.getMessage()));
+        }
+    }
+
     @PutMapping("/change-password")
     public ResponseEntity<?> changePassword(@AuthenticationPrincipal UserPrincipal principal, @RequestBody java.util.Map<String, String> body) {
         if (principal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
