@@ -238,7 +238,7 @@ const api = {
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3000); // 2 second timeout
+      const timeoutId = setTimeout(() => controller.abort(), 120000); // Allow Render free instances to wake from cold start
       config.signal = controller.signal;
 
       const response = await fetch(`${API_BASE}${endpoint}`, config);
