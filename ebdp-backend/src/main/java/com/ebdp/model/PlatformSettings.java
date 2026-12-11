@@ -9,8 +9,7 @@ public class PlatformSettings {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Lob
-    @Column(name = "settings_json", nullable = false)
+    @Column(name = "settings_json", nullable = false, columnDefinition = "TEXT")
     private String settingsJson;
 
     public PlatformSettings() {}
