@@ -319,6 +319,47 @@
               </button>
             </div>
 
+            <div class="card card-ebdp mb-4">
+              <div class="card-header bg-white py-3 border-bottom">
+                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-person-circle text-primary me-2"></i>My Administrator Profile</h6>
+              </div>
+              <div class="card-body p-4">
+                <form id="admin-profile-form" class="row g-3 align-items-center">
+                  <div class="col-md-3 text-center">
+                    <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center overflow-hidden border border-3 border-white shadow" style="width: 104px; height: 104px;">
+                      <img id="admin-profile-avatar" class="d-none w-100 h-100" style="object-fit: cover;" alt="Your profile photo">
+                      <i id="admin-profile-avatar-icon" class="bi bi-person fs-1"></i>
+                    </div>
+                    <div class="d-flex justify-content-center flex-wrap gap-2 mt-2">
+                      <label for="admin-profile-image-input" class="btn btn-outline-primary btn-sm mb-0"><i class="bi bi-camera me-1"></i>Upload photo</label>
+                      <input type="file" id="admin-profile-image-input" class="d-none" accept="image/jpeg,image/png,image/webp">
+                      <button type="button" id="admin-remove-profile-image" class="btn btn-outline-secondary btn-sm">Remove</button>
+                    </div>
+                    <small class="text-muted d-block mt-1">JPG, PNG or WEBP · max 5 MB</small>
+                  </div>
+                  <div class="col-md-9">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold text-muted">Username</label>
+                        <input type="text" id="admin-profile-username" class="form-control" disabled>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold text-muted">Email Address</label>
+                        <input type="email" id="admin-profile-email" class="form-control" required>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold text-muted">Phone Number</label>
+                        <input type="tel" id="admin-profile-phone" class="form-control" maxlength="30" placeholder="+251 9XX XXX XXX">
+                      </div>
+                      <div class="col-12">
+                        <button type="submit" class="btn btn-primary fw-bold"><i class="bi bi-check2-circle me-1"></i>Save My Profile</button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
             <div class="row g-4">
               <!-- General System Settings -->
               <div class="col-lg-6">
@@ -590,6 +631,49 @@
     document.addEventListener('DOMContentLoaded', async () => {
       // Role protection (ADMIN only)
       if (!auth.requireRole('ADMIN', 'login.html')) return;
+
+      const adminUser = auth.getUser();
+      let adminProfileImageDraft = adminUser.profileImage || '';
+      const adminAvatarImage = document.getElementById('admin-profile-avatar');
+      const adminAvatarIcon = document.getElementById('admin-profile-avatar-icon');
+      document.getElementById('admin-profile-username').value = adminUser.username || '';
+      document.getElementById('admin-profile-email').value = adminUser.email || '';
+      document.getElementById('admin-profile-phone').value = adminUser.phone || '';
+      utils.setProfileAvatar(adminAvatarImage, adminAvatarIcon, adminProfileImageDraft);
+      document.getElementById('admin-profile-image-input').addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+          adminProfileImageDraft = await utils.compressProfileImage(file);
+          utils.setProfileAvatar(adminAvatarImage, adminAvatarIcon, adminProfileImageDraft);
+          utils.showToast('Profile photo ready. Save your profile to keep it.', 'success');
+        } catch (err) {
+          utils.showToast(err.message, 'warning');
+          event.target.value = '';
+        }
+      });
+      document.getElementById('admin-remove-profile-image').addEventListener('click', () => {
+        adminProfileImageDraft = '';
+        utils.setProfileAvatar(adminAvatarImage, adminAvatarIcon, '');
+        document.getElementById('admin-profile-image-input').value = '';
+      });
+      document.getElementById('admin-profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('admin-profile-email').value.trim();
+        const phone = document.getElementById('admin-profile-phone').value.trim();
+        try {
+          const res = await api.user.updateProfile({ email, phone, profileImage: adminProfileImageDraft });
+          adminUser.email = email;
+          adminUser.phone = phone;
+          adminUser.profileImage = res.profileImage !== undefined ? res.profileImage : adminProfileImageDraft;
+          adminProfileImageDraft = adminUser.profileImage || '';
+          utils.setProfileAvatar(adminAvatarImage, adminAvatarIcon, adminProfileImageDraft);
+          auth.setUser(adminUser);
+          utils.showToast(res.message || 'Administrator profile updated!', 'success');
+        } catch (err) {
+          utils.showToast(err.message || 'Failed to update profile', 'danger');
+        }
+      });
 
       await loadStats();
       await loadPendingBusinesses();
