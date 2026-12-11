@@ -440,6 +440,60 @@
                 </div>
               </div>
 
+              <!-- Platform monetization and payment settings -->
+              <div class="col-12">
+                <div class="card card-ebdp">
+                  <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-cash-coin text-primary me-2"></i>Platform Fees &amp; Payment Options</h6>
+                  </div>
+                  <div class="card-body p-4">
+                    <form id="admin-commerce-form" class="row g-3">
+                      <div class="col-md-4">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" id="cfg-fee-enabled">
+                          <label class="form-check-label fw-semibold" for="cfg-fee-enabled">Enable platform fee</label>
+                        </div>
+                        <div class="form-text">Configuration only; no fee is charged until a verified payment flow is implemented.</div>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted" for="cfg-fee-type">Fee type</label>
+                        <select class="form-select" id="cfg-fee-type">
+                          <option value="PERCENTAGE">Percentage (%)</option>
+                          <option value="FLAT">Fixed amount (ETB)</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted" for="cfg-fee-value">Fee value</label>
+                        <input class="form-control" type="number" id="cfg-fee-value" min="0" max="100" step="0.01" value="0" required>
+                        <div class="form-text" id="cfg-fee-help">0–100% for percentage fees.</div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" id="cfg-telebirr-enabled">
+                          <label class="form-check-label fw-semibold" for="cfg-telebirr-enabled">Show Telebirr as an available option</label>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" id="cfg-cbe-enabled">
+                          <label class="form-check-label fw-semibold" for="cfg-cbe-enabled">Show CBE Birr as an available option</label>
+                        </div>
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label small fw-semibold text-muted" for="cfg-payment-notice">Payment information shown to users</label>
+                        <textarea class="form-control" id="cfg-payment-notice" rows="2" maxlength="500">Payment options will be available after merchant verification.</textarea>
+                      </div>
+                      <div class="col-12">
+                        <div class="alert alert-warning small mb-0">Do not enter merchant passwords, API keys, PINs, or secret credentials here. Payment options remain informational until server-side provider verification is connected.</div>
+                      </div>
+                      <div class="col-12">
+                        <button type="submit" class="btn btn-primary fw-bold"><i class="bi bi-check2-circle me-1"></i> Save Fee &amp; Payment Settings</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
               <!-- Admin Security Settings -->
               <div class="col-12">
                 <div class="card card-ebdp">
