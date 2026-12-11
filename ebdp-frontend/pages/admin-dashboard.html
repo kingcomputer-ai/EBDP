@@ -1031,53 +1031,105 @@
       const container = document.getElementById('report-summary-view');
       try {
         const report = await api.admin.getReports();
-
-        let categoryRows = '';
-        if (report.businessesByCategory) {
-          for (const [catName, count] of Object.entries(report.businessesByCategory)) {
-            categoryRows += `
-              <li class="list-group-item d-flex justify-content-between align-items-center">
-                ${utils.escapeHtml(catName)}
-                <span class="badge bg-primary rounded-pill">${count} business(es)</span>
-              </li>
-            `;
-          }
-        }
+        const totalBusinesses = Number(report.totalBusinesses) || 0;
+        const approved = Number(report.approvedBusinesses) || 0;
+        const pending = Number(report.pendingBusinesses) || 0;
+        const rejected = Number(report.rejectedBusinesses) || 0;
+        const totalUsers = Number(report.totalUsers) || 0;
+        const totalReviews = Number(report.totalReviews) || 0;
+        const maxStatus = Math.max(approved, pending, rejected, 1);
+        const categoryEntries = Object.entries(report.businessesByCategory || {})
+          .map(([name, count]) => [name, Number(count) || 0])
+          .sort((a, b) => b[1] - a[1]);
+        const maxCategory = Math.max(...categoryEntries.map(([, count]) => count), 1);
+        const categoryRows = categoryEntries.map(([name, count]) => {
+          const width = Math.round((count / maxCategory) * 100);
+          return `
+            <div class="ebdp-report-category">
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <span class="fw-semibold text-truncate">${utils.escapeHtml(name)}</span>
+                <span class="small fw-bold text-muted">${count}</span>
+              </div>
+              <div class="progress ebdp-report-progress" role="progressbar" aria-label="${utils.escapeHtml(name)} businesses" aria-valuenow="${count}" aria-valuemin="0" aria-valuemax="${maxCategory}">
+                <div class="progress-bar" style="width: ${width}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
 
         container.innerHTML = `
-          <div class="col-md-6">
-            <div class="card h-100 p-4 border">
-              <h6 class="fw-bold mb-3 text-dark"><i class="bi bi-pie-chart text-primary me-2"></i>Platform Summary</h6>
-              <table class="table table-sm">
-                <tbody>
-                  <tr><td>Total Registered Users:</td><th class="text-end">${report.totalUsers}</th></tr>
-                  <tr><td>- Customers:</td><td class="text-end">${report.totalCustomers}</td></tr>
-                  <tr><td>- Business Owners:</td><td class="text-end">${report.totalOwners}</td></tr>
-                  <tr><td>- Administrators:</td><td class="text-end">${report.totalAdmins}</td></tr>
-                  <tr><td colspan="2"><hr class="my-1"></td></tr>
-                  <tr><td>Total Businesses Registered:</td><th class="text-end">${report.totalBusinesses}</th></tr>
-                  <tr><td>- Approved &amp; Public:</td><td class="text-end text-success fw-bold">${report.approvedBusinesses}</td></tr>
-                  <tr><td>- Pending Approval:</td><td class="text-end text-warning fw-bold">${report.pendingBusinesses}</td></tr>
-                  <tr><td>- Rejected:</td><td class="text-end text-danger fw-bold">${report.rejectedBusinesses}</td></tr>
-                  <tr><td colspan="2"><hr class="my-1"></td></tr>
-                  <tr><td>Total Service Categories:</td><th class="text-end">${report.totalCategories}</th></tr>
-                  <tr><td>Total Customer Reviews:</td><th class="text-end">${report.totalReviews}</th></tr>
-                </tbody>
-              </table>
+          <style>
+            .ebdp-report-kpi { border: 1px solid #e7eee9; border-radius: 14px; padding: 18px; height: 100%; background: #fff; }
+            .ebdp-report-kpi .kpi-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: #eaf5ee; color: #167447; font-size: 1.15rem; }
+            .ebdp-report-kpi .kpi-value { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 800; color: #123629; line-height: 1.2; }
+            .ebdp-report-panel { border: 1px solid #e7eee9; border-radius: 16px; background: #fff; height: 100%; overflow: hidden; }
+            .ebdp-report-panel-head { padding: 18px 20px; border-bottom: 1px solid #edf1ee; }
+            .ebdp-report-panel-body { padding: 20px; }
+            .ebdp-report-progress { height: 9px; border-radius: 20px; background: #edf2ee; }
+            .ebdp-report-progress .progress-bar { background: linear-gradient(90deg, #167447, #d6a52c); border-radius: 20px; }
+            .ebdp-report-category + .ebdp-report-category { margin-top: 18px; }
+            .ebdp-report-status-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+            .ebdp-report-status-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+            .ebdp-report-status-track { height: 10px; border-radius: 20px; overflow: hidden; background: #edf2ee; flex: 1; }
+            .ebdp-report-status-fill { height: 100%; border-radius: inherit; }
+            @media print { .navbar, .ebdp-top-bar, .page-header-blue, #adminTabs { display: none !important; } .ebdp-report-panel, .ebdp-report-kpi { break-inside: avoid; box-shadow: none !important; } }
+          </style>
+          <div class="col-6 col-xl-3">
+            <div class="ebdp-report-kpi">
+              <div class="d-flex justify-content-between align-items-start mb-3"><span class="small text-muted fw-semibold">Total users</span><span class="kpi-icon"><i class="bi bi-people"></i></span></div>
+              <div class="kpi-value">${totalUsers.toLocaleString()}</div><div class="small text-muted mt-1">Registered accounts</div>
             </div>
           </div>
-
-          <div class="col-md-6">
-            <div class="card h-100 p-4 border">
-              <h6 class="fw-bold mb-3 text-dark"><i class="bi bi-bar-chart text-primary me-2"></i>Business Distribution by Category</h6>
-              <ul class="list-group list-group-flush small">
-                ${categoryRows || '<li class="list-group-item text-muted">No data available</li>'}
-              </ul>
+          <div class="col-6 col-xl-3">
+            <div class="ebdp-report-kpi">
+              <div class="d-flex justify-content-between align-items-start mb-3"><span class="small text-muted fw-semibold">Businesses</span><span class="kpi-icon"><i class="bi bi-shop"></i></span></div>
+              <div class="kpi-value">${totalBusinesses.toLocaleString()}</div><div class="small text-muted mt-1">All submission statuses</div>
             </div>
           </div>
+          <div class="col-6 col-xl-3">
+            <div class="ebdp-report-kpi">
+              <div class="d-flex justify-content-between align-items-start mb-3"><span class="small text-muted fw-semibold">Customer reviews</span><span class="kpi-icon"><i class="bi bi-chat-square-text"></i></span></div>
+              <div class="kpi-value">${totalReviews.toLocaleString()}</div><div class="small text-muted mt-1">Published feedback records</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="ebdp-report-kpi">
+              <div class="d-flex justify-content-between align-items-start mb-3"><span class="small text-muted fw-semibold">Approval rate</span><span class="kpi-icon"><i class="bi bi-patch-check"></i></span></div>
+              <div class="kpi-value">${totalBusinesses ? Math.round((approved / totalBusinesses) * 100) : 0}%</div><div class="small text-muted mt-1">Approved businesses</div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <section class="ebdp-report-panel">
+              <div class="ebdp-report-panel-head d-flex justify-content-between align-items-center">
+                <div><h6 class="fw-bold mb-1">Business distribution</h6><p class="small text-muted mb-0">Registered businesses by service category</p></div>
+                <i class="bi bi-bar-chart-line fs-4 text-success"></i>
+              </div>
+              <div class="ebdp-report-panel-body">
+                ${categoryRows || '<div class="text-center text-muted py-4"><i class="bi bi-bar-chart fs-2 d-block mb-2"></i>No category data available yet.</div>'}
+              </div>
+            </section>
+          </div>
+          <div class="col-lg-5">
+            <section class="ebdp-report-panel">
+              <div class="ebdp-report-panel-head"><h6 class="fw-bold mb-1">Verification overview</h6><p class="small text-muted mb-0">Current business review statuses</p></div>
+              <div class="ebdp-report-panel-body">
+                <div class="d-flex justify-content-between align-items-center mb-3"><span class="small text-muted">Total submissions</span><strong class="fs-5">${totalBusinesses}</strong></div>
+                <div class="ebdp-report-status-row"><span class="ebdp-report-status-dot" style="background:#167447"></span><span class="small fw-semibold" style="width:82px">Approved</span><div class="ebdp-report-status-track"><div class="ebdp-report-status-fill" style="width:${Math.round((approved / maxStatus) * 100)}%;background:#167447"></div></div><strong class="small" style="width:28px;text-align:right">${approved}</strong></div>
+                <div class="ebdp-report-status-row"><span class="ebdp-report-status-dot" style="background:#d6a52c"></span><span class="small fw-semibold" style="width:82px">Pending</span><div class="ebdp-report-status-track"><div class="ebdp-report-status-fill" style="width:${Math.round((pending / maxStatus) * 100)}%;background:#d6a52c"></div></div><strong class="small" style="width:28px;text-align:right">${pending}</strong></div>
+                <div class="ebdp-report-status-row mb-0"><span class="ebdp-report-status-dot" style="background:#bd5960"></span><span class="small fw-semibold" style="width:82px">Rejected</span><div class="ebdp-report-status-track"><div class="ebdp-report-status-fill" style="width:${Math.round((rejected / maxStatus) * 100)}%;background:#bd5960"></div></div><strong class="small" style="width:28px;text-align:right">${rejected}</strong></div>
+                <hr class="my-4">
+                <div class="row g-3 text-center">
+                  <div class="col-4"><div class="fw-bold fs-5">${Number(report.totalCustomers) || 0}</div><div class="small text-muted">Customers</div></div>
+                  <div class="col-4"><div class="fw-bold fs-5">${Number(report.totalOwners) || 0}</div><div class="small text-muted">Owners</div></div>
+                  <div class="col-4"><div class="fw-bold fs-5">${Number(report.totalAdmins) || 0}</div><div class="small text-muted">Admins</div></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="col-12 text-end"><span class="small text-muted"><i class="bi bi-clock-history me-1"></i>Report data refreshed: ${new Date().toLocaleString()}</span></div>
         `;
       } catch (err) {
-        container.innerHTML = `<div class="col-12"><div class="alert alert-danger">${err.message}</div></div>`;
+        container.innerHTML = `<div class="col-12"><div class="alert alert-danger">${utils.escapeHtml(err.message || 'Unable to load report data.')}</div></div>`;
       }
     }
   </script>
