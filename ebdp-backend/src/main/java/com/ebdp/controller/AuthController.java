@@ -44,7 +44,7 @@ public class AuthController {
                     user.getId(),
                     user.getUsername(),
                     user.getEmail(),
-                    user.getRole()
+                    user.getRole(), user.getPhone(), user.getProfileImage()
             );
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (IllegalArgumentException e) {
@@ -119,7 +119,9 @@ public class AuthController {
         if (principal == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         try {
             String email = body.get("email");
-            User updated = userService.updateProfile(principal.getId(), email);
+            String phone = body.get("phone");
+            String profileImage = body.get("profileImage");
+            User updated = userService.updateProfile(principal.getId(), email, phone, profileImage);
             return ResponseEntity.ok(new AuthResponse(true, "Profile updated successfully!", updated.getId(), updated.getUsername(), updated.getEmail(), updated.getRole()));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(new AuthResponse(false, e.getMessage()));
