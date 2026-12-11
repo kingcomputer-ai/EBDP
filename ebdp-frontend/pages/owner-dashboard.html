@@ -143,6 +143,18 @@
               </div>
               <div class="card-body p-4">
                 <form id="owner-profile-form">
+                  <div class="mb-4 text-center">
+                    <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center overflow-hidden border border-3 border-white shadow" style="width: 104px; height: 104px;">
+                      <img id="owner-profile-avatar" class="d-none w-100 h-100" style="object-fit: cover;" alt="Your profile photo">
+                      <i id="owner-profile-avatar-icon" class="bi bi-person fs-1"></i>
+                    </div>
+                    <div class="d-flex justify-content-center flex-wrap gap-2 mt-2">
+                      <label for="owner-profile-image-input" class="btn btn-outline-primary btn-sm mb-0"><i class="bi bi-camera me-1"></i>Upload photo</label>
+                      <input type="file" id="owner-profile-image-input" class="d-none" accept="image/jpeg,image/png,image/webp">
+                      <button type="button" id="owner-remove-profile-image" class="btn btn-outline-secondary btn-sm">Remove</button>
+                    </div>
+                    <small class="text-muted d-block mt-1">JPG, PNG or WEBP · max 5 MB</small>
+                  </div>
                   <div class="mb-3">
                     <label class="form-label small fw-semibold text-muted">Username</label>
                     <input type="text" id="owner-set-username" class="form-control" disabled>
@@ -498,7 +510,28 @@
       // Populate Owner Settings form
       document.getElementById('owner-set-username').value = user.username;
       document.getElementById('owner-set-email').value = user.email;
-      document.getElementById('owner-set-phone').value = user.phone || '+251 922 000 000';
+      document.getElementById('owner-set-phone').value = user.phone || '';
+      let profileImageDraft = user.profileImage || '';
+      const avatarImage = document.getElementById('owner-profile-avatar');
+      const avatarIcon = document.getElementById('owner-profile-avatar-icon');
+      utils.setProfileAvatar(avatarImage, avatarIcon, profileImageDraft);
+      document.getElementById('owner-profile-image-input').addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+          profileImageDraft = await utils.compressProfileImage(file);
+          utils.setProfileAvatar(avatarImage, avatarIcon, profileImageDraft);
+          utils.showToast('Profile photo ready. Save profile details to keep it.', 'success');
+        } catch (err) {
+          utils.showToast(err.message, 'warning');
+          event.target.value = '';
+        }
+      });
+      document.getElementById('owner-remove-profile-image').addEventListener('click', () => {
+        profileImageDraft = '';
+        utils.setProfileAvatar(avatarImage, avatarIcon, '');
+        document.getElementById('owner-profile-image-input').value = '';
+      });
 
       await loadCategories();
       await loadOwnerBusinesses();
@@ -525,10 +558,13 @@
         const email = document.getElementById('owner-set-email').value.trim();
         const phone = document.getElementById('owner-set-phone').value.trim();
         try {
-          const res = await api.user.updateProfile({ email, phone });
+          const res = await api.user.updateProfile({ email, phone, profileImage: profileImageDraft });
           utils.showToast(res.message || 'Owner profile updated!', 'success');
           user.email = email;
           user.phone = phone;
+          user.profileImage = res.profileImage !== undefined ? res.profileImage : profileImageDraft;
+          profileImageDraft = user.profileImage || '';
+          utils.setProfileAvatar(avatarImage, avatarIcon, profileImageDraft);
           auth.setUser(user);
         } catch (err) {
           utils.showToast(err.message || 'Failed to update profile', 'danger');

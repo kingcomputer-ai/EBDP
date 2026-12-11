@@ -81,7 +81,7 @@ public class UserService {
     }
 
     @Transactional
-    public User updateProfile(Long id, String email) {
+    public User updateProfile(Long id, String email, String phone, String profileImage) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + id));
 
@@ -90,6 +90,17 @@ public class UserService {
                 throw new IllegalArgumentException("Email '" + email + "' is already registered to another account.");
             }
             user.setEmail(email.trim());
+        }
+        if (phone != null) {
+            String normalizedPhone = phone.trim();
+            if (normalizedPhone.length() > 30) throw new IllegalArgumentException("Phone number must be 30 characters or fewer.");
+            user.setPhone(normalizedPhone.isEmpty() ? null : normalizedPhone);
+        }
+        if (profileImage != null) {
+            if (!profileImage.isEmpty() && (!profileImage.matches("^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$") || profileImage.length() > 350000)) {
+                throw new IllegalArgumentException("Profile image must be a valid JPG, PNG, or WEBP image under 250 KB after compression.");
+            }
+            user.setProfileImage(profileImage.isEmpty() ? null : profileImage);
         }
         return userRepository.save(user);
     }

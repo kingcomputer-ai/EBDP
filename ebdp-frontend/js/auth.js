@@ -40,6 +40,8 @@ const auth = {
           id: data.id,
           username: data.username,
           email: data.email,
+          phone: data.phone || '',
+          profileImage: data.profileImage || '',
           role: data.role
         });
         return data;
@@ -58,6 +60,8 @@ const auth = {
         id: response.id,
         username: response.username,
         email: response.email,
+        phone: response.phone || '',
+        profileImage: response.profileImage || '',
         role: response.role
       });
       return response;

@@ -362,9 +362,10 @@ const api = {
       const idx = users.findIndex(u => u.id === currentUser.id);
       if (idx >= 0) {
         if (body.email) users[idx].email = body.email;
-        if (body.phone) users[idx].phone = body.phone;
+        if (body.phone !== undefined) users[idx].phone = body.phone;
+        if (body.profileImage !== undefined) users[idx].profileImage = body.profileImage;
         localDB.save('users', users);
-        const updated = { ...currentUser, email: users[idx].email, phone: users[idx].phone };
+        const updated = { ...currentUser, email: users[idx].email, phone: users[idx].phone || '', profileImage: users[idx].profileImage || '' };
         localStorage.setItem('ebdp_user', JSON.stringify(updated));
         return { success: true, message: 'Profile updated successfully!', ...updated };
       }

@@ -123,6 +123,56 @@ const utils = {
     return trimmed;
   },
 
+  // Compress account profile photos before sending them to the API.
+  async compressProfileImage(file) {
+    if (!file || !file.type || !/^image\/(jpeg|png|webp)$/.test(file.type)) {
+      throw new Error('Choose a JPG, PNG, or WEBP image.');
+    }
+    if (file.size > 5 * 1024 * 1024) throw new Error('Choose an image smaller than 5 MB.');
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('Could not read the selected image.'));
+      reader.readAsDataURL(file);
+    });
+    const image = await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('The selected file is not a readable image.'));
+      img.src = dataUrl;
+    });
+    const side = 320;
+    const scale = Math.min(side / image.width, side / image.height);
+    const width = Math.max(1, Math.round(image.width * scale));
+    const height = Math.max(1, Math.round(image.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = side;
+    canvas.height = side;
+    const context = canvas.getContext('2d');
+    const offsetX = Math.round((side - width) / 2);
+    const offsetY = Math.round((side - height) / 2);
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, side, side);
+    context.drawImage(image, offsetX, offsetY, width, height);
+    let compressed = canvas.toDataURL('image/jpeg', 0.76);
+    if (compressed.length > 340000) compressed = canvas.toDataURL('image/jpeg', 0.55);
+    if (compressed.length > 350000) throw new Error('Image is too detailed. Please choose a smaller image.');
+    return compressed;
+  },
+
+  setProfileAvatar(imageElement, iconElement, imageData) {
+    if (!imageElement || !iconElement) return;
+    if (imageData && String(imageData).startsWith('data:image/')) {
+      imageElement.src = imageData;
+      imageElement.classList.remove('d-none');
+      iconElement.classList.add('d-none');
+    } else {
+      imageElement.removeAttribute('src');
+      imageElement.classList.add('d-none');
+      iconElement.classList.remove('d-none');
+    }
+  },
+
   // Debounce helper to avoid unnecessary API calls while typing
   debounce(fn, delay = 250) {
     let timer = null;
