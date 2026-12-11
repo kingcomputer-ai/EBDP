@@ -501,6 +501,23 @@
                     <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-key-fill text-primary me-2"></i>Administrator Security &amp; Password</h6>
                   </div>
                   <div class="card-body p-4">
+                    <form id="admin-username-form" class="row g-3 align-items-end mb-4">
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted">New Admin Username</label>
+                        <input type="text" id="admin-new-username" class="form-control" placeholder="3-50 characters" minlength="3" maxlength="50" pattern="[A-Za-z0-9_.-]+" autocomplete="username" required>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted">Current Password (confirmation)</label>
+                        <input type="password" id="admin-username-current-pass" class="form-control" placeholder="Confirm current password" autocomplete="current-password" required>
+                      </div>
+                      <div class="col-md-4">
+                        <button type="submit" class="btn btn-outline-primary fw-bold w-100">
+                          <i class="bi bi-person-check me-1"></i> Update Admin Username
+                        </button>
+                      </div>
+                      <div class="col-12"><small class="text-muted">Use the new username the next time you log in. Your current session will remain active.</small></div>
+                    </form>
+                    <hr class="my-4">
                     <form id="admin-password-form" class="row g-3 align-items-end">
                       <div class="col-md-4">
                         <label class="form-label small fw-semibold text-muted">Current Password</label>
@@ -798,6 +815,21 @@
           utils.showToast('Fee and payment settings saved!', 'success');
         } catch (err) {
           utils.showToast(err.message || 'Failed to save fee and payment settings.', 'danger');
+        }
+      });
+
+      document.getElementById('admin-username-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const newUsername = document.getElementById('admin-new-username').value.trim();
+        const currentPassword = document.getElementById('admin-username-current-pass').value;
+        try {
+          const res = await api.user.updateUsername({ newUsername, currentPassword });
+          const user = auth.getUser();
+          if (user && res.username) auth.setUser({ ...user, username: res.username });
+          utils.showToast(res.message || 'Admin username updated successfully!', 'success');
+          document.getElementById('admin-username-form').reset();
+        } catch (err) {
+          utils.showToast(err.message || 'Failed to update admin username.', 'danger');
         }
       });
 
