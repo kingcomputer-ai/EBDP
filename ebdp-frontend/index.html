@@ -278,8 +278,24 @@
 
     let homepageRefreshInProgress = false;
 
+    // Always dismiss the welcome overlay after the homepage data attempt.
+    // The failsafe prevents a slow or stalled API request from trapping visitors.
+    function hideEbdpPageLoader() {
+      const loader = document.getElementById('ebdp-page-loader');
+      if (!loader) return;
+      loader.classList.add('is-hidden');
+      window.setTimeout(() => loader.remove(), 450);
+    }
+
+    const ebdpLoaderFailsafe = window.setTimeout(hideEbdpPageLoader, 10000);
+
     document.addEventListener('DOMContentLoaded', async () => {
-      await refreshHomepageData();
+      try {
+        await refreshHomepageData();
+      } finally {
+        window.clearTimeout(ebdpLoaderFailsafe);
+        hideEbdpPageLoader();
+      }
 
       // Interactive Business Tabs (Featured / Popular / Recently Added)
       document.querySelectorAll('#home-business-tabs button[data-tab]').forEach(btn => {
