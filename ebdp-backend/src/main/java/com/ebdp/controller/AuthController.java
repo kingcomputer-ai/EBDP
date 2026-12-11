@@ -81,7 +81,7 @@ public class AuthController {
                     user.getId(),
                     user.getUsername(),
                     user.getEmail(),
-                    user.getRole()
+                    user.getRole(), user.getPhone(), user.getProfileImage()
             );
             return ResponseEntity.ok(response);
         } catch (BadCredentialsException e) {
@@ -122,7 +122,10 @@ public class AuthController {
             String phone = body.get("phone");
             String profileImage = body.get("profileImage");
             User updated = userService.updateProfile(principal.getId(), email, phone, profileImage);
-            return ResponseEntity.ok(new AuthResponse(true, "Profile updated successfully!", updated.getId(), updated.getUsername(), updated.getEmail(), updated.getRole()));
+            principal.getUser().setEmail(updated.getEmail());
+            principal.getUser().setPhone(updated.getPhone());
+            principal.getUser().setProfileImage(updated.getProfileImage());
+            return ResponseEntity.ok(new AuthResponse(true, "Profile updated successfully!", updated.getId(), updated.getUsername(), updated.getEmail(), updated.getRole(), updated.getPhone(), updated.getProfileImage()));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(new AuthResponse(false, e.getMessage()));
         }
