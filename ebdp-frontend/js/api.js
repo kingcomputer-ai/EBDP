@@ -392,7 +392,13 @@ const api = {
         allowDuplicateReviews: false,
         minRating: 1,
         maxRating: 5,
-        maintenanceMode: false
+        maintenanceMode: false,
+        feeEnabled: false,
+        feeType: 'PERCENTAGE',
+        feeValue: 0,
+        telebirrEnabled: false,
+        cbeBirrEnabled: false,
+        paymentNotice: 'Payment options will be available after merchant verification.'
       }));
     }
 
