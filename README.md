@@ -158,6 +158,8 @@ The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}
 - `GET /api/admin/payments`
 - `PUT /api/admin/payments/{id}` (confirm or reject a submitted record)
 - `GET /api/admin/repair-stats`
+- `GET /api/admin/reports/repair-requests.csv` (administrator CSV export)
+- `GET /api/admin/reports/payments.csv` (administrator CSV export)
 - `GET /api/admin/users`
 - `PUT /api/admin/users/{id}/toggle-status`
 
