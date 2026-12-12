@@ -2,7 +2,7 @@ services:
   - type: web
     name: ebdp-backend
     runtime: docker
-    dockerContextDir: ./ebdp-backend
+    dockerContext: ./ebdp-backend
     dockerfilePath: ./ebdp-backend/Dockerfile
     autoDeploy: true
     envVars:
