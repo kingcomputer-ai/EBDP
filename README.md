@@ -106,12 +106,12 @@ Then configure `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for your environment. 
 - `POST /api/auth/logout`
 
 ### Customer repair requests
-- `POST /api/customer/repair-requests`
+- `POST /api/customer/repair-requests` (optional `technicianId` to request a specific verified technician)
 - `GET /api/customer/repair-requests`
 - `GET /api/customer/repair-requests/{requestId}`
 - `POST /api/customer/repair-requests/{requestId}/estimate-response`
 
-The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}`.
+The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}`. If a customer selects a technician, that technician must still accept the assigned request before estimating or starting work.
 
 ### Customer discovery, appointments, reviews, complaints and messages\n- `GET /api/customer/technicians?query=&specialization=&area=`\n- `GET /api/customer/appointments`\n- `POST /api/customer/repair-requests/{requestId}/review` (completed repairs only; one review per repair)\n- `POST /api/customer/repair-requests/{requestId}/complaints`\n- `GET /api/customer/complaints`\n- `GET /api/customer/repair-requests/{requestId}/messages`\n- `POST /api/customer/repair-requests/{requestId}/messages`\n\n### Technician profile, appointments, reviews and messages\n- `GET /api/technician/profile`\n- `PUT /api/technician/profile`\n- `GET /api/technician/appointments`\n- `GET /api/technician/reviews`\n- `GET /api/technician/repair-requests/{requestId}/messages`\n- `POST /api/technician/repair-requests/{requestId}/messages`\n\n### Technician repair requests
 - `GET /api/technician/repair-requests/available`
