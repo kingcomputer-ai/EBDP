@@ -45,6 +45,14 @@ public class RepairRequestService {
 
         RepairRequest request = new RepairRequest();
         request.setCustomer(customer);
+        if (input.getTechnicianId() != null) {
+            User selected = userRepository.findById(input.getTechnicianId())
+                    .orElseThrow(() -> new IllegalArgumentException("Selected technician was not found."));
+            if (selected.getRole() != com.ebdp.model.Role.TECHNICIAN || !selected.isEnabled() || !selected.isTechnicianVerified()) {
+                throw new IllegalArgumentException("Selected technician is not currently available for booking.");
+            }
+            request.setTechnician(selected);
+        }
         request.setCategory(input.getCategory().trim());
         request.setTitle(input.getTitle().trim());
         request.setDescription(input.getDescription().trim());
@@ -57,7 +65,11 @@ public class RepairRequestService {
         request.setStatus(RepairRequestStatus.PENDING);
 
         RepairRequest saved = repairRequestRepository.save(request);
-        notifications.notifyVerifiedTechnicians("New repair request", "A new repair request is available: " + saved.getTitle());
+        if (saved.getTechnician() != null) {
+            notifications.notifyUser(saved.getTechnician().getId(), "Customer selected you", "A customer selected you for repair request: " + saved.getTitle() + ". Please accept or release the request.");
+        } else {
+            notifications.notifyVerifiedTechnicians("New repair request", "A new repair request is available: " + saved.getTitle());
+        }
         return RepairRequestResponse.from(saved);
     }
 
