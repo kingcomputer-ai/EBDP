@@ -7,4 +7,5 @@ import java.util.List;
 public interface RepairPaymentRepository extends JpaRepository<RepairPayment,Long> {
     List<RepairPayment> findByCustomer_IdOrderBySubmittedAtDesc(Long customerId);
     List<RepairPayment> findAllByOrderBySubmittedAtDesc();
+    List<RepairPayment> findByRepairRequest_Id(Long repairRequestId);
 }
