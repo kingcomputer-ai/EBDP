@@ -150,6 +150,13 @@ The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}
 - `GET /api/admin/technicians/verified`
 - `GET /api/admin/complaints`
 - `PUT /api/admin/complaints/{id}`
+- `GET /api/admin/repair-reviews/pending`
+- `PUT /api/admin/repair-reviews/{reviewId}/moderation`
+- `GET /api/admin/payments`
+- `PUT /api/admin/payments/{id}` (confirm or reject a submitted record)
+- `GET /api/admin/repair-stats`
+- `GET /api/admin/users`
+- `PUT /api/admin/users/{id}/toggle-status`
 
 ## 8. Dashboard
 
