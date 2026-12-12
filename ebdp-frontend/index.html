@@ -4,83 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Debre Birhan Smart Repair Service Management System">
-  <title>EBDP | Debre Birhan Smart Repair Services</title>
+  <title>EBDP | Smart Repair Services in Debre Birhan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <style>
-    body{background:#f6f8fc;color:#17243a}.navbar{background:#fff}.hero{background:linear-gradient(120deg,#102b55,#1767a5);color:#fff;padding:5rem 0}
-    .hero-card,.service-card,.step-card{background:#fff;border:0;border-radius:1rem;box-shadow:0 8px 28px rgba(24,49,82,.08)}
-    .service-icon{width:3rem;height:3rem;border-radius:.8rem;background:#e8f2ff;color:#1261a0;display:grid;place-items:center;font-size:1.4rem}
-    .muted{color:#64748b}.btn-primary{background:#145f9c;border-color:#145f9c}
+    :root{--ink:#17243a;--orange:#e85b19;--orange2:#f47a25;--cream:#fff4e7;--muted:#667085;--navy:#172438}
+    *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif}
+    .topbar{background:var(--navy);color:#e8edf5;font-size:.88rem;padding:.65rem 0}.topbar a{color:inherit;text-decoration:none}
+    .mainnav{background:#fff;padding:1rem 0;box-shadow:0 4px 18px rgba(25,35,52,.06)}
+    .brand{font:800 1.65rem 'Manrope',sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.7px}.brand-mark{display:inline-grid;place-items:center;background:var(--orange);color:#fff;width:42px;height:42px;border-radius:13px;margin-right:.55rem}
+    .nav-link{font-weight:700;color:#344054!important}.btn-orange{background:var(--orange);border:1px solid var(--orange);color:#fff;border-radius:13px;padding:.8rem 1.25rem;font-weight:800}.btn-orange:hover{background:#c94b12;color:#fff}
+    .btn-outline-orange{border:1.5px solid var(--orange);color:var(--orange);border-radius:13px;padding:.8rem 1.25rem;font-weight:800}.btn-outline-orange:hover{background:var(--orange);color:#fff}
+    .categorybar{background:linear-gradient(90deg,var(--orange),var(--orange2));color:#fff}.categorybar a{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem .9rem;color:#fff;text-decoration:none;font-weight:800}.categorybar a:hover{background:rgba(255,255,255,.13)}
+    .hero-wrap{padding:1.5rem 0 2.2rem;background:#f7f8fa}.hero-main{min-height:430px;border-radius:22px;background:var(--cream);overflow:hidden;position:relative;padding:clamp(2rem,5vw,4.5rem)}
+    .eyebrow{color:#b94b16;font-size:.83rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero-title{font:800 clamp(2.5rem,5vw,4.25rem)/1.08 'Manrope',sans-serif;letter-spacing:-2px;max-width:680px;margin:1rem 0}.hero-copy{font-size:1.13rem;color:#5b6472;max-width:600px;line-height:1.75}
+    .hero-visual{height:320px;border-radius:20px;background:linear-gradient(145deg,#f8c38e,#fbe5ca);display:grid;place-items:center;position:relative;overflow:hidden}
+    .tool-orbit{width:230px;height:230px;border-radius:50%;background:#fff8ef;display:grid;place-items:center;box-shadow:0 25px 55px #9e5a2730}.tool-orbit i{font-size:7rem;color:var(--orange)}
+    .floating-tag{position:absolute;background:#fff;padding:.8rem 1rem;border-radius:14px;box-shadow:0 12px 30px #58351c20;font-weight:800}.tag-one{left:8%;top:13%}.tag-two{right:7%;bottom:13%}
+    .side-promo{height:100%;min-height:320px;border-radius:22px;background:linear-gradient(145deg,#1b2a40,#304862);color:#fff;padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+    .side-promo:before{content:'\f3e8';font-family:'bootstrap-icons';position:absolute;right:-15px;top:5px;font-size:12rem;color:#ffffff12;transform:rotate(-18deg)}
+    .side-promo .mini{font-size:.8rem;color:#ffb37c;font-weight:800;letter-spacing:1.3px}.side-promo h2{font:800 1.8rem 'Manrope',sans-serif;position:relative}
+    .section{padding:4.5rem 0}.section-kicker{color:var(--orange);font-weight:800;letter-spacing:1.2px;text-transform:uppercase;font-size:.78rem}.section-title{font:800 clamp(1.9rem,3vw,2.7rem) 'Manrope',sans-serif;letter-spacing:-1px}
+    .service-card{height:100%;border:1px solid #edf0f4;border-radius:18px;padding:1.35rem;background:#fff;transition:.2s;box-shadow:0 8px 24px rgba(30,45,65,.04)}.service-card:hover{transform:translateY(-4px);box-shadow:0 16px 35px rgba(30,45,65,.1);border-color:#ffd2b8}
+    .service-icon{width:54px;height:54px;display:grid;place-items:center;background:#fff0e7;color:var(--orange);border-radius:16px;font-size:1.55rem;margin-bottom:1rem}
+    .service-card h3{font-size:1rem;font-weight:800}.service-card p{font-size:.88rem;color:var(--muted);margin:0}
+    .steps{background:#fff8f2}.step-card{background:#fff;border:1px solid #f1e8df;border-radius:18px;padding:1.5rem;height:100%}.step-number{width:42px;height:42px;border-radius:13px;background:#fff0e7;color:var(--orange);display:grid;place-items:center;font-weight:800}
+    .cta{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(2rem,5vw,3.5rem)}footer{background:#111d2d;color:#cbd5e1;padding:2rem 0;font-size:.9rem}footer a{color:#fff;text-decoration:none}
+    @media(max-width:767px){.topbar .contact-extra{display:none}.categorybar .container{overflow-x:auto;white-space:nowrap}.hero-main{padding:2rem 1.4rem}.hero-visual{height:240px}.hero-title{letter-spacing:-1px}.brand{font-size:1.35rem}}
   </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg border-bottom sticky-top">
-  <div class="container">
-    <a class="navbar-brand fw-bold text-primary" href="index.html"><i class="bi bi-tools me-2"></i>EBDP <span class="text-secondary fw-normal">| Debre Birhan</span></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-    <div class="collapse navbar-collapse" id="mainNav">
-      <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-        <a class="nav-link" href="#services">Repair services</a>
-        <a class="nav-link" href="#how-it-works">How it works</a>
-        <a class="nav-link" href="pages/login.html">Login</a>
-        <a class="btn btn-primary ms-lg-2" href="pages/register.html">Create account</a>
-        <a class="btn btn-outline-primary ms-lg-2" href="repair-dashboard.html">Dashboard</a>
-      </div>
-    </div>
-  </div>
-</nav>
-<header class="hero">
-  <div class="container">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-7">
-        <span class="badge bg-light text-primary mb-3">Debre Birhan, Ethiopia</span>
-        <h1 class="display-4 fw-bold">Trusted repair services, made simpler.</h1>
-        <p class="lead mt-3 mb-4">Find a repair technician, request a home visit or choose a workshop, receive a cost estimate, and follow your repair progress in one place.</p>
-        <a class="btn btn-light btn-lg text-primary fw-semibold me-2 mb-2" href="pages/register.html">Request a repair</a>
-        <a class="btn btn-outline-light btn-lg mb-2" href="pages/login.html">Sign in</a>
-      </div>
-      <div class="col-lg-5">
-        <div class="hero-card text-dark p-4">
-          <h2 class="h4 fw-bold mb-3">A clear repair process</h2>
-          <p class="muted mb-3">From your first request to completed service.</p>
-          <div class="d-flex gap-3 mb-3"><i class="bi bi-clipboard-check text-primary fs-4"></i><div><strong>Send a request</strong><div class="small muted">Describe the problem and select a service mode.</div></div></div>
-          <div class="d-flex gap-3 mb-3"><i class="bi bi-person-check text-primary fs-4"></i><div><strong>Connect with a technician</strong><div class="small muted">Verified technicians can accept repair requests.</div></div></div>
-          <div class="d-flex gap-3"><i class="bi bi-check2-circle text-primary fs-4"></i><div><strong>Approve and track</strong><div class="small muted">Review the estimate and track repair status.</div></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
-<main>
-  <section class="py-5" id="services">
-    <div class="container">
-      <div class="text-center mb-4"><h2 class="fw-bold">Repair services</h2><p class="muted">Common repair categories supported by the platform</p></div>
-      <div class="row g-3">
-        <div class="col-6 col-md-4 col-lg-3"><div class="service-card p-3 h-100"><div class="service-icon mb-3"><i class="bi bi-laptop"></i></div><strong>Computer & laptop</strong></div></div>
-        <div class="col-6 col-md-4 col-lg-3"><div class="service-card p-3 h-100"><div class="service-icon mb-3"><i class="bi bi-phone"></i></div><strong>Mobile phones</strong></div></div>
-        <div class="col-6 col-md-4 col-lg-3"><div class="service-card p-3 h-100"><div class="service-icon mb-3"><i class="bi bi-tv"></i></div><strong>TV & electronics</strong></div></div>
-        <div class="col-6 col-md-4 col-lg-3"><div class="service-card p-3 h-100"><div class="service-icon mb-3"><i class="bi bi-snow"></i></div><strong>Home appliances</strong></div></div>
-        <div class="col-6 col-md-4 col-lg-3"><div class="service-card p-3 h-100"><div class="service-icon mb-3"><i class="bi bi-lightning"></i></div><strong>Electrical</strong></div></div>
-        <div class="col-6 col-md-4 col-lg-3"><div class="service-card p-3 h-100"><div class="service-icon mb-3"><i class="bi bi-droplet"></i></div><strong>Plumbing</strong></div></div>
-        <div class="col-6 col-md-4 col-lg-3"><div class="service-card p-3 h-100"><div class="service-icon mb-3"><i class="bi bi-car-front"></i></div><strong>Vehicle & motorcycle</strong></div></div>
-        <div class="col-6 col-md-4 col-lg-3"><div class="service-card p-3 h-100"><div class="service-icon mb-3"><i class="bi bi-hammer"></i></div><strong>Furniture & other</strong></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="py-5 bg-white" id="how-it-works">
-    <div class="container">
-      <div class="text-center mb-4"><h2 class="fw-bold">How it works</h2><p class="muted">Customers and technicians follow a simple, trackable workflow.</p></div>
-      <div class="row g-3">
-        <div class="col-md-4"><div class="step-card p-4 h-100"><span class="text-primary fw-bold">01</span><h3 class="h5 mt-2">Choose service mode</h3><p class="muted mb-0">Request a home service visit or select a workshop.</p></div></div>
-        <div class="col-md-4"><div class="step-card p-4 h-100"><span class="text-primary fw-bold">02</span><h3 class="h5 mt-2">Review the estimate</h3><p class="muted mb-0">The technician sends an estimate. Repair starts after customer confirmation.</p></div></div>
-        <div class="col-md-4"><div class="step-card p-4 h-100"><span class="text-primary fw-bold">03</span><h3 class="h5 mt-2">Track completion</h3><p class="muted mb-0">Follow accepted, in-progress, and completed repair updates.</p></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="py-5"><div class="container text-center"><h2 class="fw-bold">Ready to get started?</h2><p class="muted">Create an account to request a repair or register as a technician.</p><a class="btn btn-primary btn-lg" href="pages/register.html">Get started</a></div></section>
-</main>
-<footer class="py-4 bg-dark text-white-50"><div class="container d-flex flex-wrap justify-content-between gap-2"><span>ETHIOPIAN BUSINESS DIGITAL PLATFORM (EBDP)</span><span>Debre Birhan Smart Repair Service Management System</span></div></footer>
+<div class="topbar"><div class="container d-flex justify-content-between flex-wrap gap-2"><div class="d-flex gap-3"><span><i class="bi bi-geo-alt-fill me-1"></i>Debre Birhan, Ethiopia</span><span class="contact-extra"><i class="bi bi-tools me-1"></i>Smart repair service platform</span></div><div class="d-flex gap-3"><a href="#how-it-works"><i class="bi bi-question-circle me-1"></i>How it works</a><a href="pages/login.html"><i class="bi bi-person-circle me-1"></i>Sign in</a></div></div></div>
+<nav class="navbar navbar-expand-lg mainnav sticky-top"><div class="container"><a class="brand" href="index.html"><span class="brand-mark"><i class="bi bi-wrench-adjustable"></i></span>EBDP <span class="text-secondary fw-semibold fs-6">Repair</span></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="mainNav"><div class="navbar-nav ms-auto align-items-lg-center gap-lg-2"><a class="nav-link" href="#services">Services</a><a class="nav-link" href="#how-it-works">How it works</a><a class="nav-link" href="pages/login.html">Login</a><a class="btn btn-orange ms-lg-2" href="pages/register.html"><i class="bi bi-person-plus me-1"></i>Create account</a><a class="btn btn-outline-orange ms-lg-1" href="repair-dashboard.html">Dashboard</a></div></div></div></nav>
+<div class="categorybar"><div class="container d-flex justify-content-between"><a href="#services"><i class="bi bi-grid-fill"></i>Repair categories</a><a href="#services"><i class="bi bi-laptop"></i>Electronics</a><a href="#services"><i class="bi bi-house-gear"></i>Home services</a><a href="#services"><i class="bi bi-car-front"></i>Vehicle repair</a><a href="pages/register.html"><i class="bi bi-calendar-check"></i>Request a repair</a></div></div>
+<header class="hero-wrap"><div class="container"><div class="row g-3"><div class="col-lg-9"><div class="hero-main"><div class="row align-items-center g-4"><div class="col-lg-7"><div class="eyebrow">Local technicians. Reliable repairs.</div><h1 class="hero-title">Repair it right. Get back to what matters.</h1><p class="hero-copy">Find trusted repair technicians in Debre Birhan. Request a home visit or choose a workshop, review your estimate, and track every repair in one simple place.</p><div class="d-flex flex-wrap gap-2 mt-4"><a class="btn btn-orange btn-lg" href="pages/register.html">Request a repair <i class="bi bi-arrow-right ms-2"></i></a><a class="btn btn-outline-orange btn-lg" href="#services">Explore services</a></div><div class="d-flex flex-wrap gap-3 mt-4 small fw-bold text-secondary"><span><i class="bi bi-patch-check-fill text-success me-1"></i>Verified technicians</span><span><i class="bi bi-house-check-fill text-success me-1"></i>Home or workshop</span></div></div><div class="col-lg-5"><div class="hero-visual"><div class="floating-tag tag-one"><i class="bi bi-check-circle-fill text-success me-1"></i>Trusted service</div><div class="tool-orbit"><i class="bi bi-tools"></i></div><div class="floating-tag tag-two"><i class="bi bi-clock-history me-1 text-warning"></i>Track your repair</div></div></div></div></div></div><div class="col-lg-3"><aside class="side-promo"><div class="mini">FOR CUSTOMERS & TECHNICIANS</div><h2>One platform for every repair need.</h2><p class="text-white-50">Connect with local repair professionals and manage your service from request to completion.</p><a class="text-white fw-bold text-decoration-none" href="pages/register.html">Get started <i class="bi bi-arrow-right"></i></a></aside></div></div></div></header>
+<main><section class="section" id="services"><div class="container"><div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4"><div><div class="section-kicker">What needs fixing?</div><h2 class="section-title mt-2 mb-1">Explore repair services</h2><p class="text-secondary mb-0">Choose a category and connect with a suitable technician.</p></div><a class="btn btn-outline-orange" href="pages/register.html">Find a technician <i class="bi bi-arrow-right ms-1"></i></a></div><div class="row g-3">
+<div class="col-6 col-md-4 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-laptop"></i></div><h3>Computer & laptop</h3><p>Computer troubleshooting and repair.</p></div></div>
+<div class="col-6 col-md-4 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-phone"></i></div><h3>Mobile phones</h3><p>Mobile device repair and support.</p></div></div>
+<div class="col-6 col-md-4 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-tv"></i></div><h3>TV & electronics</h3><p>Television and electronic repairs.</p></div></div>
+<div class="col-6 col-md-4 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-snow"></i></div><h3>Home appliances</h3><p>Refrigerator and washing machine service.</p></div></div>
+<div class="col-6 col-md-4 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-lightning-charge"></i></div><h3>Electrical</h3><p>Electrical maintenance and repair.</p></div></div>
+<div class="col-6 col-md-4 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-droplet"></i></div><h3>Plumbing</h3><p>Water and plumbing services.</p></div></div>
+<div class="col-6 col-md-4 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-car-front"></i></div><h3>Vehicle & motorcycle</h3><p>Vehicle and motorcycle repair.</p></div></div>
+<div class="col-6 col-md-4 col-lg-3"><div class="service-card"><div class="service-icon"><i class="bi bi-hammer"></i></div><h3>Furniture & other</h3><p>Furniture and other repair needs.</p></div></div>
+</div></div></section>
+<section class="section steps" id="how-it-works"><div class="container"><div class="text-center mb-4"><div class="section-kicker">Simple from start to finish</div><h2 class="section-title mt-2">How EBDP works</h2><p class="text-secondary">A clear process that keeps customers and technicians informed.</p></div><div class="row g-3"><div class="col-md-4"><div class="step-card"><div class="step-number">01</div><h3 class="h5 fw-bold mt-3">Send your request</h3><p class="text-secondary mb-0">Choose the repair category, describe the issue, and select home service or workshop service.</p></div></div><div class="col-md-4"><div class="step-card"><div class="step-number">02</div><h3 class="h5 fw-bold mt-3">Review the estimate</h3><p class="text-secondary mb-0">A verified technician reviews the request and sends an estimate for your approval.</p></div></div><div class="col-md-4"><div class="step-card"><div class="step-number">03</div><h3 class="h5 fw-bold mt-3">Track your repair</h3><p class="text-secondary mb-0">Follow progress updates until the repair is completed.</p></div></div></div></div></section>
+<section class="section"><div class="container"><div class="cta d-flex flex-wrap align-items-center justify-content-between gap-4"><div><div class="text-warning fw-bold small">READY WHEN YOU ARE</div><h2 class="fw-bold mt-2 mb-2">Need a repair in Debre Birhan?</h2><p class="text-white-50 mb-0">Create your account and send your first repair request.</p></div><a class="btn btn-light btn-lg fw-bold" style="color:#d84f14;border-radius:13px" href="pages/register.html">Get started <i class="bi bi-arrow-right ms-2"></i></a></div></div></section></main>
+<footer><div class="container d-flex flex-wrap justify-content-between gap-2"><span class="fw-bold text-white">ETHIOPIAN BUSINESS DIGITAL PLATFORM (EBDP)</span><span>Debre Birhan Smart Repair Service Management System</span><span><a href="pages/login.html">Login</a> · <a href="pages/register.html">Register</a></span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</body></html>
