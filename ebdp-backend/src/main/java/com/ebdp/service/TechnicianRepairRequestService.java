@@ -48,7 +48,7 @@ public class TechnicianRepairRequestService {
         User technician = activeTechnician(technicianId);
         RepairRequest request = requests.findById(requestId)
                 .orElseThrow(() -> new IllegalArgumentException("Repair request was not found."));
-        if (request.getStatus() != RepairRequestStatus.PENDING || request.getTechnician() != null) {
+        if (request.getStatus() != RepairRequestStatus.PENDING || (request.getTechnician() != null && !request.getTechnician().getId().equals(technicianId))) {
             throw new IllegalStateException("This request is no longer available.");
         }
         request.setTechnician(technician);
@@ -61,8 +61,8 @@ public class TechnicianRepairRequestService {
         activeTechnician(technicianId);
         RepairRequest request = requests.findByIdAndTechnician_Id(requestId, technicianId)
                 .orElseThrow(() -> new IllegalArgumentException("Assigned repair request was not found."));
-        if (request.getStatus() != RepairRequestStatus.ACCEPTED) {
-            throw new IllegalStateException("Only an accepted request can be rejected.");
+        if (request.getStatus() != RepairRequestStatus.ACCEPTED && request.getStatus() != RepairRequestStatus.PENDING) {
+            throw new IllegalStateException("Only a pending or accepted request can be released.");
         }
         request.setTechnician(null);
         request.setStatus(RepairRequestStatus.PENDING);
