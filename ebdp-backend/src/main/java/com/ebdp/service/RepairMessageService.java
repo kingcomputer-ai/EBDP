@@ -21,12 +21,12 @@ public class RepairMessageService {
     public List<RepairMessageResponse> customerThread(Long customerId, Long requestId) {
         RepairRequest request=requests.findByIdAndCustomer_Id(requestId,customerId)
                 .orElseThrow(()->new IllegalArgumentException("Repair request was not found."));
-        return thread(request);
+        return thread(request, customerId);
     }
     public List<RepairMessageResponse> technicianThread(Long technicianId, Long requestId) {
         RepairRequest request=requests.findByIdAndTechnician_Id(requestId,technicianId)
                 .orElseThrow(()->new IllegalArgumentException("Assigned repair request was not found."));
-        return thread(request);
+        return thread(request, technicianId);
     }
     public RepairMessageResponse customerSend(Long customerId, Long requestId, SendRepairMessageRequest input) {
         RepairRequest request=requests.findByIdAndCustomer_Id(requestId,customerId)
@@ -39,11 +39,10 @@ public class RepairMessageService {
                 .orElseThrow(()->new IllegalArgumentException("Assigned repair request was not found."));
         return send(request, users.findById(technicianId).orElseThrow(), request.getCustomer(), input.body());
     }
-    private List<RepairMessageResponse> thread(RepairRequest request) {
+    private List<RepairMessageResponse> thread(RepairRequest request, Long currentUserId) {
         List<RepairMessage> rows=messages.findByRepairRequest_IdOrderByCreatedAtAsc(request.getId());
         LocalDateTime now=LocalDateTime.now();
-        rows.stream().filter(m->m.getRecipient().getId().equals(request.getCustomer().getId()) || 
-                (request.getTechnician()!=null && m.getRecipient().getId().equals(request.getTechnician().getId())))
+        rows.stream().filter(m->m.getRecipient().getId().equals(currentUserId))
                 .filter(m->m.getReadAt()==null).forEach(m->m.setReadAt(now));
         return rows.stream().map(RepairMessageResponse::from).toList();
     }
