@@ -20,11 +20,13 @@ public class TechnicianRepairRequestService {
     private final RepairRequestRepository requests;
     private final UserRepository users;
     private final AppointmentService appointmentService;
+    private final PlatformNotificationService notifications;
 
-    public TechnicianRepairRequestService(RepairRequestRepository requests, UserRepository users, AppointmentService appointmentService) {
+    public TechnicianRepairRequestService(RepairRequestRepository requests, UserRepository users, AppointmentService appointmentService, PlatformNotificationService notifications) {
         this.requests = requests;
         this.users = users;
         this.appointmentService = appointmentService;
+        this.notifications = notifications;
     }
 
     @Transactional(readOnly = true)
@@ -51,6 +53,7 @@ public class TechnicianRepairRequestService {
         }
         request.setTechnician(technician);
         request.setStatus(RepairRequestStatus.ACCEPTED);
+        notifications.notifyUser(request.getCustomer().getId(), "Technician accepted request", "A technician accepted your repair request: " + request.getTitle());
         return RepairRequestResponse.from(requests.save(request));
     }
 
@@ -75,6 +78,7 @@ public class TechnicianRepairRequestService {
         }
         request.setEstimatedCost(input.estimatedCost());
         request.setStatus(RepairRequestStatus.ESTIMATE_SENT);
+        notifications.notifyUser(request.getCustomer().getId(), "Repair estimate received", "A technician sent an estimate for " + request.getTitle());
         return RepairRequestResponse.from(requests.save(request));
     }
 
@@ -87,6 +91,7 @@ public class TechnicianRepairRequestService {
         }
         request.setStatus(RepairRequestStatus.IN_PROGRESS);
         appointmentService.updateStatus(requestId, AppointmentStatus.IN_PROGRESS);
+        notifications.notifyUser(request.getCustomer().getId(), "Repair started", "Work has started on " + request.getTitle());
         return RepairRequestResponse.from(requests.save(request));
     }
 
@@ -99,6 +104,7 @@ public class TechnicianRepairRequestService {
         }
         request.setStatus(RepairRequestStatus.COMPLETED);
         appointmentService.updateStatus(requestId, AppointmentStatus.COMPLETED);
+        notifications.notifyUser(request.getCustomer().getId(), "Repair completed", "The technician marked " + request.getTitle() + " as completed. You can now submit a review.");
         return RepairRequestResponse.from(requests.save(request));
     }
 
