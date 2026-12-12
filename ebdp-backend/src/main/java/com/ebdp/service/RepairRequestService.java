@@ -20,12 +20,14 @@ public class RepairRequestService {
     private final RepairRequestRepository repairRequestRepository;
     private final UserRepository userRepository;
     private final AppointmentService appointmentService;
+    private final PlatformNotificationService notifications;
 
     public RepairRequestService(RepairRequestRepository repairRequestRepository,
-                                UserRepository userRepository, AppointmentService appointmentService) {
+                                UserRepository userRepository, AppointmentService appointmentService, PlatformNotificationService notifications) {
         this.repairRequestRepository = repairRequestRepository;
         this.userRepository = userRepository;
         this.appointmentService = appointmentService;
+        this.notifications = notifications;
     }
 
     public RepairRequestResponse create(Long customerId, CreateRepairRequest input) {
@@ -54,7 +56,9 @@ public class RepairRequestService {
         request.setPreferredDate(input.getPreferredDate());
         request.setStatus(RepairRequestStatus.PENDING);
 
-        return RepairRequestResponse.from(repairRequestRepository.save(request));
+        RepairRequest saved = repairRequestRepository.save(request);
+        notifications.notifyVerifiedTechnicians("New repair request", "A new repair request is available: " + saved.getTitle());
+        return RepairRequestResponse.from(saved);
     }
 
     public RepairRequestResponse respondToEstimate(Long customerId, Long requestId, boolean accepted) {
@@ -65,7 +69,12 @@ public class RepairRequestService {
         }
         request.setStatus(accepted ? RepairRequestStatus.CUSTOMER_CONFIRMED : RepairRequestStatus.CANCELLED);
         RepairRequest saved = repairRequestRepository.save(request);
-        if (accepted) appointmentService.createForConfirmedRepair(saved);
+        if (accepted) {
+            appointmentService.createForConfirmedRepair(saved);
+            if (saved.getTechnician() != null) notifications.notifyUser(saved.getTechnician().getId(), "Estimate confirmed", "The customer confirmed the estimate for " + saved.getTitle());
+        } else if (saved.getTechnician() != null) {
+            notifications.notifyUser(saved.getTechnician().getId(), "Repair request cancelled", "The customer declined the estimate for " + saved.getTitle());
+        }
         return RepairRequestResponse.from(saved);
     }
 
