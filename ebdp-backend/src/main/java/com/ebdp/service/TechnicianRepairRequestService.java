@@ -3,6 +3,7 @@ package com.ebdp.service;
 import com.ebdp.dto.RepairEstimateRequest;
 import com.ebdp.dto.RepairRequestResponse;
 import com.ebdp.model.RepairRequest;
+import com.ebdp.model.AppointmentStatus;
 import com.ebdp.model.RepairRequestStatus;
 import com.ebdp.model.Role;
 import com.ebdp.model.User;
@@ -18,10 +19,12 @@ import java.util.List;
 public class TechnicianRepairRequestService {
     private final RepairRequestRepository requests;
     private final UserRepository users;
+    private final AppointmentService appointmentService;
 
-    public TechnicianRepairRequestService(RepairRequestRepository requests, UserRepository users) {
+    public TechnicianRepairRequestService(RepairRequestRepository requests, UserRepository users, AppointmentService appointmentService) {
         this.requests = requests;
         this.users = users;
+        this.appointmentService = appointmentService;
     }
 
     @Transactional(readOnly = true)
@@ -83,6 +86,7 @@ public class TechnicianRepairRequestService {
             throw new IllegalStateException("Work can start only after the customer confirms the estimate.");
         }
         request.setStatus(RepairRequestStatus.IN_PROGRESS);
+        appointmentService.updateStatus(requestId, AppointmentStatus.IN_PROGRESS);
         return RepairRequestResponse.from(requests.save(request));
     }
 
@@ -94,6 +98,7 @@ public class TechnicianRepairRequestService {
             throw new IllegalStateException("Only work in progress can be marked completed.");
         }
         request.setStatus(RepairRequestStatus.COMPLETED);
+        appointmentService.updateStatus(requestId, AppointmentStatus.COMPLETED);
         return RepairRequestResponse.from(requests.save(request));
     }
 
