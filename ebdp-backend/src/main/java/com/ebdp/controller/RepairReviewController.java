@@ -27,7 +27,23 @@ public class RepairReviewController {
     @GetMapping("/customer/technicians/{technicianId}/reviews")
     @PreAuthorize("hasRole('CUSTOMER')")
     public List<RepairReviewResponse> publicTechnicianReviews(@PathVariable Long technicianId) {
-        return service.technicianReviews(technicianId);
+        return service.publicTechnicianReviews(technicianId);
+    }
+
+
+    @GetMapping("/admin/repair-reviews/pending")
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<RepairReviewResponse> pendingModeration() {
+        return service.pendingModeration();
+    }
+
+    @PutMapping("/admin/repair-reviews/{reviewId}/moderation")
+    @PreAuthorize("hasRole('ADMIN')")
+    public RepairReviewResponse moderate(@PathVariable Long reviewId,
+            @RequestBody java.util.Map<String, Boolean> body) {
+        Boolean approved = body.get("approved");
+        if (approved == null) throw new IllegalArgumentException("The approved field is required.");
+        return service.moderate(reviewId, approved);
     }
 
     @GetMapping("/technician/reviews")
