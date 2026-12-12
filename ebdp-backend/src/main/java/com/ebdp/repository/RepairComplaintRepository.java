@@ -7,4 +7,5 @@ import java.util.List;
 public interface RepairComplaintRepository extends JpaRepository<RepairComplaint, Long> {
     List<RepairComplaint> findByCustomer_IdOrderByCreatedAtDesc(Long customerId);
     List<RepairComplaint> findAllByOrderByCreatedAtDesc();
+    long countByStatus(com.ebdp.model.ComplaintStatus status);
 }
