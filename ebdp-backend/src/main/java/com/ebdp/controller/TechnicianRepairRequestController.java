@@ -24,8 +24,9 @@ public class TechnicianRepairRequestController {
     }
 
     @GetMapping("/available")
-    public ResponseEntity<List<RepairRequestResponse>> available() {
-        return ResponseEntity.ok(service.availableRequests());
+    public ResponseEntity<List<RepairRequestResponse>> available(
+            @AuthenticationPrincipal UserPrincipal principal) {
+        return ResponseEntity.ok(service.availableRequests(principal.getId()));
     }
 
     @GetMapping("/assigned")
