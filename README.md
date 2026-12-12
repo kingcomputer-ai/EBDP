@@ -188,3 +188,32 @@ A successful CI build confirms compilation and the automated checks configured i
 
 The earlier Business Directory controllers, services, entities, repositories, DTOs, and SQL scripts have been removed from the active backend. Legacy directory/dashboard HTML pages redirect to the repair dashboard. If an existing MySQL database was previously used by the old directory app, `ddl-auto=update` will not automatically drop old tables; back up the database and remove obsolete tables only after confirming they are no longer needed. The repair-request workflow, technician profiles and customer search, appointment records, repair messaging, post-completion reviews, complaint handling, technician verification, and role-based dashboards are implemented in the current codebase. In-app notifications are created for new requests and key estimate/workflow events. Payment records support customer submission and admin confirmation/rejection only; no real payment gateway or money transfer is connected. The administrator dashboard includes repair statistics, technician verification, user enable/disable controls, complaint resolution, review moderation, and payment-record review. Advanced exportable reports, cleanup of unused legacy backend directory classes/SQL, and full end-to-end testing against a configured MySQL deployment remain outstanding.
 
+## 10. Deployment
+
+### Backend on Render
+
+1. Sign in to Render and choose **New → Blueprint**.
+2. Connect this GitHub repository and select the `main` branch. Render reads the root `render.yaml` file and creates the `ebdp-backend` Docker web service.
+3. Create or select an external **MySQL 8** database. Render's blueprint intentionally does not create a MySQL database.
+4. In the Render service environment, set:
+   - `DB_URL`: full JDBC URL, for example `jdbc:mysql://HOST:3306/ebdp_repair?useSSL=true&serverTimezone=Africa/Addis_Ababa`
+   - `DB_USERNAME`: database username
+   - `DB_PASSWORD`: database password
+   - `COOKIE_SECURE`: `true`
+5. Wait for the Docker build and service deployment to finish. The expected backend host is `https://ebdp-backend.onrender.com`, matching the frontend proxy configuration.
+
+Keep database credentials private. Do not commit them to this repository.
+
+### Frontend on Vercel
+
+1. Sign in to Vercel and import this GitHub repository.
+2. Set **Root Directory** to `ebdp-frontend`.
+3. Deploy as a static site; no framework build command is required. The existing `vercel.json` forwards `/api/*` requests to the Render backend.
+4. Confirm the Render service is deployed at the expected hostname before testing login, registration, and dashboard requests.
+
+### Deployment notes
+
+- The Vercel rewrite keeps browser API calls on the Vercel origin while proxying them to Render, so the session cookie can be used by the frontend without enabling cross-origin browser requests.
+- If the Render service name or hostname is changed, update `ebdp-frontend/vercel.json` to match it and redeploy Vercel.
+- Hibernate uses `ddl-auto=update`; back up any existing database before deploying schema changes.
+- A successful GitHub Actions build does not by itself mean the Render and Vercel services have been created or deployed. Those steps require connecting the repository to the user's Render and Vercel accounts and supplying database credentials.
