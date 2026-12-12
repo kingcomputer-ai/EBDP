@@ -55,6 +55,26 @@ public class TechnicianRepairRequestController {
         }
     }
 
+    @PostMapping("/{requestId}/start")
+    public ResponseEntity<?> start(@PathVariable Long requestId,
+                                   @AuthenticationPrincipal UserPrincipal principal) {
+        try {
+            return ResponseEntity.ok(service.startWork(principal.getId(), requestId));
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            return ResponseEntity.badRequest().body(Map.of("success", false, "message", ex.getMessage()));
+        }
+    }
+
+    @PostMapping("/{requestId}/complete")
+    public ResponseEntity<?> complete(@PathVariable Long requestId,
+                                      @AuthenticationPrincipal UserPrincipal principal) {
+        try {
+            return ResponseEntity.ok(service.completeWork(principal.getId(), requestId));
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            return ResponseEntity.badRequest().body(Map.of("success", false, "message", ex.getMessage()));
+        }
+    }
+
     @PostMapping("/{requestId}/estimate")
     public ResponseEntity<?> estimate(@PathVariable Long requestId,
                                        @Valid @RequestBody RepairEstimateRequest input,
