@@ -114,8 +114,27 @@ Then configure `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for your environment. 
 
 The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}`. If a customer selects a technician, that technician must still accept the assigned request before estimating or starting work.
 
-### Customer discovery, appointments, reviews, complaints and messages\n- `GET /api/customer/technicians?query=&specialization=&area=`
-- `GET /api/customer/technicians/{technicianId}/reviews`\n- `GET /api/customer/appointments`\n- `POST /api/customer/repair-requests/{requestId}/review` (completed repairs only; one review per repair)\n- `POST /api/customer/repair-requests/{requestId}/complaints`\n- `GET /api/customer/complaints`\n- `GET /api/customer/payments`\n- `POST /api/customer/repair-requests/{requestId}/payments` (records a payment for admin review; does not move money)\n- `GET /api/customer/repair-requests/{requestId}/messages`\n- `POST /api/customer/repair-requests/{requestId}/messages`\n\n### Technician profile, appointments, reviews and messages\n- `GET /api/technician/profile`\n- `PUT /api/technician/profile`\n- `GET /api/technician/appointments`\n- `GET /api/technician/reviews`\n- `GET /api/technician/repair-requests/{requestId}/messages`\n- `POST /api/technician/repair-requests/{requestId}/messages`\n\n### Technician repair requests
+### Customer discovery, appointments, reviews, complaints and messages
+- `GET /api/customer/technicians?query=&specialization=&area=`
+- `GET /api/customer/technicians/{technicianId}/reviews`
+- `GET /api/customer/appointments`
+- `POST /api/customer/repair-requests/{requestId}/review` (completed repairs only; one review per repair)
+- `POST /api/customer/repair-requests/{requestId}/complaints`
+- `GET /api/customer/complaints`
+- `GET /api/customer/payments`
+- `POST /api/customer/repair-requests/{requestId}/payments` (records a payment for admin review; does not move money)
+- `GET /api/customer/repair-requests/{requestId}/messages`
+- `POST /api/customer/repair-requests/{requestId}/messages`
+
+### Technician profile, appointments, reviews and messages
+- `GET /api/technician/profile`
+- `PUT /api/technician/profile`
+- `GET /api/technician/appointments`
+- `GET /api/technician/reviews`
+- `GET /api/technician/repair-requests/{requestId}/messages`
+- `POST /api/technician/repair-requests/{requestId}/messages`
+
+### Technician repair requests
 - `GET /api/technician/repair-requests/available`
 - `GET /api/technician/repair-requests/assigned`
 - `POST /api/technician/repair-requests/{requestId}/accept`
@@ -127,7 +146,10 @@ The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}
 ### Administrator
 - `GET /api/admin/technicians/pending`
 - `PUT /api/admin/technicians/{technicianId}/verify`
-- `PUT /api/admin/technicians/{technicianId}/unverify`\n- `GET /api/admin/technicians/verified`\n- `GET /api/admin/complaints`\n- `PUT /api/admin/complaints/{id}`
+- `PUT /api/admin/technicians/{technicianId}/unverify`
+- `GET /api/admin/technicians/verified`
+- `GET /api/admin/complaints`
+- `PUT /api/admin/complaints/{id}`
 
 ## 8. Dashboard
 
