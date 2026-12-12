@@ -37,6 +37,27 @@ public class RepairRequestController {
         }
     }
 
+    @PostMapping("/{requestId}/estimate-response")
+    public ResponseEntity<?> respondToEstimate(
+            @PathVariable Long requestId,
+            @RequestBody Map<String, Boolean> body,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        try {
+            Boolean accepted = body.get("accepted");
+            if (accepted == null) {
+                return ResponseEntity.badRequest().body(Map.of("success", false, "message", "The accepted field is required."));
+            }
+            return ResponseEntity.ok(repairRequestService.respondToEstimate(
+                    principal.getId(), requestId, accepted));
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("success", false, "message", ex.getMessage()));
+        } catch (IllegalStateException ex) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("success", false, "message", ex.getMessage()));
+        }
+    }
+
     @GetMapping
     public ResponseEntity<List<RepairRequestResponse>> getMine(
             @AuthenticationPrincipal UserPrincipal principal) {
