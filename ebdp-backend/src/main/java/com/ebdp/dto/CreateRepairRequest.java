@@ -21,6 +21,7 @@ public class CreateRepairRequest {
     @Size(max = 150)
     private String workshopName;
     private LocalDateTime preferredDate;
+    private Long technicianId;
 
     public String getCategory() { return category; }
     public void setCategory(String category) { this.category = category; }
@@ -34,6 +35,8 @@ public class CreateRepairRequest {
     public void setServiceAddress(String serviceAddress) { this.serviceAddress = serviceAddress; }
     public String getWorkshopName() { return workshopName; }
     public void setWorkshopName(String workshopName) { this.workshopName = workshopName; }
+    public Long getTechnicianId() { return technicianId; }
+    public void setTechnicianId(Long technicianId) { this.technicianId = technicianId; }
     public LocalDateTime getPreferredDate() { return preferredDate; }
     public void setPreferredDate(LocalDateTime preferredDate) { this.preferredDate = preferredDate; }
 }
