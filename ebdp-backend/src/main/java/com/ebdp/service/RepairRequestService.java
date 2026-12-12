@@ -90,6 +90,24 @@ public class RepairRequestService {
         return RepairRequestResponse.from(saved);
     }
 
+
+    public RepairRequestResponse cancelByCustomer(Long customerId, Long requestId) {
+        RepairRequest request = repairRequestRepository.findByIdAndCustomer_Id(requestId, customerId)
+                .orElseThrow(() -> new IllegalArgumentException("Repair request was not found."));
+        if (request.getStatus() != RepairRequestStatus.PENDING
+                && request.getStatus() != RepairRequestStatus.ACCEPTED
+                && request.getStatus() != RepairRequestStatus.ESTIMATE_SENT) {
+            throw new IllegalStateException("This repair can no longer be cancelled from the customer dashboard.");
+        }
+        request.setStatus(RepairRequestStatus.CANCELLED);
+        RepairRequest saved = repairRequestRepository.save(request);
+        if (saved.getTechnician() != null) {
+            notifications.notifyUser(saved.getTechnician().getId(), "Repair request cancelled",
+                    "The customer cancelled " + saved.getTitle());
+        }
+        return RepairRequestResponse.from(saved);
+    }
+
     @Transactional(readOnly = true)
     public List<RepairRequestResponse> findMine(Long customerId) {
         return repairRequestRepository.findByCustomerIdOrderByCreatedAtDesc(customerId)
