@@ -1,150 +1,152 @@
 # Ethiopian Business Digital Platform (EBDP)
-## Debre Birhan, Amhara Region, Ethiopia
-**Advanced Programming (CoSc3053) Final-Year Project**
-**Debre Birhan University &bull; College of Computing &bull; Department of Computer Science**
 
----
+## Debre Birhan Smart Repair Service Management System
 
-## 📌 Project Overview
-The **Ethiopian Business Digital Platform (EBDP)** is a full-stack web platform built for **Debre Birhan, Ethiopia**, to connect residents and university students with trusted local service providers (electricians, plumbers, computer/mobile repair technicians, printing centers, private tutors, carpenters, tailors, and garages).
+**Project location:** Debre Birhan, Amhara, Ethiopia  
+**Backend:** Java 17, Spring Boot 3.2.5, Spring MVC, Spring Security, Spring Data JPA  
+**Frontend:** HTML, CSS, JavaScript, Bootstrap 5  
+**Database:** MySQL 8+ (H2 is included for automated tests)
 
-The system enforces strict multi-role access control, business submission verification workflows, customer reviews and rating integrity, and administrative moderation.
+## 1. Project purpose
 
----
+EBDP is being developed as a digital repair-service management system. It helps customers submit repair requests and coordinate with verified technicians. It is not a product marketplace or general business directory.
 
-## 🛠️ Technology Stack
-- **Backend**: Java 17+, Spring Boot 3.2.5 (Spring MVC, Spring Security 6, Spring Data JPA, Hibernate, Jakarta Validation)
-- **Database**: MySQL 8.0+ (with optional H2 in-memory testing profile)
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+), Bootstrap 5.3, Bootstrap Icons
-- **Security**: BCrypt password hashing, session-based authentication, role-based authorization (RBAC)
+Supported repair categories include computer/laptop, mobile phone, TV/electronics, refrigerator/washing machine, electrical, plumbing, vehicle/motorcycle, furniture, and other repair work.
 
----
+Two service modes are supported:
 
-## 👥 User Roles & Permissions
+- **Home service:** the customer provides the service address.
+- **Workshop service:** the customer identifies the workshop.
 
-| Role | Permissions & Features |
+## 2. Roles
+
+| Role | Main responsibilities |
 |---|---|
-| **Customer** | Register & login; browse and search approved businesses; view business profiles, services & pricing; submit reviews & 1–5 star ratings (1 per business); manage reviews in Customer Dashboard; **Account Settings** (update profile, change password, notification preferences); logout. |
-| **Business Owner** | Register & login; register business profile (BR1: automatically submitted as `PENDING`); manage profile; add, edit, and delete services with prices; view customer feedback; resubmit rejected businesses (BR8); **Owner & Business Settings** (update contact info, change password, business notification preferences, default hours); logout. |
-| **Administrator** | Admin Dashboard with statistics; review business submissions; approve or reject requests with feedback; manage user accounts (enable/disable); manage service categories (add, edit, delete); generate reports; **Platform Settings** (customize platform title, city, support contact, toggle BR1 approval requirement, toggle BR3 duplicate reviews limit, admin password change, and 1-click demo reset); logout. |
-| **Guest / Public** | Search and browse approved businesses and categories; view service offerings and customer reviews; registration required to post reviews or register businesses. |
+| Customer | Register/login, submit repair requests, view only their own requests, and accept or decline an estimate. |
+| Technician | Register/login, wait for administrator verification, view available requests after verification, accept/reject assigned work, and submit an estimate. |
+| Administrator | Review pending technician accounts and verify or revoke technician verification. |
 
----
+A technician must be enabled and verified before accessing repair requests. Unassigned technicians receive only a public summary; private service-location details are provided only for requests assigned to that technician.
 
-## 🔑 Pre-Configured Demo Accounts
+## 3. Current repair-request workflow
 
-For examination, grading, and demonstration, the platform includes pre-seeded demo accounts:
+1. A customer submits a repair request. The request starts with status `PENDING`.
+2. An enabled, verified technician can view available requests and accept one.
+3. The assigned technician submits an estimate. The status becomes `ESTIMATE_SENT`.
+4. The customer accepts the estimate (`CUSTOMER_CONFIRMED`) or declines it (`CANCELLED`).
 
-| Role | Username | Email | Password | Pre-loaded Data |
-|---|---|---|---|---|
-| **Administrator** | `admin` | `admin@ebdp.et` | `admin123` | Master admin with full platform access |
-| **Business Owner** | `abebe_owner` | `abebe@gmail.com` | `owner123` | Owns *Debre Birhan Tech Solutions* & *Semien Light* |
-| **Business Owner** | `tigist_owner` | `tigist@gmail.com` | `owner123` | Owns *Taffese Printing Center* & *Selam Plumbing* |
-| **Customer** | `kebede_cust` | `kebede@gmail.com` | `cust123` | Customer with reviews submitted |
-| **Customer** | `almaz_cust` | `almaz@gmail.com` | `cust123` | Customer with reviews submitted |
+The status model also defines `IN_PROGRESS`, `COMPLETED`, and `REJECTED` for the remaining workflow. Those transitions and related features are still being developed; do not assume every dashboard workflow is complete.
 
-> **Tip**: The login page (`pages/login.html`) has **1-click quick autofill buttons** for Admin, Business Owner, and Customer.
+## 4. Technology
 
----
+- Java 17
+- Spring Boot 3.2.5
+- Spring Web / MVC
+- Spring Security with role-based authorization
+- Spring Data JPA / Hibernate
+- MySQL Connector/J
+- Bean Validation
+- HTML5, CSS3, JavaScript (ES6), Bootstrap 5
+- Maven
 
-## 📁 Project Directory Structure
+Passwords are stored using BCrypt. Authentication uses a server-side HTTP session.
+
+## 5. Repository structure
+
 ```
 EBDP/
-├── database/
-│   ├── schema.sql                 # Complete MySQL DDL & seed data (DBU Section 3.12 & Appendix A)
-│   └── ebdp_schema.sql            # Extended schema backup
+├── .github/workflows/       # CI checks
+├── database/                # Legacy SQL files; review before using
+├── docs/                    # Project documentation
 ├── ebdp-backend/
-│   ├── pom.xml                    # Maven configuration (Spring Boot 3.2.5, JPA, Security, MySQL, H2)
-│   ├── src/main/java/com/ebdp/
-│   │   ├── EbdpApplication.java   # Spring Boot Main Entry Point
-│   │   ├── config/
-│   │   │   ├── SecurityConfig.java    # Spring Security 6 RBAC & session configuration
-│   │   │   ├── WebMvcConfig.java      # CORS and static resource handler
-│   │   │   └── DataInitializer.java   # Auto-seeds default data if tables are empty
-│   │   ├── controller/
-│   │   │   ├── AuthController.java     # /api/auth (register, login, me, logout)
-│   │   │   ├── BusinessController.java # /api/businesses (public search, filter, details)
-│   │   │   ├── CategoryController.java # /api/categories (public categories list)
-│   │   │   ├── CustomerController.java # /api/customer (reviews, ratings)
-│   │   │   ├── OwnerController.java    # /api/owner (manage businesses & services)
-│   │   │   └── AdminController.java    # /api/admin (stats, approvals, users, categories, reports)
-│   │   ├── dto/                   # Data Transfer Objects (Login, Register, Business, Review, etc.)
-│   │   ├── model/                 # JPA Entities: User, Business, Category, ServiceItem, Review, Role, BusinessStatus
-│   │   ├── repository/            # Spring Data JPA Repositories
-│   │   ├── security/              # UserDetails & CustomUserDetailsService
-│   │   └── service/               # Business Logic: UserService, BusinessService, CategoryService, ReviewService
-│   └── src/main/resources/
-│       ├── application.properties    # MySQL datasource configuration
-│       ├── application-h2.properties # In-memory H2 profile for zero-setup demo
-│       └── static/                   # Embedded Frontend (served directly by Spring Boot)
-└── ebdp-frontend/                     # Standalone Frontend copy
-    ├── index.html                    # Home page with hero search & featured businesses
-    ├── css/style.css                 # Custom styling with Ethiopian green & gold theme
-    ├── js/
-    │   ├── api.js                    # Centralized API fetch client
-    │   ├── auth.js                   # Session and dynamic navbar management
-    │   └── main.js                   # Utilities, toasts, star rating renderer
-    └── pages/
-        ├── businesses.html           # Search & filter directory
-        ├── business-details.html     # Details, service packages & customer review submission
-        ├── login.html                # Login page with demo autofill buttons
-        ├── register.html             # Customer / Owner registration
-        ├── customer-dashboard.html   # Customer portal (my reviews, ratings)
-        ├── owner-dashboard.html      # Owner portal (register business, manage services, reviews)
-        └── admin-dashboard.html      # Admin portal (verifications, users, categories, reports)
+│   ├── pom.xml
+│   └── src/main/
+│       ├── java/com/ebdp/
+│       │   ├── config/
+│       │   ├── controller/
+│       │   ├── dto/
+│       │   ├── model/
+│       │   ├── repository/
+│       │   ├── security/
+│       │   └── service/
+│       └── resources/
+│           ├── application.properties
+│           └── static/
+└── ebdp-frontend/           # Standalone frontend copy
 ```
 
----
+## 6. Backend configuration
 
-## 🚀 How to Run the Project
+The backend reads database settings from environment variables:
 
-### Option A: Running with Apache NetBeans (Recommended for DBU)
-1. Launch **Apache NetBeans**.
-2. Go to **File -> Open Project...**.
-3. Navigate to `01 PROJECTS\EBDP\ebdp-backend` and click **Open Project**.
-4. NetBeans will automatically detect the Maven project.
-5. In MySQL Workbench or MySQL Command Line, create the database:
-   ```sql
-   CREATE DATABASE ebdp CHARACTER SET utf8mb4;
-   ```
-   *(Optional: You can run `database/schema.sql` to preload data, or let `DataInitializer` auto-populate it on first launch).*
-6. In NetBeans, right-click `ebdp-backend` -> **Run** (or press `F6`).
-7. Open your browser and navigate to:
-   ```
-   http://localhost:8080/
-   ```
+| Variable | Default |
+|---|---|
+| `PORT` | `8080` |
+| `DB_URL` | `jdbc:mysql://localhost:3306/ebdp_repair?createDatabaseIfNotExist=true...` |
+| `DB_USERNAME` | `root` |
+| `DB_PASSWORD` | empty |
+| `COOKIE_SECURE` | `false` |
 
-### Option B: Running from Terminal / Command Prompt
-1. Ensure Java (JDK 17 or higher) and Maven are in your PATH.
-2. In terminal, navigate to the backend folder:
-   ```bash
-   cd "01 PROJECTS/EBDP/ebdp-backend"
-   ```
-3. Run the Spring Boot application:
-   ```bash
-   mvn spring-boot:run
-   ```
-   *(To run with zero-setup in-memory database without MySQL running, use: `mvn spring-boot:run -Dspring-boot.run.profiles=h2`)*
-4. Open your browser to:
-   ```
-   http://localhost:8080/
-   ```
+For a local MySQL setup, create the database:
 
----
+```sql
+CREATE DATABASE ebdp_repair CHARACTER SET utf8mb4;
+```
 
-## 🧪 Verification of Project Requirements & Test Cases
+Then configure `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for your environment. Do not commit real credentials to the repository. Hibernate is currently configured with `ddl-auto=update`; production deployments should use reviewed schema migrations and backups.
 
-The implementation directly satisfies the test cases defined in **Table 10 (Chapter 5)** of the project report:
+## 7. Main API routes
 
-- **TC1 (Register with valid data)**: Accounts created with BCrypt password hash.
-- **TC2 (Register with existing email)**: Returns error message; duplicate registration rejected.
-- **TC3 (Login with valid credentials)**: User authenticated; redirected to role dashboard.
-- **TC4 (Login with wrong password)**: Returns `401 Unauthorized` with message.
-- **TC5 (Owner submits business)**: Business saved with status **PENDING** (BR1).
-- **TC6 (Customer views pending business)**: Pending businesses filtered out from public directory (BR1).
-- **TC7 (Admin approves business)**: Admin clicks Approve &rarr; status changes to **APPROVED** &rarr; immediately appears in search.
-- **TC8 (Search by keyword)**: Real-time search by keyword against name and description.
-- **TC9 (Filter by category)**: Businesses filtered accurately by category dropdown.
-- **TC10 (Invalid rating)**: Ratings outside 1–5 rejected by validation (BR4).
-- **TC11 (Duplicate review)**: Customers cannot submit duplicate reviews for the same business (BR3).
-- **TC12 (Access admin page as customer)**: Non-admin access rejected with `403 Forbidden` / redirection.
+### Authentication
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+- `PUT /api/auth/profile`
+- `PUT /api/auth/change-password`
+- `POST /api/auth/logout`
+
+### Customer repair requests
+- `POST /api/customer/repair-requests`
+- `GET /api/customer/repair-requests`
+- `GET /api/customer/repair-requests/{requestId}`
+- `POST /api/customer/repair-requests/{requestId}/estimate-response`
+
+The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}`.
+
+### Technician repair requests
+- `GET /api/technician/repair-requests/available`
+- `GET /api/technician/repair-requests/assigned`
+- `POST /api/technician/repair-requests/{requestId}/accept`
+- `POST /api/technician/repair-requests/{requestId}/reject`
+- `POST /api/technician/repair-requests/{requestId}/estimate`
+
+### Administrator
+- `GET /api/admin/technicians/pending`
+- `PUT /api/admin/technicians/{technicianId}/verify`
+- `PUT /api/admin/technicians/{technicianId}/unverify`
+
+## 8. Dashboard
+
+The repair dashboard is available in the backend static resources at:
+
+`/repair-dashboard.html`
+
+The standalone frontend copy is `ebdp-frontend/repair-dashboard.html`. The dashboard expects to be served from the same origin as the backend API so the session cookie is sent with requests.
+
+## 9. Build and automated checks
+
+The repository's GitHub Actions workflow runs the backend Maven verification and frontend JavaScript syntax checks.
+
+To run the backend build in a Java 17 + Maven environment:
+
+```bash
+cd ebdp-backend
+mvn verify
+```
+
+A successful CI build confirms compilation and the automated checks configured in the workflow. It does not by itself prove that a live MySQL server, production deployment, or every end-to-end user journey has been tested.
+
+## 10. Development status
+
+The repository is being migrated from its earlier Business Directory implementation to the repair-service scope. Some legacy directory files and SQL scripts remain while their dependencies are reviewed and replaced. The repair-request APIs, technician verification endpoints, and role-based dashboard are present; additional modules such as full technician profiles, messaging, notifications, reviews, complaints, payments, reports, and complete appointment/status management remain to be implemented and tested.
+
