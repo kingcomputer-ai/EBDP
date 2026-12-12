@@ -27,7 +27,7 @@ public class TechnicianRepairRequestService {
     @Transactional(readOnly = true)
     public List<RepairRequestResponse> availableRequests() {
         return requests.findByStatusOrderByCreatedAtDesc(RepairRequestStatus.PENDING)
-                .stream().map(RepairRequestResponse::from).toList();
+                .stream().map(RepairRequestResponse::publicSummary).toList();
     }
 
     @Transactional(readOnly = true)
@@ -75,7 +75,7 @@ public class TechnicianRepairRequestService {
     private User activeTechnician(Long technicianId) {
         User user = users.findById(technicianId)
                 .orElseThrow(() -> new IllegalArgumentException("Technician account was not found."));
-        if (user.getRole() != Role.TECHNICIAN || !user.isEnabled()) {
+        if (user.getRole() != Role.TECHNICIAN || !user.isEnabled() || !user.isTechnicianVerified()) {
             throw new IllegalStateException("An active technician account is required.");
         }
         return user;
