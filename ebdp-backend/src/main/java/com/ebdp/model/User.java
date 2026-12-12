@@ -39,8 +39,8 @@ public class User {
     @Column(nullable = false)
     private boolean enabled = true;
 
-    @Column(name = "technician_verified", nullable = false)
-    private boolean technicianVerified = false;
+    @Column(name = "technician_verified")
+    private Boolean technicianVerified = false;
 
     @Column(length = 30)
     private String phone;
@@ -116,7 +116,7 @@ public class User {
         return enabled;
     }
 
-    public boolean isTechnicianVerified() { return technicianVerified; }
+    public boolean isTechnicianVerified() { return Boolean.TRUE.equals(technicianVerified); }
 
     public void setTechnicianVerified(boolean technicianVerified) { this.technicianVerified = technicianVerified; }
 
