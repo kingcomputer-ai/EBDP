@@ -70,9 +70,9 @@ public class UserService {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + id));
 
-        // Prevent disabling the master admin
-        if ("admin".equalsIgnoreCase(user.getUsername())) {
-            throw new IllegalStateException("Primary administrator cannot be disabled.");
+        // Keep at least one administrator account enabled.
+        if (user.getRole() == Role.ADMIN && userRepository.countByRole(Role.ADMIN) <= 1) {
+            throw new IllegalStateException("The last administrator account cannot be disabled.");
         }
 
         user.setEnabled(!user.isEnabled());
