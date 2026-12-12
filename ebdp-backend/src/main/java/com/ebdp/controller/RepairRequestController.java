@@ -58,6 +58,22 @@ public class RepairRequestController {
         }
     }
 
+
+    @PostMapping("/{requestId}/cancel")
+    public ResponseEntity<?> cancel(
+            @PathVariable Long requestId,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        try {
+            return ResponseEntity.ok(repairRequestService.cancelByCustomer(principal.getId(), requestId));
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("success", false, "message", ex.getMessage()));
+        } catch (IllegalStateException ex) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("success", false, "message", ex.getMessage()));
+        }
+    }
+
     @GetMapping
     public ResponseEntity<List<RepairRequestResponse>> getMine(
             @AuthenticationPrincipal UserPrincipal principal) {
