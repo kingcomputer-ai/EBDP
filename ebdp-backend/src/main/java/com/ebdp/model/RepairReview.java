@@ -27,6 +27,8 @@ public class RepairReview {
     @Size(max = 1000)
     @Column(length = 1000)
     private String comment;
+    @Column(nullable = false)
+    private boolean approved = false;
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
@@ -41,5 +43,7 @@ public class RepairReview {
     public void setRating(int value) { rating = value; }
     public String getComment() { return comment; }
     public void setComment(String value) { comment = value; }
+    public boolean isApproved() { return approved; }
+    public void setApproved(boolean value) { approved = value; }
     public LocalDateTime getCreatedAt() { return createdAt; }
 }
