@@ -1,0 +1,83 @@
+package com.ebdp.service;
+
+import com.ebdp.dto.RepairEstimateRequest;
+import com.ebdp.dto.RepairRequestResponse;
+import com.ebdp.model.RepairRequest;
+import com.ebdp.model.RepairRequestStatus;
+import com.ebdp.model.Role;
+import com.ebdp.model.User;
+import com.ebdp.repository.RepairRequestRepository;
+import com.ebdp.repository.UserRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@Transactional
+public class TechnicianRepairRequestService {
+    private final RepairRequestRepository requests;
+    private final UserRepository users;
+
+    public TechnicianRepairRequestService(RepairRequestRepository requests, UserRepository users) {
+        this.requests = requests;
+        this.users = users;
+    }
+
+    @Transactional(readOnly = true)
+    public List<RepairRequestResponse> availableRequests() {
+        return requests.findByStatusOrderByCreatedAtDesc(RepairRequestStatus.PENDING)
+                .stream().map(RepairRequestResponse::from).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<RepairRequestResponse> assignedRequests(Long technicianId) {
+        return requests.findByTechnicianIdOrderByCreatedAtDesc(technicianId)
+                .stream().map(RepairRequestResponse::from).toList();
+    }
+
+    public RepairRequestResponse accept(Long technicianId, Long requestId) {
+        User technician = activeTechnician(technicianId);
+        RepairRequest request = requests.findById(requestId)
+                .orElseThrow(() -> new IllegalArgumentException("Repair request was not found."));
+        if (request.getStatus() != RepairRequestStatus.PENDING || request.getTechnician() != null) {
+            throw new IllegalStateException("This request is no longer available.");
+        }
+        request.setTechnician(technician);
+        request.setStatus(RepairRequestStatus.ACCEPTED);
+        return RepairRequestResponse.from(requests.save(request));
+    }
+
+    public RepairRequestResponse reject(Long technicianId, Long requestId) {
+        activeTechnician(technicianId);
+        RepairRequest request = requests.findByIdAndTechnician_Id(requestId, technicianId)
+                .orElseThrow(() -> new IllegalArgumentException("Assigned repair request was not found."));
+        if (request.getStatus() != RepairRequestStatus.ACCEPTED) {
+            throw new IllegalStateException("Only an accepted request can be rejected.");
+        }
+        request.setTechnician(null);
+        request.setStatus(RepairRequestStatus.PENDING);
+        return RepairRequestResponse.from(requests.save(request));
+    }
+
+    public RepairRequestResponse sendEstimate(Long technicianId, Long requestId, RepairEstimateRequest input) {
+        activeTechnician(technicianId);
+        RepairRequest request = requests.findByIdAndTechnician_Id(requestId, technicianId)
+                .orElseThrow(() -> new IllegalArgumentException("Assigned repair request was not found."));
+        if (request.getStatus() != RepairRequestStatus.ACCEPTED) {
+            throw new IllegalStateException("An estimate can only be sent for an accepted request.");
+        }
+        request.setEstimatedCost(input.estimatedCost());
+        request.setStatus(RepairRequestStatus.ESTIMATE_SENT);
+        return RepairRequestResponse.from(requests.save(request));
+    }
+
+    private User activeTechnician(Long technicianId) {
+        User user = users.findById(technicianId)
+                .orElseThrow(() -> new IllegalArgumentException("Technician account was not found."));
+        if (user.getRole() != Role.TECHNICIAN || !user.isEnabled()) {
+            throw new IllegalStateException("An active technician account is required.");
+        }
+        return user;
+    }
+}
