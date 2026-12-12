@@ -753,3 +753,75 @@ footer a:hover { color: #e3bb55; }
   .ebdp-page-loader, .ebdp-loader-content { transition: none; animation: none; }
   .ebdp-loader-track span { animation: none; width: 100%; }
 }
+
+
+/* ============================================================
+   EBDP GetAll Market-inspired orange, navy & white theme
+   Shared across sign-in, registration and dashboard screens.
+============================================================ */
+:root {
+  --primary-color: #e85b19;
+  --primary-hover: #c94b12;
+  --primary-light: #fff0e7;
+  --primary-border: #ffd0b5;
+  --secondary-color: #f47a25;
+  --accent-gold: #f2a900;
+  --accent-green: #16804a;
+  --accent-green-soft: #eaf7ef;
+  --accent-green-border: #b8e0c5;
+  --dark-slate: #172438;
+  --text-main: #263449;
+  --text-muted: #667085;
+  --light-bg: #f7f8fa;
+  --card-bg: #ffffff;
+  --card-border: #e8eaf0;
+  --card-shadow: 0 5px 18px rgba(23, 36, 56, .07);
+  --card-hover-shadow: 0 14px 30px rgba(23, 36, 56, .12);
+}
+.ebdp-top-bar { background: linear-gradient(90deg, #172438 0%, #253b55 100%); }
+.navbar-ebdp .navbar-brand { color: #172438 !important; }
+.navbar-ebdp .nav-link:hover,
+.navbar-ebdp .nav-link.active { color: #e85b19 !important; background: #fff0e7; }
+.brand-badge { background: #fff0e7; color: #d94f12; border-color: #ffd0b5; }
+.hero-section,
+.page-header-blue,
+.auth-header {
+  background-color: #172438;
+  background-image: linear-gradient(125deg, rgba(23,36,56,.96), rgba(232,91,25,.88));
+}
+.btn-primary, .btn-success {
+  background-color: #e85b19 !important;
+  border-color: #e85b19 !important;
+  color: #fff !important;
+}
+.btn-primary:hover, .btn-success:hover {
+  background-color: #c94b12 !important;
+  border-color: #c94b12 !important;
+  box-shadow: 0 4px 12px rgba(232,91,25,.24);
+}
+.btn-outline-primary, .btn-outline-success {
+  color: #d94f12 !important;
+  border-color: #e85b19 !important;
+}
+.btn-outline-primary:hover, .btn-outline-success:hover {
+  background: #e85b19 !important;
+  border-color: #e85b19 !important;
+  color: #fff !important;
+}
+.card-ebdp:hover, .category-card:hover { border-color: #f5b28d; }
+.business-card-category-badge { color: #d94f12; }
+.stat-card { border-left-color: #e85b19; }
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link,
+.list-group-item.active {
+  background-color: #e85b19 !important;
+  border-color: #e85b19 !important;
+}
+.search-suggestions-item:hover,
+.suggestion-item:hover,
+.suggestion-item.active { background: #fff0e7; color: #d94f12; }
+.filter-chip { background: #fff0e7; color: #d94f12; border-color: #ffd0b5; }
+.ebdp-loader-logo-wrap { border-color: #e85b19; }
+.ebdp-loader-title span { color: #ffb27e; }
+.ebdp-loader-track span { background: #f47a25; }
+footer a:hover { color: #ffad78; }
