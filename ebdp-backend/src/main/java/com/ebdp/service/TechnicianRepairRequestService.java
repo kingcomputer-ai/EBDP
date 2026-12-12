@@ -25,13 +25,16 @@ public class TechnicianRepairRequestService {
     }
 
     @Transactional(readOnly = true)
-    public List<RepairRequestResponse> availableRequests() {
+    public List<RepairRequestResponse> availableRequests(Long technicianId) {
+        activeTechnician(technicianId);
         return requests.findByStatusOrderByCreatedAtDesc(RepairRequestStatus.PENDING)
-                .stream().map(RepairRequestResponse::publicSummary).toList();
+                .stream().filter(request -> request.getTechnician() == null)
+                .map(RepairRequestResponse::publicSummary).toList();
     }
 
     @Transactional(readOnly = true)
     public List<RepairRequestResponse> assignedRequests(Long technicianId) {
+        activeTechnician(technicianId);
         return requests.findByTechnicianIdOrderByCreatedAtDesc(technicianId)
                 .stream().map(RepairRequestResponse::from).toList();
     }
