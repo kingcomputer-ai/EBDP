@@ -56,7 +56,7 @@ Passwords are stored using BCrypt. Authentication uses a server-side HTTP sessio
 ```
 EBDP/
 ├── .github/workflows/       # CI checks
-├── database/                # Legacy SQL files; review before using
+├── database/                # Current repair-service MySQL schema
 ├── docs/                    # Project documentation
 ├── ebdp-backend/
 │   ├── pom.xml
@@ -87,7 +87,7 @@ The backend reads database settings from environment variables:
 | `DB_PASSWORD` | empty |
 | `COOKIE_SECURE` | `false` |
 
-For a local MySQL setup, create the database:
+The current schema reference is `database/repair_service_schema.sql`. For a local MySQL setup, you can apply it with the MySQL client or create the database first:
 
 ```sql
 CREATE DATABASE ebdp_repair CHARACTER SET utf8mb4;
@@ -181,5 +181,5 @@ A successful CI build confirms compilation and the automated checks configured i
 
 ## 10. Development status
 
-The repository is being migrated from its earlier Business Directory implementation to the repair-service scope. Legacy directory and role-specific dashboard pages now redirect to the repair dashboard; some unused backend directory classes and legacy SQL scripts remain for dependency review and cleanup. The repair-request workflow, technician profiles and customer search, appointment records, repair messaging, post-completion reviews, complaint handling, technician verification, and role-based dashboards are implemented in the current codebase. In-app notifications are created for new requests and key estimate/workflow events. Payment records support customer submission and admin confirmation/rejection only; no real payment gateway or money transfer is connected. The administrator dashboard includes repair statistics, technician verification, user enable/disable controls, complaint resolution, review moderation, and payment-record review. Advanced exportable reports, cleanup of unused legacy backend directory classes/SQL, and full end-to-end testing against a configured MySQL deployment remain outstanding.
+The earlier Business Directory controllers, services, entities, repositories, DTOs, and SQL scripts have been removed from the active backend. Legacy directory/dashboard HTML pages redirect to the repair dashboard. If an existing MySQL database was previously used by the old directory app, `ddl-auto=update` will not automatically drop old tables; back up the database and remove obsolete tables only after confirming they are no longer needed. The repair-request workflow, technician profiles and customer search, appointment records, repair messaging, post-completion reviews, complaint handling, technician verification, and role-based dashboards are implemented in the current codebase. In-app notifications are created for new requests and key estimate/workflow events. Payment records support customer submission and admin confirmation/rejection only; no real payment gateway or money transfer is connected. The administrator dashboard includes repair statistics, technician verification, user enable/disable controls, complaint resolution, review moderation, and payment-record review. Advanced exportable reports, cleanup of unused legacy backend directory classes/SQL, and full end-to-end testing against a configured MySQL deployment remain outstanding.
 
