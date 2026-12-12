@@ -111,23 +111,9 @@ const auth = {
     const homePrefix = isSubdir ? '../index.html' : 'index.html';
 
     if (user) {
-      let dashboardLink = '#';
-      let dashboardLabel = 'Dashboard';
-      let badgeClass = 'bg-secondary';
-
-      if (user.role === 'ADMIN') {
-        dashboardLink = `${prefix}admin-dashboard.html`;
-        dashboardLabel = 'Admin Panel';
-        badgeClass = 'bg-danger';
-      } else if (user.role === 'OWNER') {
-        dashboardLink = `${prefix}owner-dashboard.html`;
-        dashboardLabel = 'Owner Dashboard';
-        badgeClass = 'bg-warning text-dark';
-      } else {
-        dashboardLink = `${prefix}customer-dashboard.html`;
-        dashboardLabel = 'My Activity';
-        badgeClass = 'bg-info text-dark';
-      }
+      const dashboardLink = isSubdir ? '../repair-dashboard.html' : 'repair-dashboard.html';
+      const dashboardLabel = 'Repair Dashboard';
+      const badgeClass = user.role === 'ADMIN' ? 'bg-danger' : user.role === 'TECHNICIAN' ? 'bg-success' : 'bg-info text-dark';
 
       navAuthContainer.innerHTML = `
         <li class="nav-item dropdown">
