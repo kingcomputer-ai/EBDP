@@ -22,9 +22,9 @@ Two service modes are supported:
 
 | Role | Main responsibilities |
 |---|---|
-| Customer | Register/login, submit repair requests, view only their own requests, and accept or decline an estimate. |
-| Technician | Register/login, wait for administrator verification, view available requests after verification, accept/reject assigned work, and submit an estimate. |
-| Administrator | Review pending technician accounts and verify or revoke technician verification. |
+| Customer | Register/login, manage repair requests, search verified technicians, confirm estimates, view appointments, message the assigned technician, review completed work, and submit complaints. |
+| Technician | Maintain a service profile, wait for administrator verification, search available requests, accept/release work, send estimates, manage repair progress, view appointments/reviews, and message customers. |
+| Administrator | Verify/revoke technicians and review/update customer complaints. |
 
 A technician must be enabled and verified before accessing repair requests. Unassigned technicians receive only a public summary; private service-location details are provided only for requests assigned to that technician.
 
@@ -35,7 +35,7 @@ A technician must be enabled and verified before accessing repair requests. Unas
 3. The assigned technician submits an estimate. The status becomes `ESTIMATE_SENT`.
 4. The customer accepts the estimate (`CUSTOMER_CONFIRMED`) or declines it (`CANCELLED`).
 
-After the customer confirms, the assigned technician can start work (`IN_PROGRESS`) and then mark it completed (`COMPLETED`). The backend validates both transitions. Other features such as appointments, messaging, notifications, reviews, complaints, payments, and reports remain under development.
+After the customer confirms, an appointment record is created (using the requested date when provided). The assigned technician can start work (`IN_PROGRESS`) and mark it completed (`COMPLETED`); appointment status follows the repair status. Customers can review a completed repair once and submit complaints. Customer and assigned technician can exchange messages on that repair. A technician profile is searchable by customers only after admin verification.
 
 ## 4. Technology
 
@@ -113,7 +113,7 @@ Then configure `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for your environment. 
 
 The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}`.
 
-### Technician repair requests
+### Customer discovery, appointments, reviews, complaints and messages\n- `GET /api/customer/technicians?query=&specialization=&area=`\n- `GET /api/customer/appointments`\n- `POST /api/customer/repair-requests/{requestId}/review` (completed repairs only; one review per repair)\n- `POST /api/customer/repair-requests/{requestId}/complaints`\n- `GET /api/customer/complaints`\n- `GET /api/customer/repair-requests/{requestId}/messages`\n- `POST /api/customer/repair-requests/{requestId}/messages`\n\n### Technician profile, appointments, reviews and messages\n- `GET /api/technician/profile`\n- `PUT /api/technician/profile`\n- `GET /api/technician/appointments`\n- `GET /api/technician/reviews`\n- `GET /api/technician/repair-requests/{requestId}/messages`\n- `POST /api/technician/repair-requests/{requestId}/messages`\n\n### Technician repair requests
 - `GET /api/technician/repair-requests/available`
 - `GET /api/technician/repair-requests/assigned`
 - `POST /api/technician/repair-requests/{requestId}/accept`
@@ -125,7 +125,7 @@ The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}
 ### Administrator
 - `GET /api/admin/technicians/pending`
 - `PUT /api/admin/technicians/{technicianId}/verify`
-- `PUT /api/admin/technicians/{technicianId}/unverify`
+- `PUT /api/admin/technicians/{technicianId}/unverify`\n- `GET /api/admin/technicians/verified`\n- `GET /api/admin/complaints`\n- `PUT /api/admin/complaints/{id}`
 
 ## 8. Dashboard
 
@@ -150,5 +150,5 @@ A successful CI build confirms compilation and the automated checks configured i
 
 ## 10. Development status
 
-The repository is being migrated from its earlier Business Directory implementation to the repair-service scope. Some legacy directory files and SQL scripts remain while their dependencies are reviewed and replaced. The repair-request APIs, technician verification endpoints, and role-based dashboard are present; additional modules such as full technician profiles, messaging, notifications, reviews, complaints, payments, reports, and complete appointment/status management remain to be implemented and tested.
+The repository is being migrated from its earlier Business Directory implementation to the repair-service scope. Some legacy directory files and SQL scripts remain while their dependencies are reviewed and replaced. The repair-request workflow, technician profiles and customer search, appointment records, repair messaging, post-completion reviews, complaint handling, technician verification, and role-based dashboards are implemented in the current codebase. Notifications, payments, advanced reporting, broader admin user management, and full end-to-end testing against a configured MySQL deployment remain outstanding.
 
