@@ -18,7 +18,6 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
-
     private final CustomUserDetailsService userDetailsService;
 
     public SecurityConfig(CustomUserDetailsService userDetailsService) {
@@ -32,60 +31,38 @@ public class SecurityConfig {
 
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
-        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
-        authProvider.setUserDetailsService(userDetailsService);
-        authProvider.setPasswordEncoder(passwordEncoder());
-        return authProvider;
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+        provider.setUserDetailsService(userDetailsService);
+        provider.setPasswordEncoder(passwordEncoder());
+        return provider;
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
-        return authConfig.getAuthenticationManager();
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+        return config.getAuthenticationManager();
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
-            .headers(headers -> headers.frameOptions(frame -> frame.disable())) // for H2 console if used
+            .headers(headers -> headers.frameOptions(frame -> frame.disable()))
             .authorizeHttpRequests(auth -> auth
-                // Static resources and pages
-                .requestMatchers(
-                    "/",
-                    "/index.html",
-                    "/pages/**",
-                    "/css/**",
-                    "/js/**",
-                    "/images/**",
-                    "/favicon.ico"
-                ).permitAll()
-
-                // Public REST APIs
-                .requestMatchers(
-                    "/api/auth/**",
-                    "/api/businesses/**",
-                    "/api/categories/**"
-                ).permitAll()
-
-                // Customer role APIs
+                .requestMatchers("/", "/index.html", "/pages/**", "/css/**", "/js/**", "/images/**", "/favicon.ico").permitAll()
+                .requestMatchers("/api/auth/**", "/api/businesses/**", "/api/categories/**").permitAll()
                 .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
-
-                // Business Owner role APIs
+                .requestMatchers("/api/technician/**").hasRole("TECHNICIAN")
                 .requestMatchers("/api/owner/**", "/owner/**").hasRole("OWNER")
-
-                // Administrator role APIs
                 .requestMatchers("/api/admin/**", "/admin/**").hasRole("ADMIN")
-
-                // Any other request must be authenticated
                 .anyRequest().authenticated()
             )
             .exceptionHandling(ex -> ex
-                .authenticationEntryPoint((request, response, authException) -> {
+                .authenticationEntryPoint((request, response, exception) -> {
                     response.setContentType("application/json");
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                     response.getWriter().write("{\"success\":false,\"message\":\"Unauthorized. Please log in.\"}");
                 })
-                .accessDeniedHandler((request, response, accessDeniedException) -> {
+                .accessDeniedHandler((request, response, exception) -> {
                     response.setContentType("application/json");
                     response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                     response.getWriter().write("{\"success\":false,\"message\":\"Access denied. Insufficient permissions.\"}");
@@ -99,11 +76,9 @@ public class SecurityConfig {
                     response.getWriter().write("{\"success\":true,\"message\":\"Logged out successfully.\"}");
                 })
                 .invalidateHttpSession(true)
-                .deleteCookies("JSESSIONID")
+                .deleteCookies("EBDP_SESSIONID")
             );
-
         http.authenticationProvider(authenticationProvider());
-
         return http.build();
     }
 }
