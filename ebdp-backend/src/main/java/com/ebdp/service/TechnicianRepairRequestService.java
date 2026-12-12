@@ -66,6 +66,7 @@ public class TechnicianRepairRequestService {
         }
         request.setTechnician(null);
         request.setStatus(RepairRequestStatus.PENDING);
+        notifications.notifyUser(request.getCustomer().getId(), "Technician released request", "Your repair request is available for another verified technician: " + request.getTitle());
         return RepairRequestResponse.from(requests.save(request));
     }
 
