@@ -33,14 +33,14 @@
       <div class="auth-header">
         <img src="../images/logo.png" alt="EBDP" height="54" class="rounded-3 bg-white p-1 mb-2 shadow-sm" onerror="this.onerror=null;this.src='../images/logo.svg'">
         <h3 class="fw-bold mb-1">Create an Account</h3>
-        <p class="small text-white-50 mb-0">Join the Debre Birhan local service network</p>
+        <p class="small text-white-50 mb-0">Join the Debre Birhan repair service network</p>
       </div>
 
       <div class="card-body p-4 p-md-5">
         <form id="register-form" novalidate>
           <div id="register-alert" class="alert d-none mb-3" role="alert"></div>
 
-          <!-- Role Selection (Customer vs Business Owner) -->
+          <!-- Role Selection (Customer or Technician) -->
           <div class="mb-4">
             <label class="form-label small fw-semibold text-muted d-block">I am registering as:</label>
             <div class="row g-2">
@@ -53,11 +53,11 @@
                 </label>
               </div>
               <div class="col-6">
-                <input type="radio" class="btn-check" name="role" id="role-owner" value="OWNER">
-                <label class="btn btn-outline-info text-dark w-100 py-2 d-flex flex-column align-items-center" for="role-owner">
-                  <i class="bi bi-briefcase fs-4 mb-1"></i>
-                  <span class="fw-bold">Business Owner</span>
-                  <small class="text-muted" style="font-size: 0.7rem;">List & promote services</small>
+                <input type="radio" class="btn-check" name="role" id="role-technician" value="TECHNICIAN">
+                <label class="btn btn-outline-info text-dark w-100 py-2 d-flex flex-column align-items-center" for="role-technician">
+                  <i class="bi bi-tools fs-4 mb-1"></i>
+                  <span class="fw-bold">Technician</span>
+                  <small class="text-muted" style="font-size: 0.7rem;">Offer repair services</small>
                 </label>
               </div>
             </div>
