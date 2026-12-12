@@ -16,9 +16,10 @@ public class RepairAdminStatsController {
     private final AppointmentRepository appointments;
     private final RepairReviewRepository reviews;
     private final RepairComplaintRepository complaints;
+    private final RepairPaymentRepository payments;
     public RepairAdminStatsController(RepairRequestRepository requests,AppointmentRepository appointments,
-            RepairReviewRepository reviews,RepairComplaintRepository complaints){
-        this.requests=requests;this.appointments=appointments;this.reviews=reviews;this.complaints=complaints;
+            RepairReviewRepository reviews,RepairComplaintRepository complaints,RepairPaymentRepository payments){
+        this.requests=requests;this.appointments=appointments;this.reviews=reviews;this.complaints=complaints;this.payments=payments;
     }
     @GetMapping
     public Map<String,Long> stats(){
@@ -31,6 +32,9 @@ public class RepairAdminStatsController {
         out.put("totalAppointments",appointments.count());
         out.put("totalReviews",reviews.count());
         out.put("openComplaints",complaints.countByStatus(ComplaintStatus.OPEN));
+        out.put("totalPayments",payments.count());
+        out.put("pendingPayments",payments.countByStatus(PaymentRecordStatus.PENDING));
+        out.put("confirmedPayments",payments.countByStatus(PaymentRecordStatus.CONFIRMED));
         return out;
     }
 }
