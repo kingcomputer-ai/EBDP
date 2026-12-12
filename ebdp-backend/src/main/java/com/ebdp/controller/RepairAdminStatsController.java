@@ -16,7 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/admin/repair-stats")
+@RequestMapping("/api/admin")
 @PreAuthorize("hasRole('ADMIN')")
 public class RepairAdminStatsController {
     private final RepairRequestRepository requests;
@@ -31,7 +31,7 @@ public class RepairAdminStatsController {
 
     @GetMapping(value="/reports/repair-requests.csv", produces="text/csv")
     public ResponseEntity<byte[]> exportRepairRequests() {
-        StringBuilder csv = new StringBuilder("Request ID,Customer,Technician,Category,Title,Service Mode,Status,Estimated Cost,Created At\\r\\n");
+        StringBuilder csv = new StringBuilder("Request ID,Customer,Technician,Category,Title,Service Mode,Status,Estimated Cost,Created At\r\n");
         for (RepairRequest row : requests.findAll()) {
             csv.append(row.getId()).append(',')
                 .append(cell(row.getCustomer().getUsername())).append(',')
@@ -41,14 +41,14 @@ public class RepairAdminStatsController {
                 .append(cell(row.getServiceMode().name())).append(',')
                 .append(cell(row.getStatus().name())).append(',')
                 .append(row.getEstimatedCost() == null ? "" : row.getEstimatedCost().toPlainString()).append(',')
-                .append(cell(String.valueOf(row.getCreatedAt()))).append("\\r\\n");
+                .append(cell(String.valueOf(row.getCreatedAt()))).append("\r\n");
         }
         return csvResponse("repair-requests.csv", csv.toString());
     }
 
     @GetMapping(value="/reports/payments.csv", produces="text/csv")
     public ResponseEntity<byte[]> exportPayments() {
-        StringBuilder csv = new StringBuilder("Payment ID,Repair Request ID,Customer,Amount,Method,Reference,Status,Submitted At,Reviewed At\\r\\n");
+        StringBuilder csv = new StringBuilder("Payment ID,Repair Request ID,Customer,Amount,Method,Reference,Status,Submitted At,Reviewed At\r\n");
         for (RepairPayment row : payments.findAllByOrderBySubmittedAtDesc()) {
             csv.append(row.getId()).append(',')
                 .append(row.getRepairRequest().getId()).append(',')
@@ -58,7 +58,7 @@ public class RepairAdminStatsController {
                 .append(cell(row.getReference())).append(',')
                 .append(cell(row.getStatus().name())).append(',')
                 .append(cell(String.valueOf(row.getSubmittedAt()))).append(',')
-                .append(cell(String.valueOf(row.getReviewedAt()))).append("\\r\\n");
+                .append(cell(String.valueOf(row.getReviewedAt()))).append("\r\n");
         }
         return csvResponse("repair-payments.csv", csv.toString());
     }
@@ -76,7 +76,7 @@ public class RepairAdminStatsController {
                 .body(csv.getBytes(StandardCharsets.UTF_8));
     }
 
-    @GetMapping
+    @GetMapping("/repair-stats")
     public Map<String,Long> stats(){
         Map<String,Long> out=new LinkedHashMap<>();
         out.put("totalRequests",requests.count());
