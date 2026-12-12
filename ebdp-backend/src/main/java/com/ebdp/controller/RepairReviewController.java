@@ -23,6 +23,13 @@ public class RepairReviewController {
         return service.create(principal.getId(), requestId, request);
     }
 
+
+    @GetMapping("/customer/technicians/{technicianId}/reviews")
+    @PreAuthorize("hasRole('CUSTOMER')")
+    public List<RepairReviewResponse> publicTechnicianReviews(@PathVariable Long technicianId) {
+        return service.technicianReviews(technicianId);
+    }
+
     @GetMapping("/technician/reviews")
     @PreAuthorize("hasRole('TECHNICIAN')")
     public List<RepairReviewResponse> myReviews(@AuthenticationPrincipal UserPrincipal principal) {
