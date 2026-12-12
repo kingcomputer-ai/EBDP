@@ -19,11 +19,13 @@ public class RepairRequestService {
 
     private final RepairRequestRepository repairRequestRepository;
     private final UserRepository userRepository;
+    private final AppointmentService appointmentService;
 
     public RepairRequestService(RepairRequestRepository repairRequestRepository,
-                                UserRepository userRepository) {
+                                UserRepository userRepository, AppointmentService appointmentService) {
         this.repairRequestRepository = repairRequestRepository;
         this.userRepository = userRepository;
+        this.appointmentService = appointmentService;
     }
 
     public RepairRequestResponse create(Long customerId, CreateRepairRequest input) {
@@ -62,7 +64,9 @@ public class RepairRequestService {
             throw new IllegalStateException("There is no estimate awaiting your response.");
         }
         request.setStatus(accepted ? RepairRequestStatus.CUSTOMER_CONFIRMED : RepairRequestStatus.CANCELLED);
-        return RepairRequestResponse.from(repairRequestRepository.save(request));
+        RepairRequest saved = repairRequestRepository.save(request);
+        if (accepted) appointmentService.createForConfirmedRepair(saved);
+        return RepairRequestResponse.from(saved);
     }
 
     @Transactional(readOnly = true)
