@@ -19,12 +19,16 @@ public class RepairPaymentService {
     public RepairPaymentResponse create(Long customerId,Long requestId,CreateRepairPaymentRequest input){
         RepairRequest request=requests.findByIdAndCustomer_Id(requestId,customerId)
                 .orElseThrow(()->new IllegalArgumentException("Repair request was not found."));
-        if(request.getEstimatedCost()==null || request.getStatus()==RepairRequestStatus.CANCELLED
-                || request.getStatus()==RepairRequestStatus.REJECTED){
-            throw new IllegalStateException("A valid estimate is required before recording a payment.");
+        if(request.getEstimatedCost()==null || (request.getStatus()!=RepairRequestStatus.CUSTOMER_CONFIRMED
+                && request.getStatus()!=RepairRequestStatus.IN_PROGRESS
+                && request.getStatus()!=RepairRequestStatus.COMPLETED)){
+            throw new IllegalStateException("The customer must confirm the estimate before recording a payment.");
         }
-        if(input.amount().compareTo(request.getEstimatedCost())>0)
-            throw new IllegalArgumentException("Payment amount cannot exceed the repair estimate.");
+        java.math.BigDecimal recordedTotal=payments.findByRepairRequest_Id(requestId).stream()
+                .filter(p->p.getStatus()!=PaymentRecordStatus.REJECTED)
+                .map(RepairPayment::getAmount).reduce(java.math.BigDecimal.ZERO,java.math.BigDecimal::add);
+        if(recordedTotal.add(input.amount()).compareTo(request.getEstimatedCost())>0)
+            throw new IllegalArgumentException("Total payment records cannot exceed the repair estimate.");
         RepairPayment payment=new RepairPayment();payment.setRepairRequest(request);
         payment.setCustomer(request.getCustomer());payment.setAmount(input.amount());
         payment.setMethod(input.method());payment.setReference(input.reference());
