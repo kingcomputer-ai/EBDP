@@ -75,6 +75,28 @@ public class TechnicianRepairRequestService {
         return RepairRequestResponse.from(requests.save(request));
     }
 
+    public RepairRequestResponse startWork(Long technicianId, Long requestId) {
+        activeTechnician(technicianId);
+        RepairRequest request = requests.findByIdAndTechnician_Id(requestId, technicianId)
+                .orElseThrow(() -> new IllegalArgumentException("Assigned repair request was not found."));
+        if (request.getStatus() != RepairRequestStatus.CUSTOMER_CONFIRMED) {
+            throw new IllegalStateException("Work can start only after the customer confirms the estimate.");
+        }
+        request.setStatus(RepairRequestStatus.IN_PROGRESS);
+        return RepairRequestResponse.from(requests.save(request));
+    }
+
+    public RepairRequestResponse completeWork(Long technicianId, Long requestId) {
+        activeTechnician(technicianId);
+        RepairRequest request = requests.findByIdAndTechnician_Id(requestId, technicianId)
+                .orElseThrow(() -> new IllegalArgumentException("Assigned repair request was not found."));
+        if (request.getStatus() != RepairRequestStatus.IN_PROGRESS) {
+            throw new IllegalStateException("Only work in progress can be marked completed.");
+        }
+        request.setStatus(RepairRequestStatus.COMPLETED);
+        return RepairRequestResponse.from(requests.save(request));
+    }
+
     private User activeTechnician(Long technicianId) {
         User user = users.findById(technicianId)
                 .orElseThrow(() -> new IllegalArgumentException("Technician account was not found."));
