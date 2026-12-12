@@ -35,7 +35,7 @@ A technician must be enabled and verified before accessing repair requests. Unas
 3. The assigned technician submits an estimate. The status becomes `ESTIMATE_SENT`.
 4. The customer accepts the estimate (`CUSTOMER_CONFIRMED`) or declines it (`CANCELLED`).
 
-After the customer confirms, an appointment record is created (using the requested date when provided). The assigned technician can start work (`IN_PROGRESS`) and mark it completed (`COMPLETED`); appointment status follows the repair status. Customers can review a completed repair once and submit complaints. Customer and assigned technician can exchange messages on that repair. A technician profile is searchable by customers only after admin verification.
+After the customer confirms, an appointment record is created (using the requested date when provided). The assigned technician can start work (`IN_PROGRESS`) and mark it completed (`COMPLETED`); appointment status follows the repair status. Customers can review a completed repair once; reviews remain hidden from customer search until approved by an administrator. Customers can also submit complaints. Customer and assigned technician can exchange messages on that repair. A technician profile is searchable by customers only after admin verification.
 
 ## 4. Technology
 
