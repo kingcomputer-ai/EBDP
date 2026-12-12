@@ -13,4 +13,5 @@ public interface RepairRequestRepository extends JpaRepository<RepairRequest, Lo
     Optional<RepairRequest> findByIdAndTechnician_Id(Long id, Long technicianId);
     List<RepairRequest> findByTechnicianIdOrderByCreatedAtDesc(Long technicianId);
     List<RepairRequest> findByStatusOrderByCreatedAtDesc(RepairRequestStatus status);
+    long countByStatus(RepairRequestStatus status);
 }
