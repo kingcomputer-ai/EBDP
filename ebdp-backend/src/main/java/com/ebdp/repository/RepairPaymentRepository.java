@@ -8,4 +8,5 @@ public interface RepairPaymentRepository extends JpaRepository<RepairPayment,Lon
     List<RepairPayment> findByCustomer_IdOrderBySubmittedAtDesc(Long customerId);
     List<RepairPayment> findAllByOrderBySubmittedAtDesc();
     List<RepairPayment> findByRepairRequest_Id(Long repairRequestId);
+    long countByStatus(com.ebdp.model.PaymentRecordStatus status);
 }
