@@ -10,6 +10,7 @@ import java.util.Optional;
 public interface RepairRequestRepository extends JpaRepository<RepairRequest, Long> {
     List<RepairRequest> findByCustomerIdOrderByCreatedAtDesc(Long customerId);
     Optional<RepairRequest> findByIdAndCustomer_Id(Long id, Long customerId);
+    Optional<RepairRequest> findByIdAndTechnician_Id(Long id, Long technicianId);
     List<RepairRequest> findByTechnicianIdOrderByCreatedAtDesc(Long technicianId);
     List<RepairRequest> findByStatusOrderByCreatedAtDesc(RepairRequestStatus status);
 }
