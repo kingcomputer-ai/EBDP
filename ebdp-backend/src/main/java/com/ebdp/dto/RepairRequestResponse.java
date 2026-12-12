@@ -21,6 +21,12 @@ public record RepairRequestResponse(
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {
+    public static RepairRequestResponse publicSummary(RepairRequest request) {
+        return new RepairRequestResponse(request.getId(), request.getCategory(), request.getTitle(),
+                request.getDescription(), request.getServiceMode(), null, null, request.getPreferredDate(),
+                request.getStatus(), null, request.getCreatedAt(), request.getUpdatedAt());
+    }
+
     public static RepairRequestResponse from(RepairRequest request) {
         return new RepairRequestResponse(
                 request.getId(),
