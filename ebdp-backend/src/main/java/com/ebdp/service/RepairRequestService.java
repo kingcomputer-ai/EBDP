@@ -55,6 +55,16 @@ public class RepairRequestService {
         return RepairRequestResponse.from(repairRequestRepository.save(request));
     }
 
+    public RepairRequestResponse respondToEstimate(Long customerId, Long requestId, boolean accepted) {
+        RepairRequest request = repairRequestRepository.findByIdAndCustomer_Id(requestId, customerId)
+                .orElseThrow(() -> new IllegalArgumentException("Repair request was not found."));
+        if (request.getStatus() != RepairRequestStatus.ESTIMATE_SENT) {
+            throw new IllegalStateException("There is no estimate awaiting your response.");
+        }
+        request.setStatus(accepted ? RepairRequestStatus.CUSTOMER_CONFIRMED : RepairRequestStatus.CANCELLED);
+        return RepairRequestResponse.from(repairRequestRepository.save(request));
+    }
+
     @Transactional(readOnly = true)
     public List<RepairRequestResponse> findMine(Long customerId) {
         return repairRequestRepository.findByCustomerIdOrderByCreatedAtDesc(customerId)
