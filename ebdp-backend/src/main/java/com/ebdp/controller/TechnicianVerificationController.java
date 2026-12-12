@@ -27,6 +27,12 @@ public class TechnicianVerificationController {
                 .stream().map(TechnicianVerificationResponse::from).toList());
     }
 
+    @GetMapping("/verified")
+    public ResponseEntity<List<TechnicianVerificationResponse>> verified() {
+        return ResponseEntity.ok(users.findByRoleAndTechnicianVerifiedTrue(Role.TECHNICIAN)
+                .stream().map(TechnicianVerificationResponse::from).toList());
+    }
+
     @PutMapping("/{technicianId}/verify")
     public ResponseEntity<?> verify(@PathVariable Long technicianId) {
         User technician = users.findById(technicianId).orElse(null);
