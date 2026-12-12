@@ -109,6 +109,7 @@ Then configure `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for your environment. 
 - `POST /api/customer/repair-requests` (optional `technicianId` to request a specific verified technician)
 - `GET /api/customer/repair-requests`
 - `GET /api/customer/repair-requests/{requestId}`
+- `POST /api/customer/repair-requests/{requestId}/cancel` (before work starts)
 - `POST /api/customer/repair-requests/{requestId}/estimate-response`
 
 The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}`. If a customer selects a technician, that technician must still accept the assigned request before estimating or starting work.
