@@ -86,6 +86,9 @@ The backend reads database settings from environment variables:
 | `DB_USERNAME` | `root` |
 | `DB_PASSWORD` | empty |
 | `COOKIE_SECURE` | `false` |
+| `ADMIN_USERNAME` | unset; optional first-run admin bootstrap |
+| `ADMIN_EMAIL` | unset; optional first-run admin bootstrap |
+| `ADMIN_PASSWORD` | unset; must be at least 12 characters to bootstrap admin |
 
 The current schema reference is `database/repair_service_schema.sql`. For a local MySQL setup, you can apply it with the MySQL client or create the database first:
 
@@ -93,7 +96,7 @@ The current schema reference is `database/repair_service_schema.sql`. For a loca
 CREATE DATABASE ebdp_repair CHARACTER SET utf8mb4;
 ```
 
-Then configure `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for your environment. Do not commit real credentials to the repository. Hibernate is currently configured with `ddl-auto=update`; production deployments should use reviewed schema migrations and backups.
+Then configure `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for your environment. Do not commit real credentials to the repository. The optional bootstrap admin is created only when all three `ADMIN_*` variables are supplied; no demo password is shipped in the login page or source. Hibernate is currently configured with `ddl-auto=update`; production deployments should use reviewed schema migrations and backups.
 
 ## 7. Main API routes
 
