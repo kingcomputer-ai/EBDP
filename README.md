@@ -1,150 +1,103 @@
 # Ethiopian Business Digital Platform (EBDP)
-## Debre Birhan, Amhara Region, Ethiopia
-**Advanced Programming (CoSc3053) Final-Year Project**
-**Debre Birhan University &bull; College of Computing &bull; Department of Computer Science**
 
----
+## Debre Birhan Smart Repair Service Management System
 
-## 📌 Project Overview
-The **Ethiopian Business Digital Platform (EBDP)** is a full-stack web platform built for **Debre Birhan, Ethiopia**, to connect residents and university students with trusted local service providers (electricians, plumbers, computer/mobile repair technicians, printing centers, private tutors, carpenters, tailors, and garages).
+**Institution:** Debre Berhan University  
+**College:** College of Computing  
+**Department:** Computer Science  
+**Project location:** Debre Berhan, Amhara Region, Ethiopia
 
-The system enforces strict multi-role access control, business submission verification workflows, customer reviews and rating integrity, and administrative moderation.
+## 1. Project overview
 
----
+The Ethiopian Business Digital Platform (EBDP) project is being developed with a focused application module: the **Debre Birhan Smart Repair Service Management System**.
 
-## 🛠️ Technology Stack
-- **Backend**: Java 17+, Spring Boot 3.2.5 (Spring MVC, Spring Security 6, Spring Data JPA, Hibernate, Jakarta Validation)
-- **Database**: MySQL 8.0+ (with optional H2 in-memory testing profile)
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+), Bootstrap 5.3, Bootstrap Icons
-- **Security**: BCrypt password hashing, session-based authentication, role-based authorization (RBAC)
+The system is intended to connect customers with verified repair technicians in Debre Berhan. Customers will be able to find technicians by repair category, submit repair requests, choose home or workshop service, receive cost estimates, schedule appointments, and follow repair progress.
 
----
+**Project scope is repair-service management only.** Product selling, shopping-cart, and product-marketplace features are not part of this application.
 
-## 👥 User Roles & Permissions
+## 2. Main user roles
 
-| Role | Permissions & Features |
+| Role | Planned responsibilities |
 |---|---|
-| **Customer** | Register & login; browse and search approved businesses; view business profiles, services & pricing; submit reviews & 1–5 star ratings (1 per business); manage reviews in Customer Dashboard; **Account Settings** (update profile, change password, notification preferences); logout. |
-| **Business Owner** | Register & login; register business profile (BR1: automatically submitted as `PENDING`); manage profile; add, edit, and delete services with prices; view customer feedback; resubmit rejected businesses (BR8); **Owner & Business Settings** (update contact info, change password, business notification preferences, default hours); logout. |
-| **Administrator** | Admin Dashboard with statistics; review business submissions; approve or reject requests with feedback; manage user accounts (enable/disable); manage service categories (add, edit, delete); generate reports; **Platform Settings** (customize platform title, city, support contact, toggle BR1 approval requirement, toggle BR3 duplicate reviews limit, admin password change, and 1-click demo reset); logout. |
-| **Guest / Public** | Search and browse approved businesses and categories; view service offerings and customer reviews; registration required to post reviews or register businesses. |
+| Customer | Create an account, search repair categories and verified technicians, submit and manage repair requests, choose a service mode, review estimates, track appointments and repair status, communicate with technicians, and review completed repairs. |
+| Technician | Register and maintain a technician profile, select repair specializations, provide workshop and service-area details, manage availability, respond to requests, send estimates, update repair progress, and view completed jobs. |
+| Administrator | Manage users and repair categories, verify technicians, moderate reviews and complaints, oversee requests and appointments, and view system reports. |
 
----
+## 3. Repair categories
 
-## 🔑 Pre-Configured Demo Accounts
+The planned categories include:
 
-For examination, grading, and demonstration, the platform includes pre-seeded demo accounts:
+- Computer and laptop repair
+- Mobile phone repair
+- Television and electronics repair
+- Refrigerator and washing machine repair
+- Electrical services
+- Plumbing services
+- Vehicle and motorcycle repair
+- Furniture repair
+- Other repair services
 
-| Role | Username | Email | Password | Pre-loaded Data |
-|---|---|---|---|---|
-| **Administrator** | `admin` | `admin@ebdp.et` | `admin123` | Master admin with full platform access |
-| **Business Owner** | `abebe_owner` | `abebe@gmail.com` | `owner123` | Owns *Debre Birhan Tech Solutions* & *Semien Light* |
-| **Business Owner** | `tigist_owner` | `tigist@gmail.com` | `owner123` | Owns *Taffese Printing Center* & *Selam Plumbing* |
-| **Customer** | `kebede_cust` | `kebede@gmail.com` | `cust123` | Customer with reviews submitted |
-| **Customer** | `almaz_cust` | `almaz@gmail.com` | `cust123` | Customer with reviews submitted |
+## 4. Service modes
 
-> **Tip**: The login page (`pages/login.html`) has **1-click quick autofill buttons** for Admin, Business Owner, and Customer.
+- **Home Service:** the technician visits the customer's specified service location.
+- **Workshop Service:** the customer takes the item to the technician's selected workshop.
 
----
+## 5. Main repair-request workflow
 
-## 📁 Project Directory Structure
+1. A customer selects a repair category and a verified technician.
+2. The customer submits a repair request and selects Home Service or Workshop Service.
+3. The technician accepts or rejects the request.
+4. The technician sends a cost estimate.
+5. The customer confirms or declines the estimate.
+6. After confirmation, the technician performs the repair and updates its status.
+7. The customer can review the technician after the repair is marked completed.
+
+Planned repair statuses: `PENDING`, `ACCEPTED`, `ESTIMATE_SENT`, `CUSTOMER_CONFIRMED`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`, and `REJECTED`.
+
+## 6. Planned technology stack
+
+- Java 17+
+- Spring Boot 3
+- Spring MVC
+- Spring Data JPA / Hibernate
+- Spring Security with role-based access control
+- MySQL 8
+- Maven
+- Thymeleaf
+- HTML5, CSS3, JavaScript, and Bootstrap 5
+
+## 7. Planned application architecture
+
+The backend will be organized into controller, service, repository, entity/model, DTO, security, configuration, and exception-handling layers. The web interface will provide separate customer, technician, and administrator dashboards.
+
+The database design is planned around users, roles, customers, technicians, repair categories, technician specializations, repair requests, appointments, cost estimates, messages, notifications, reviews, complaints, and payment records.
+
+## 8. Repository structure
+
 ```
 EBDP/
 ├── database/
-│   ├── schema.sql                 # Complete MySQL DDL & seed data (DBU Section 3.12 & Appendix A)
-│   └── ebdp_schema.sql            # Extended schema backup
+├── docs/
 ├── ebdp-backend/
-│   ├── pom.xml                    # Maven configuration (Spring Boot 3.2.5, JPA, Security, MySQL, H2)
-│   ├── src/main/java/com/ebdp/
-│   │   ├── EbdpApplication.java   # Spring Boot Main Entry Point
-│   │   ├── config/
-│   │   │   ├── SecurityConfig.java    # Spring Security 6 RBAC & session configuration
-│   │   │   ├── WebMvcConfig.java      # CORS and static resource handler
-│   │   │   └── DataInitializer.java   # Auto-seeds default data if tables are empty
-│   │   ├── controller/
-│   │   │   ├── AuthController.java     # /api/auth (register, login, me, logout)
-│   │   │   ├── BusinessController.java # /api/businesses (public search, filter, details)
-│   │   │   ├── CategoryController.java # /api/categories (public categories list)
-│   │   │   ├── CustomerController.java # /api/customer (reviews, ratings)
-│   │   │   ├── OwnerController.java    # /api/owner (manage businesses & services)
-│   │   │   └── AdminController.java    # /api/admin (stats, approvals, users, categories, reports)
-│   │   ├── dto/                   # Data Transfer Objects (Login, Register, Business, Review, etc.)
-│   │   ├── model/                 # JPA Entities: User, Business, Category, ServiceItem, Review, Role, BusinessStatus
-│   │   ├── repository/            # Spring Data JPA Repositories
-│   │   ├── security/              # UserDetails & CustomUserDetailsService
-│   │   └── service/               # Business Logic: UserService, BusinessService, CategoryService, ReviewService
-│   └── src/main/resources/
-│       ├── application.properties    # MySQL datasource configuration
-│       ├── application-h2.properties # In-memory H2 profile for zero-setup demo
-│       └── static/                   # Embedded Frontend (served directly by Spring Boot)
-└── ebdp-frontend/                     # Standalone Frontend copy
-    ├── index.html                    # Home page with hero search & featured businesses
-    ├── css/style.css                 # Custom styling with Ethiopian green & gold theme
-    ├── js/
-    │   ├── api.js                    # Centralized API fetch client
-    │   ├── auth.js                   # Session and dynamic navbar management
-    │   └── main.js                   # Utilities, toasts, star rating renderer
-    └── pages/
-        ├── businesses.html           # Search & filter directory
-        ├── business-details.html     # Details, service packages & customer review submission
-        ├── login.html                # Login page with demo autofill buttons
-        ├── register.html             # Customer / Owner registration
-        ├── customer-dashboard.html   # Customer portal (my reviews, ratings)
-        ├── owner-dashboard.html      # Owner portal (register business, manage services, reviews)
-        └── admin-dashboard.html      # Admin portal (verifications, users, categories, reports)
+└── ebdp-frontend/
 ```
 
----
+The detailed source structure will be refined as the repair-service module is implemented.
 
-## 🚀 How to Run the Project
+## 9. Development status
 
-### Option A: Running with Apache NetBeans (Recommended for DBU)
-1. Launch **Apache NetBeans**.
-2. Go to **File -> Open Project...**.
-3. Navigate to `01 PROJECTS\EBDP\ebdp-backend` and click **Open Project**.
-4. NetBeans will automatically detect the Maven project.
-5. In MySQL Workbench or MySQL Command Line, create the database:
-   ```sql
-   CREATE DATABASE ebdp CHARACTER SET utf8mb4;
-   ```
-   *(Optional: You can run `database/schema.sql` to preload data, or let `DataInitializer` auto-populate it on first launch).*
-6. In NetBeans, right-click `ebdp-backend` -> **Run** (or press `F6`).
-7. Open your browser and navigate to:
-   ```
-   http://localhost:8080/
-   ```
+This repository is being converted in stages to match the repair-service project scope. The project description and development plan are not evidence that every planned feature has already been implemented.
 
-### Option B: Running from Terminal / Command Prompt
-1. Ensure Java (JDK 17 or higher) and Maven are in your PATH.
-2. In terminal, navigate to the backend folder:
-   ```bash
-   cd "01 PROJECTS/EBDP/ebdp-backend"
-   ```
-3. Run the Spring Boot application:
-   ```bash
-   mvn spring-boot:run
-   ```
-   *(To run with zero-setup in-memory database without MySQL running, use: `mvn spring-boot:run -Dspring-boot.run.profiles=h2`)*
-4. Open your browser to:
-   ```
-   http://localhost:8080/
-   ```
+Implementation, database integration, security checks, and testing must be completed and verified before the project is described as fully operational. Test results and screenshots should reflect actual execution only.
 
----
+## 10. Development branch
 
-## 🧪 Verification of Project Requirements & Test Cases
+Development for this conversion is taking place on:
 
-The implementation directly satisfies the test cases defined in **Table 10 (Chapter 5)** of the project report:
+`repair-service-conversion`
 
-- **TC1 (Register with valid data)**: Accounts created with BCrypt password hash.
-- **TC2 (Register with existing email)**: Returns error message; duplicate registration rejected.
-- **TC3 (Login with valid credentials)**: User authenticated; redirected to role dashboard.
-- **TC4 (Login with wrong password)**: Returns `401 Unauthorized` with message.
-- **TC5 (Owner submits business)**: Business saved with status **PENDING** (BR1).
-- **TC6 (Customer views pending business)**: Pending businesses filtered out from public directory (BR1).
-- **TC7 (Admin approves business)**: Admin clicks Approve &rarr; status changes to **APPROVED** &rarr; immediately appears in search.
-- **TC8 (Search by keyword)**: Real-time search by keyword against name and description.
-- **TC9 (Filter by category)**: Businesses filtered accurately by category dropdown.
-- **TC10 (Invalid rating)**: Ratings outside 1–5 rejected by validation (BR4).
-- **TC11 (Duplicate review)**: Customers cannot submit duplicate reviews for the same business (BR3).
-- **TC12 (Access admin page as customer)**: Non-admin access rejected with `403 Forbidden` / redirection.
+The `main` branch is being kept unchanged during this work.
+
+## 11. Development documentation
+
+See [Step 1 — Development Environment Setup](docs/STEP-01-DEVELOPMENT-ENVIRONMENT.md) for the environment plan and repository workflow.
