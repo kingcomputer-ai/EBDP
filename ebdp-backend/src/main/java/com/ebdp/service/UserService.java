@@ -51,10 +51,9 @@ public class UserService {
             throw new IllegalArgumentException("Email '" + request.getEmail() + "' is already registered.");
         }
 
-        Role role = request.getRole();
-        if (role == null || role == Role.ADMIN) {
-            // ADMIN cannot self-register through public form
-            role = Role.CUSTOMER;
+        Role role = request.getRole() == null ? Role.CUSTOMER : request.getRole();
+        if (role != Role.CUSTOMER && role != Role.TECHNICIAN) {
+            throw new IllegalArgumentException("Public registration is available only for Customer or Technician accounts.");
         }
 
         User user = new User(
