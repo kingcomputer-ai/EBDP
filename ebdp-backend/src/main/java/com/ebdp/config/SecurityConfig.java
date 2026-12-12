@@ -52,7 +52,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
                 .requestMatchers("/api/technician/**").hasRole("TECHNICIAN")
-                .requestMatchers("/api/admin/**", "/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/admin/**", "/admin/**").hasAnyRole("ADMIN", "OWNER")
                 .anyRequest().authenticated()
             )
             .exceptionHandling(ex -> ex
