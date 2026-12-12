@@ -17,9 +17,9 @@ public class DataInitializer implements CommandLineRunner {
     private final String adminPassword;
 
     public DataInitializer(UserRepository users, PasswordEncoder passwordEncoder,
-            @Value("${app.admin.username:}") String adminUsername,
-            @Value("${app.admin.email:}") String adminEmail,
-            @Value("${app.admin.password:}") String adminPassword) {
+            @Value("${ADMIN_USERNAME:}") String adminUsername,
+            @Value("${ADMIN_EMAIL:}") String adminEmail,
+            @Value("${ADMIN_PASSWORD:}") String adminPassword) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.adminUsername = adminUsername;
