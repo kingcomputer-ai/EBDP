@@ -21,7 +21,7 @@ public class RegisterRequest {
     private String password;
 
     @NotNull(message = "Role is required")
-    private Role role; // CUSTOMER or OWNER (ADMIN cannot be self-registered)
+    private Role role; // CUSTOMER or TECHNICIAN (ADMIN cannot be self-registered)
 
     public RegisterRequest() {
     }
