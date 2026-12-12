@@ -25,5 +25,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     List<User> findByRoleAndTechnicianVerifiedFalse(Role role);
 
+    List<User> findByRoleAndTechnicianVerifiedTrue(Role role);
+
     long countByRole(Role role);
 }
