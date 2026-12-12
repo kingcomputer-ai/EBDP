@@ -35,7 +35,7 @@ A technician must be enabled and verified before accessing repair requests. Unas
 3. The assigned technician submits an estimate. The status becomes `ESTIMATE_SENT`.
 4. The customer accepts the estimate (`CUSTOMER_CONFIRMED`) or declines it (`CANCELLED`).
 
-The status model also defines `IN_PROGRESS`, `COMPLETED`, and `REJECTED` for the remaining workflow. Those transitions and related features are still being developed; do not assume every dashboard workflow is complete.
+After the customer confirms, the assigned technician can start work (`IN_PROGRESS`) and then mark it completed (`COMPLETED`). The backend validates both transitions. Other features such as appointments, messaging, notifications, reviews, complaints, payments, and reports remain under development.
 
 ## 4. Technology
 
@@ -119,6 +119,8 @@ The estimate-response body is JSON: `{"accepted": true}` or `{"accepted": false}
 - `POST /api/technician/repair-requests/{requestId}/accept`
 - `POST /api/technician/repair-requests/{requestId}/reject`
 - `POST /api/technician/repair-requests/{requestId}/estimate`
+- `POST /api/technician/repair-requests/{requestId}/start` (only after customer estimate confirmation)
+- `POST /api/technician/repair-requests/{requestId}/complete` (only while work is in progress)
 
 ### Administrator
 - `GET /api/admin/technicians/pending`
