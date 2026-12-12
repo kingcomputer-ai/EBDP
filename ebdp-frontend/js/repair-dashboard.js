@@ -57,6 +57,6 @@ root.querySelectorAll('[data-unverify]').forEach(b=>b.onclick=async()=>{if(!conf
 }
 refresh()
 }
-async function start(){try{const me=await api('/auth/me');$('#user-label').textContent=me.username+' · '+me.role;const role=String(me.role||'').toUpperCase();if(role==='CUSTOMER')await customer();else if(role==='TECHNICIAN')await technician();else if(role==='ADMIN')await admin();else root.innerHTML=card('Account type not supported','<p>Please sign in with a Customer, Technician or Admin account.</p>')}catch(e){root.innerHTML=card('Sign in required','<p>Your session may have expired. Please sign in first, then open this dashboard.</p><a class="btn btn-primary" href="/index.html">Go to sign in</a>')}}
+async function start(){try{const me=await api('/auth/me');$('#user-label').textContent=me.username+' · '+me.role;const role=String(me.role||'').toUpperCase();if(role==='CUSTOMER')await customer();else if(role==='TECHNICIAN')await technician();else if(role==='ADMIN')await admin();else root.innerHTML=card('Account type not supported','<p>Please sign in with a Customer, Technician or Admin account.</p>')}catch(e){root.innerHTML=card('Sign in required','<p>Your session may have expired. Please sign in first, then open this dashboard.</p><a class="btn btn-primary" href="/pages/login.html">Sign in</a>')}}
 $('#logout').onclick=async()=>{try{await api('/auth/logout',{method:'POST'});location.href='/index.html'}catch(e){notice(e.message,true)}};start();
 })();
