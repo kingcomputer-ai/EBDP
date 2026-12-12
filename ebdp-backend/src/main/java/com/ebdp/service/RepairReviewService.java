@@ -41,4 +41,23 @@ public class RepairReviewService {
         return reviews.findByTechnician_IdOrderByCreatedAtDesc(technicianId)
                 .stream().map(RepairReviewResponse::from).toList();
     }
+
+    @Transactional(readOnly = true)
+    public List<RepairReviewResponse> publicTechnicianReviews(Long technicianId) {
+        return reviews.findByTechnician_IdAndApprovedTrueOrderByCreatedAtDesc(technicianId)
+                .stream().map(RepairReviewResponse::from).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<RepairReviewResponse> pendingModeration() {
+        return reviews.findByApprovedFalseOrderByCreatedAtDesc()
+                .stream().map(RepairReviewResponse::from).toList();
+    }
+
+    public RepairReviewResponse moderate(Long reviewId, boolean approved) {
+        RepairReview review = reviews.findById(reviewId)
+                .orElseThrow(() -> new IllegalArgumentException("Review was not found."));
+        review.setApproved(approved);
+        return RepairReviewResponse.from(review);
+    }
 }
