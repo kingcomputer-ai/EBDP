@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Complaints')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card ebdp-card p-4">
+                <h4 class="fw-bold mb-3">Submit a Complaint</h4>
+                <form th:action="@{/customer/complaints}" th:object="${complaintDto}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Related Request (Optional)</label>
+                        <select th:field="*{repairRequestId}" class="form-select">
+                            <option value="">General Complaint</option>
+                            <option th:each="r : ${requests}" th:value="${r.id}"
+                                    th:text="'#' + ${r.id} + ' - ' + ${r.category.categoryName}"></option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Subject</label>
+                        <input type="text" th:field="*{subject}" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea th:field="*{description}" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-ebdp w-100">Submit Complaint</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card ebdp-card p-4">
+                <h4 class="fw-bold mb-3">My Submitted Complaints</h4>
+                <div th:if="${#lists.isEmpty(complaints)}" class="text-muted small">No complaints submitted.</div>
+                <div th:each="c : ${complaints}" class="border-bottom pb-3 mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong th:text="${c.subject}">Subject</strong>
+                        <span class="badge bg-secondary" th:text="${c.complaintStatus}">OPEN</span>
+                    </div>
+                    <p class="small mb-1" th:text="${c.description}">Desc</p>
+                    <div th:if="${c.adminNotes != null}" class="small text-info">
+                        <strong>Admin Response:</strong> <span th:text="${c.adminNotes}"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

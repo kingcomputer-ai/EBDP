@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headAuth('Complete Google Registration')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card ebdp-card auth-card p-4">
+                <h3 class="fw-bold mb-1">Choose Your Account Type</h3>
+                <p class="text-muted small mb-4">
+                    Welcome! Select whether you want to use EBDP as a Customer or a Repair Technician.
+                </p>
+
+                <form th:action="@{/oauth/select-role}" method="post">
+                    <div class="mb-3">
+                        <div class="form-check p-3 border rounded-3 mb-2">
+                            <input class="form-check-input" type="radio" name="accountType" id="roleCustomer" value="CUSTOMER" checked>
+                            <label class="form-check-label fw-semibold" for="roleCustomer">
+                                Customer — Find verified technicians and request repairs
+                            </label>
+                        </div>
+                        <div class="form-check p-3 border rounded-3">
+                            <input class="form-check-input" type="radio" name="accountType" id="roleTech" value="TECHNICIAN">
+                            <label class="form-check-label fw-semibold" for="roleTech">
+                                Technician — Offer repair services (requires Admin verification)
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-ebdp w-100">Continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

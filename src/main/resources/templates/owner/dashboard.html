@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Platform Owner Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Platform Owner Revenue Dashboard</h2>
+            <p class="text-muted small mb-0">Live database-backed revenue across all 4 monetization streams.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a th:href="@{/owner/ads}" class="btn btn-ebdp btn-sm">
+                <i class="bi bi-megaphone me-1"></i>Manage Advertisements
+            </a>
+            <span class="badge bg-dark px-3 py-2">PLATFORM_OWNER</span>
+        </div>
+    </div>
+
+    <!-- Date-Range Filter -->
+    <div class="card ebdp-card p-3 mb-4">
+        <form th:action="@{/owner/dashboard}" method="get" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">From Date</label>
+                <input type="date" name="startDate" th:value="${startDate}" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">To Date</label>
+                <input type="date" name="endDate" th:value="${endDate}" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-sm btn-ebdp">Filter Report</button>
+            </div>
+            <div class="col-md-2 d-grid">
+                <a th:href="@{/owner/dashboard}" class="btn btn-sm btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- 5 Revenue Summary Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4 col-lg-3">
+            <div class="card ebdp-card stat-card navy p-3">
+                <small class="text-muted">Total Platform Revenue</small>
+                <h4 class="fw-bold mb-0">ETB <span th:text="${totalPlatformRevenue}">0.00</span></h4>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card ebdp-card stat-card p-3">
+                <small class="text-muted">Commissions</small>
+                <h5 class="fw-bold mb-0">ETB <span th:text="${totalCommissionRevenue}">0.00</span></h5>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card ebdp-card stat-card gold p-3">
+                <small class="text-muted">Subscriptions</small>
+                <h5 class="fw-bold mb-0">ETB <span th:text="${subscriptionRevenue}">0.00</span></h5>
+            </div>
+        </div>
+        <div class="col-6 col-md-6 col-lg-2">
+            <div class="card ebdp-card stat-card p-3">
+                <small class="text-muted">Featured</small>
+                <h5 class="fw-bold mb-0">ETB <span th:text="${featuredRevenue}">0.00</span></h5>
+            </div>
+        </div>
+        <div class="col-6 col-md-6 col-lg-3">
+            <div class="card ebdp-card stat-card gold p-3">
+                <small class="text-muted">Advertising</small>
+                <h5 class="fw-bold mb-0">ETB <span th:text="${adRevenue}">0.00</span></h5>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Counters -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card ebdp-card p-3 text-center">
+                <small class="text-muted">Completed Repairs</small>
+                <h4 class="fw-bold mb-0" th:text="${completedRepairsCount}">0</h4>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card ebdp-card p-3 text-center">
+                <small class="text-muted">Active Subscriptions</small>
+                <h4 class="fw-bold mb-0" th:text="${activeSubscriptionsCount}">0</h4>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card ebdp-card p-3 text-center">
+                <small class="text-muted">Active Featured</small>
+                <h4 class="fw-bold mb-0" th:text="${activeFeaturedCount}">0</h4>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card ebdp-card p-3 text-center">
+                <small class="text-muted">Active Ads</small>
+                <h4 class="fw-bold mb-0" th:text="${activeAdsCount}">0</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- Commission Policy -->
+        <div class="col-lg-5">
+            <div class="card ebdp-card p-4 h-100">
+                <h5 class="fw-bold mb-3">Commission Policy Settings</h5>
+                <form th:action="@{/owner/commission-settings}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Commission Percentage (%)</label>
+                        <input type="number" step="0.01" min="0" max="50" name="commissionPercent"
+                               th:value="${commissionSettings.commissionPercent}" class="form-control" required>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="includeTravelFee"
+                               name="includeTravelFee" th:checked="${commissionSettings.includeTravelFee}">
+                        <label class="form-check-label small" for="includeTravelFee">
+                            Include Travel Fee &amp; Other Charges in Commission Basis
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-ebdp w-100">Save Commission Policy</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Subscription Plan Configuration -->
+        <div class="col-lg-7">
+            <div class="card ebdp-card p-4 h-100">
+                <h5 class="fw-bold mb-3">Configure Subscription Plans</h5>
+                <div th:each="plan : ${subscriptionPlans}" class="border rounded-3 p-2 mb-2">
+                    <form th:action="@{/owner/plans/{id}/update(id=${plan.id})}" method="post" class="row g-2 align-items-center">
+                        <div class="col-md-2 fw-bold small" th:text="${plan.tier}">TIER</div>
+                        <div class="col-md-2">
+                            <input type="number" step="0.01" name="price" th:value="${plan.price}"
+                                   class="form-control form-control-sm" title="Price ETB" required>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" min="1" name="durationDays" th:value="${plan.durationDays}"
+                                   class="form-control form-control-sm" title="Days" required>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" name="benefits" th:value="${plan.benefits}"
+                                   class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-2 d-grid">
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Transactions -->
+    <div class="card ebdp-card p-4 mb-4">
+        <h5 class="fw-bold mb-3">Verified &amp; Pending Payment Transactions</h5>
+        <div th:if="${#lists.isEmpty(paymentTransactions)}" class="text-muted small">No monetization payment transactions yet.</div>
+        <div class="table-responsive" th:unless="${#lists.isEmpty(paymentTransactions)}">
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Ref</th><th>User</th><th>Purpose</th><th>Amount</th><th>Gateway</th><th>Status</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="pt : ${paymentTransactions}">
+                        <td class="fw-semibold small" th:text="${pt.transactionReference}">REF</td>
+                        <td class="small" th:text="${pt.user.email}">Email</td>
+                        <td><span class="badge bg-light text-dark border" th:text="${pt.purpose}">PURPOSE</span></td>
+                        <td class="fw-bold" th:text="'ETB ' + ${pt.amount}">0.00</td>
+                        <td class="small" th:text="${pt.gatewayType}">SANDBOX</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${pt.status.name() == 'CONFIRMED' ? 'bg-success' : 'bg-warning text-dark'}"
+                                  th:text="${pt.status}">PENDING</span>
+                        </td>
+                        <td class="small" th:text="${#temporals.format(pt.createdAt, 'yyyy-MM-dd HH:mm')}">Date</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Commission Transactions & Financial Audit Log -->
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card ebdp-card p-4 h-100">
+                <h5 class="fw-bold mb-3">Commission Transactions</h5>
+                <div th:if="${#lists.isEmpty(commissionTransactions)}" class="text-muted small">No completed repair commissions recorded yet.</div>
+                <div class="table-responsive" th:unless="${#lists.isEmpty(commissionTransactions)}">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead class="table-light">
+                            <tr><th>Req</th><th>Technician</th><th>Basis</th><th>Commission</th><th>Tech Net</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="tx : ${commissionTransactions}">
+                                <td th:text="'#' + ${tx.repairRequest.id}">#1</td>
+                                <td th:text="${tx.technician.user.fullName}">Tech</td>
+                                <td th:text="${tx.repairAmount}">0</td>
+                                <td class="fw-bold text-success" th:text="'ETB ' + ${tx.commissionAmount}">0</td>
+                                <td th:text="'ETB ' + ${tx.technicianAmount}">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card ebdp-card p-4 h-100">
+                <h5 class="fw-bold mb-3">Financial Audit Log</h5>
+                <div th:if="${#lists.isEmpty(auditLogs)}" class="text-muted small">No audit entries yet.</div>
+                <div class="table-responsive" style="max-height: 260px;" th:unless="${#lists.isEmpty(auditLogs)}">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead class="table-light"><tr><th>Action</th><th>Details</th></tr></thead>
+                        <tbody>
+                            <tr th:each="log : ${auditLogs}">
+                                <td><span class="badge bg-secondary" th:text="${log.action}">ACTION</span></td>
+                                <td class="small" th:text="${log.details}">Details</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

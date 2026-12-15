@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headAuth('Sign In')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card ebdp-card auth-card p-4">
+                <h3 class="fw-bold mb-1">Sign In to EBDP</h3>
+                <p class="text-muted small mb-4">Access your Customer, Technician, or Administrator dashboard.</p>
+
+                <div th:if="${param.error}" class="alert alert-danger small">
+                    Invalid email or password, or your account is suspended.
+                </div>
+                <div th:if="${param.oauthError}" class="alert alert-danger small">
+                    Google Sign-In failed or is not configured for this account.
+                </div>
+                <div th:if="${param.logout}" class="alert alert-info small">
+                    You have been signed out safely.
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold">Email Address</label>
+                        <input type="email" id="username" name="username" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-2">
+                        <label for="password" class="form-label fw-semibold">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" required>
+                    </div>
+                    <div class="text-end mb-3">
+                        <a th:href="@{/forgot-password}" class="small text-decoration-none">Forgot Password?</a>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-ebdp btn-lg">Sign In</button>
+                    </div>
+                </form>
+
+                <div class="d-grid mb-3">
+                    <a th:href="@{/oauth2/authorization/google}" class="btn btn-outline-dark">
+                        <i class="bi bi-google me-2 text-danger"></i>Continue with Google
+                    </a>
+                </div>
+
+                <div class="border-top pt-3 mt-2">
+                    <p class="small fw-semibold text-muted mb-2">Quick Demo Accounts (click to fill):</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-outline-primary btn-sm"
+                                onclick="fillDemoLogin('customer@ebdp.et', 'customer123')">Customer</button>
+                        <button type="button" class="btn btn-outline-info btn-sm"
+                                onclick="fillDemoLogin('tech1@ebdp.et', 'tech123')">Verified Tech</button>
+                        <button type="button" class="btn btn-outline-dark btn-sm"
+                                onclick="fillDemoLogin('admin@ebdp.et', 'admin123')">Admin</button>
+                        <button type="button" class="btn btn-outline-warning btn-sm"
+                                onclick="fillDemoLogin('owner@ebdp.et', 'owner123')">Owner</button>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 small">
+                    Don't have an account? <a th:href="@{/register}" class="fw-semibold">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

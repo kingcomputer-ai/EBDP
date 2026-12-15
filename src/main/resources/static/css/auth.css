@@ -1,0 +1,16 @@
+/* Authentication Pages (Login & Register) */
+.auth-card {
+    border-top: 4px solid var(--ebdp-teal);
+}
+
+.auth-card .form-control:focus,
+.auth-card .form-select:focus {
+    border-color: var(--ebdp-teal);
+    box-shadow: 0 0 0 0.2rem rgba(27, 127, 142, 0.2);
+}
+
+.auth-demo-box {
+    background-color: #f8fafc;
+    border-radius: 0.6rem;
+    padding: 0.75rem;
+}

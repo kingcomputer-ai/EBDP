@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- Dark-Navy Rounded Customer Sidebar (Model Style) -->
+<aside th:fragment="customerSidebar" class="dashboard-sidebar-dark mb-4">
+    <div class="sidebar-user-header">
+        <div class="sidebar-avatar"><i class="bi bi-person-fill"></i></div>
+        <div class="overflow-hidden">
+            <div class="fw-semibold small text-truncate" sec:authentication="name">customer@ebdp.et</div>
+            <small class="text-white-50">Customer</small>
+        </div>
+        <button class="btn btn-sm btn-outline-light border-0 ms-auto d-lg-none" type="button"
+                data-bs-toggle="collapse" data-bs-target="#customerSidebarMenu">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+    <div id="customerSidebarMenu" class="collapse d-lg-block">
+        <a th:href="@{/customer/dashboard}" class="sidebar-nav-link"
+           th:classappend="${activeFilter == null || activeFilter == 'all' ? 'active-item' : ''}">
+            <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+        </a>
+        <a th:href="@{/technicians}" class="sidebar-nav-link">
+            <i class="bi bi-search"></i><span>Find Technicians</span>
+        </a>
+        <a th:href="@{/#categories}" class="sidebar-nav-link">
+            <i class="bi bi-grid"></i><span>Repair Categories</span>
+        </a>
+        <a th:href="@{/customer/requests/new}" class="sidebar-nav-link">
+            <i class="bi bi-plus-circle"></i><span>New Request</span>
+        </a>
+        <a th:href="@{/customer/dashboard(filter='active')}" class="sidebar-nav-link"
+           th:classappend="${activeFilter == 'active' ? 'active-item' : ''}">
+            <i class="bi bi-tools"></i><span>Active Repairs</span>
+        </a>
+        <a th:href="@{/customer/dashboard(filter='completed')}" class="sidebar-nav-link"
+           th:classappend="${activeFilter == 'completed' ? 'active-item' : ''}">
+            <i class="bi bi-check2-circle"></i><span>Completed Repairs</span>
+        </a>
+        <a th:href="@{/customer/complaints}" class="sidebar-nav-link">
+            <i class="bi bi-chat-square-text"></i><span>Complaints</span>
+        </a>
+        <a th:href="@{/customer/notifications}" class="sidebar-nav-link">
+            <i class="bi bi-bell"></i><span>Notifications</span>
+        </a>
+        <a th:href="@{/customer/profile}" class="sidebar-nav-link">
+            <i class="bi bi-gear"></i><span>Profile Settings</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Dark-Navy Rounded Technician Sidebar (Model Style) -->
+<aside th:fragment="technicianSidebar" class="dashboard-sidebar-dark mb-4">
+    <div class="sidebar-user-header">
+        <div class="sidebar-avatar"><i class="bi bi-wrench-adjustable"></i></div>
+        <div class="overflow-hidden">
+            <div class="fw-semibold small text-truncate" sec:authentication="name">tech@ebdp.et</div>
+            <small class="text-white-50">Technician</small>
+        </div>
+        <button class="btn btn-sm btn-outline-light border-0 ms-auto d-lg-none" type="button"
+                data-bs-toggle="collapse" data-bs-target="#techSidebarMenu">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+    <div id="techSidebarMenu" class="collapse d-lg-block">
+        <a th:href="@{/technician/dashboard}" class="sidebar-nav-link active-item">
+            <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+        </a>
+        <a th:href="@{/technician/profile}" class="sidebar-nav-link">
+            <i class="bi bi-person-badge"></i><span>Profile &amp; Specialties</span>
+        </a>
+        <a th:href="@{/technician/monetization}" class="sidebar-nav-link">
+            <i class="bi bi-award"></i><span>Subscriptions &amp; Featured</span>
+        </a>
+        <a th:href="@{/technician/notifications}" class="sidebar-nav-link">
+            <i class="bi bi-bell"></i><span>Notifications</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Dark-Navy Rounded Admin Sidebar (Model Style) -->
+<aside th:fragment="adminSidebar" class="dashboard-sidebar-dark mb-4">
+    <div class="sidebar-user-header">
+        <div class="sidebar-avatar"><i class="bi bi-shield-lock"></i></div>
+        <div class="overflow-hidden">
+            <div class="fw-semibold small text-truncate" sec:authentication="name">admin@ebdp.et</div>
+            <small class="text-white-50">Administrator</small>
+        </div>
+        <button class="btn btn-sm btn-outline-light border-0 ms-auto d-lg-none" type="button"
+                data-bs-toggle="collapse" data-bs-target="#adminSidebarMenu">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+    <div id="adminSidebarMenu" class="collapse d-lg-block">
+        <a th:href="@{/admin/dashboard}" class="sidebar-nav-link active-item">
+            <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+        </a>
+        <a th:href="@{/admin/users}" class="sidebar-nav-link">
+            <i class="bi bi-people"></i><span>Users</span>
+        </a>
+        <a th:href="@{/admin/technicians}" class="sidebar-nav-link">
+            <i class="bi bi-patch-check"></i><span>Verify Technicians</span>
+        </a>
+        <a th:href="@{/admin/categories}" class="sidebar-nav-link">
+            <i class="bi bi-tags"></i><span>Repair Categories</span>
+        </a>
+        <a th:href="@{/admin/requests}" class="sidebar-nav-link">
+            <i class="bi bi-clipboard-check"></i><span>Repair Requests</span>
+        </a>
+        <a th:href="@{/admin/reviews}" class="sidebar-nav-link">
+            <i class="bi bi-star"></i><span>Reviews</span>
+        </a>
+        <a th:href="@{/admin/complaints}" class="sidebar-nav-link">
+            <i class="bi bi-exclamation-circle"></i><span>Complaints</span>
+        </a>
+        <a th:href="@{/admin/payments}" class="sidebar-nav-link">
+            <i class="bi bi-cash-stack"></i><span>Payments &amp; Reports</span>
+        </a>
+    </div>
+</aside>
+
+</html>

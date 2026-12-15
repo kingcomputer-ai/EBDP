@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <!-- Section 1: Hero with Search Bar -->
+    <section class="ebdp-hero p-4 p-lg-5 mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-info text-dark fw-semibold mb-3 px-3 py-2">
+                    <i class="bi bi-geo-alt-fill me-1"></i>Debre Berhan, Ethiopia
+                </span>
+                <h1 class="display-5 fw-bold mb-3">Find Trusted Repair Technicians in Debre Birhan</h1>
+                <p class="lead text-white-50 mb-4">
+                    Connect with qualified professionals for reliable home and workshop repair services.
+                </p>
+
+                <!-- Prominent Marketplace Search Bar -->
+                <form th:action="@{/technicians}" method="get" class="bg-white p-2 rounded-3 shadow-sm mb-4">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-5">
+                            <input type="text" name="keyword" class="form-control border-0"
+                                   placeholder="Search technician, workshop, or kebele...">
+                        </div>
+                        <div class="col-md-4">
+                            <select name="categoryId" class="form-select border-0">
+                                <option value="">All Repair Categories</option>
+                                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.categoryName}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="submit" class="btn btn-ebdp">
+                                <i class="bi bi-search me-1"></i>Search
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#categories" class="btn btn-outline-light px-4">Browse Services</a>
+                    <a th:href="@{/technicians}" class="btn btn-ebdp px-4">Find a Technician</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <img th:src="@{/images/hero-repair.jpg}" alt="Verified Ethiopian repair technician in modern workshop" class="ebdp-hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Repair Categories with Generated Images & Live Filter -->
+    <section id="categories" class="mb-5">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Repair Service Categories</h2>
+                <div class="ebdp-accent-bar"></div>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+                <input type="text" id="homeCategoryFilter" class="form-control form-control-sm"
+                       placeholder="Filter categories..." style="min-width: 210px;">
+                <a th:href="@{/technicians}" class="btn btn-sm btn-outline-secondary text-nowrap">All Technicians</a>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 home-category-item"
+                 th:each="cat : ${categories}"
+                 th:attr="data-category-text=${cat.categoryName + ' ' + cat.description}">
+                <a th:href="@{/technicians(categoryId=${cat.id})}" class="text-decoration-none text-dark">
+                    <div class="card ebdp-card ebdp-card-hover h-100 overflow-hidden">
+                        <div class="category-img-wrap">
+                            <img th:src="@{${cat.imageUrl}}" th:alt="${cat.categoryName}">
+                            <div class="category-icon-badge">
+                                <i class="bi" th:classappend="${cat.iconClass}"></i>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h6 class="fw-bold mb-1" th:text="${cat.categoryName}">Category</h6>
+                            <p class="small text-muted mb-0" th:text="${cat.description}">Description</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: How It Works (4-Step Process) -->
+    <section id="how-it-works" class="mb-5">
+        <h2 class="fw-bold mb-1">How It Works</h2>
+        <div class="ebdp-accent-bar mb-4"></div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+                <div class="card ebdp-card h-100 p-4 text-center">
+                    <div class="fs-2 text-info mb-2"><i class="bi bi-grid-3x3-gap"></i></div>
+                    <h6 class="fw-bold">1. Find a Repair Service</h6>
+                    <p class="small text-muted mb-0">Browse the 9 repair categories to match your exact device or home issue.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card ebdp-card h-100 p-4 text-center">
+                    <div class="fs-2 text-info mb-2"><i class="bi bi-patch-check"></i></div>
+                    <h6 class="fw-bold">2. Choose a Verified Technician</h6>
+                    <p class="small text-muted mb-0">Compare verified Debre Berhan technicians, ratings, and workshops.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card ebdp-card h-100 p-4 text-center">
+                    <div class="fs-2 text-info mb-2"><i class="bi bi-calendar2-check"></i></div>
+                    <h6 class="fw-bold">3. Submit Your Repair Request</h6>
+                    <p class="small text-muted mb-0">Pick Home Service or Workshop Service and choose your preferred date.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card ebdp-card h-100 p-4 text-center">
+                    <div class="fs-2 text-info mb-2"><i class="bi bi-shield-check"></i></div>
+                    <h6 class="fw-bold">4. Confirm Estimate &amp; Complete</h6>
+                    <p class="small text-muted mb-0">Review the ETB cost estimate, confirm, track progress, and leave a review.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Service Delivery Modes -->
+    <section class="card ebdp-card p-4 p-lg-5 mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+                <img th:src="@{/images/service-modes.jpg}" alt="Repair tools for home and workshop service" class="img-fluid rounded-4 shadow-sm">
+            </div>
+            <div class="col-lg-7">
+                <h2 class="fw-bold mb-2">Home Service &amp; Workshop Service</h2>
+                <div class="ebdp-accent-bar mb-4"></div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-light h-100 border-start border-4 border-info">
+                            <h5 class="fw-bold"><i class="bi bi-house-door me-2 text-info"></i>Home Service</h5>
+                            <p class="small text-muted mb-0">
+                                The verified technician visits your home or office in Debre Berhan. Provide your exact kebele/location and preferred time.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-light h-100 border-start border-4 border-warning">
+                            <h5 class="fw-bold"><i class="bi bi-shop me-2 text-warning"></i>Workshop Service</h5>
+                            <p class="small text-muted mb-0">
+                                Visit a verified technician's registered workshop directly and schedule your drop-off.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsored / Featured Technicians (Clearly Labeled) -->
+    <section class="mb-5" th:unless="${#lists.isEmpty(featuredListings)}">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+            <div>
+                <h2 class="fw-bold mb-1">Sponsored Technicians</h2>
+                <div class="ebdp-accent-bar"></div>
+            </div>
+            <span class="badge bg-warning text-dark">Sponsored / Featured</span>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-4" th:each="fl : ${featuredListings}">
+                <div class="card ebdp-card border-warning h-100 p-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-1">Sponsored</span>
+                            <h5 class="fw-bold mb-0" th:text="${fl.technician.user.fullName}">Tech</h5>
+                            <small class="text-muted" th:text="${fl.campaignTitle}">Campaign</small>
+                        </div>
+                        <span class="badge bg-success"><i class="bi bi-patch-check-fill me-1"></i>Verified</span>
+                    </div>
+                    <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                        <small class="text-muted" th:text="${fl.technician.workshopName}">Workshop</small>
+                        <a th:href="@{/technicians/{id}(id=${fl.technician.id})}" class="btn btn-sm btn-ebdp">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Featured Verified Technicians -->
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Featured Verified Technicians</h2>
+                <div class="ebdp-accent-bar"></div>
+            </div>
+            <a th:href="@{/technicians}" class="btn btn-sm btn-outline-secondary">View All</a>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-4" th:each="tech : ${technicians}">
+                <div class="card ebdp-card ebdp-card-hover h-100">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h5 class="fw-bold mb-0" th:text="${tech.user.fullName}">Technician Name</h5>
+                                <small class="text-muted" th:text="${tech.workshopName}">Workshop</small>
+                            </div>
+                            <span class="badge bg-success"><i class="bi bi-patch-check-fill me-1"></i>Verified</span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            <i class="bi bi-briefcase me-1"></i><span th:text="${tech.experienceYears}">5</span> yrs exp &bull;
+                            <i class="bi bi-check2-circle ms-1 me-1"></i><span th:text="${completedJobs[tech.id]}">0</span> jobs
+                        </p>
+                        <div class="mb-2">
+                            <span th:each="spec : ${tech.specialties}"
+                                  class="badge bg-light text-dark border me-1 mb-1"
+                                  th:text="${spec.category.categoryName}">Specialty</span>
+                        </div>
+                        <p class="small mb-3" th:text="${tech.bio}">Bio</p>
+                        <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-warning">
+                                <i class="bi bi-star-fill me-1"></i>
+                                <span th:text="${ratings[tech.id] > 0 ? ratings[tech.id] + ' / 5.0' : 'New'}">Rating</span>
+                            </span>
+                            <div class="d-flex gap-2">
+                                <a th:href="@{/technicians/{id}(id=${tech.id})}" class="btn btn-sm btn-outline-secondary">Profile</a>
+                                <a th:href="@{/customer/requests/new(technicianId=${tech.id})}" class="btn btn-sm btn-ebdp">Book Service</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Why Choose Us -->
+    <section class="mb-5">
+        <h2 class="fw-bold mb-1">Why Choose EBDP?</h2>
+        <div class="ebdp-accent-bar mb-4"></div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card ebdp-card p-3 h-100">
+                    <h6 class="fw-bold"><i class="bi bi-patch-check text-info me-2"></i>Verified Technicians</h6>
+                    <p class="small text-muted mb-0">Every technician is reviewed and approved by an administrator before appearing publicly.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card ebdp-card p-3 h-100">
+                    <h6 class="fw-bold"><i class="bi bi-cash-coin text-info me-2"></i>Transparent Cost Estimates</h6>
+                    <p class="small text-muted mb-0">Technicians send clear ETB labor &amp; parts estimates that you must confirm before work starts.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card ebdp-card p-3 h-100">
+                    <h6 class="fw-bold"><i class="bi bi-activity text-info me-2"></i>Repair Progress Tracking</h6>
+                    <p class="small text-muted mb-0">Follow every step from PENDING to COMPLETED with full status audit history.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Real Database Statistics -->
+    <section class="ebdp-hero p-4 mb-5">
+        <div class="row text-center g-3">
+            <div class="col-6 col-md-3">
+                <h2 class="fw-bold mb-0" th:text="${statCustomers}">0</h2>
+                <small class="text-white-50">Registered Customers</small>
+            </div>
+            <div class="col-6 col-md-3">
+                <h2 class="fw-bold mb-0" th:text="${statVerifiedTechs}">0</h2>
+                <small class="text-white-50">Verified Technicians</small>
+            </div>
+            <div class="col-6 col-md-3">
+                <h2 class="fw-bold mb-0" th:text="${statCompletedRepairs}">0</h2>
+                <small class="text-white-50">Completed Repairs</small>
+            </div>
+            <div class="col-6 col-md-3">
+                <h2 class="fw-bold mb-0" th:text="${statCategories}">0</h2>
+                <small class="text-white-50">Repair Categories</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Real Customer Reviews -->
+    <section class="mb-5" th:unless="${#lists.isEmpty(recentReviews)}">
+        <h2 class="fw-bold mb-1">Recent Customer Reviews</h2>
+        <div class="ebdp-accent-bar mb-4"></div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-4" th:each="rev : ${recentReviews}">
+                <div class="card ebdp-card p-3 h-100">
+                    <div class="d-flex justify-content-between mb-2">
+                        <strong th:text="${rev.customer.user.fullName}">Customer</strong>
+                        <span class="text-warning fw-bold"><i class="bi bi-star-fill"></i> <span th:text="${rev.rating} + '/5'">5/5</span></span>
+                    </div>
+                    <p class="small mb-2" th:text="${rev.comment}">Comment</p>
+                    <small class="text-muted">For <span th:text="${rev.technician.user.fullName}">Tech</span></small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsored Advertisements (Clearly Labeled) -->
+    <section th:unless="${#lists.isEmpty(homeAds)}">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Local Partner Highlights</h5>
+            <span class="badge bg-secondary">Advertisement / Sponsored</span>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6" th:each="ad : ${homeAds}">
+                <a th:href="@{/ads/click/{id}(id=${ad.id})}" target="_blank" rel="noopener noreferrer"
+                   class="text-decoration-none text-dark">
+                    <div class="card ebdp-card p-3 h-100 d-flex flex-row align-items-center gap-3">
+                        <img th:src="@{${ad.imageUrl}}" th:alt="${ad.title}" class="rounded-3"
+                             style="width: 88px; height: 64px; object-fit: cover;">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-1">Sponsored</span>
+                            <h6 class="fw-bold mb-0" th:text="${ad.title}">Ad Title</h6>
+                            <small class="text-muted" th:text="${ad.advertiserName}">Advertiser</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

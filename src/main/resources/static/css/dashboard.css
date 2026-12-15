@@ -1,0 +1,227 @@
+/* Role Dashboards, Dark-Navy Model Sidebar & Progress Timeline */
+.stat-card {
+    border-left: 4px solid var(--ebdp-teal);
+}
+
+.stat-card.gold {
+    border-left-color: var(--ebdp-gold);
+}
+
+.stat-card.navy {
+    border-left-color: var(--ebdp-navy);
+}
+
+/* Dark-Navy Rounded Sidebar (Inspired by Uploaded Model) */
+.dashboard-sidebar-dark {
+    background-color: #0a1628;
+    color: #e2e8f0;
+    border-radius: 1rem;
+    padding: 1.25rem 0.9rem;
+    box-shadow: 0 12px 28px rgba(10, 22, 40, 0.22);
+}
+
+.sidebar-user-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f97316, #1b7f8e);
+    color: #ffffff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dashboard-sidebar-dark .sidebar-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.9rem;
+    color: rgba(255, 255, 255, 0.84);
+    text-decoration: none;
+    border-radius: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    margin-bottom: 0.2rem;
+}
+
+.dashboard-sidebar-dark .sidebar-nav-link i {
+    font-size: 1.05rem;
+    width: 20px;
+    text-align: center;
+}
+
+.dashboard-sidebar-dark .sidebar-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.dashboard-sidebar-dark .sidebar-nav-link.active-item {
+    color: #f97316;
+    background-color: rgba(249, 115, 22, 0.12);
+    font-weight: 600;
+}
+
+/* Timeline */
+.timeline-item {
+    border-left: 3px solid var(--ebdp-teal);
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--ebdp-teal);
+    position: absolute;
+    left: -7px;
+    top: 4px;
+}
+
+/* Admin requests and appointments */
+.admin-requests-page {
+    padding-bottom: clamp(2rem, 5vw, 4rem) !important;
+}
+
+.requests-page-heading h1,
+.admin-record-heading h2 {
+    color: var(--ebdp-navy);
+}
+
+.requests-page-heading h1 {
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    letter-spacing: -0.035em;
+}
+
+.requests-page-eyebrow,
+.admin-record-kicker {
+    display: inline-block;
+    color: #c2410c;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.requests-page-eyebrow {
+    margin-bottom: 0.4rem;
+}
+
+.admin-record-card {
+    overflow: hidden;
+    padding: 0;
+    border-radius: 1rem;
+}
+
+.admin-record-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border-bottom: 1px solid var(--ebdp-border);
+    background: linear-gradient(110deg, #fff 60%, #fff7ed 100%);
+}
+
+.admin-record-kicker {
+    margin-bottom: 0.3rem;
+}
+
+.admin-record-icon {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 0.8rem;
+    background: #ffedd5;
+    color: #c2410c;
+    font-size: 1.2rem;
+}
+
+.ebdp-data-table {
+    --bs-table-hover-bg: #fff7ed;
+    min-width: 700px;
+    color: #334155;
+}
+
+.requests-table {
+    min-width: 850px;
+}
+
+.appointments-table {
+    min-width: 680px;
+}
+
+.ebdp-data-table thead th {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #fed7aa;
+    background: #f8fafc;
+    color: var(--ebdp-navy);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ebdp-data-table tbody td {
+    padding: 0.9rem 1rem;
+    border-color: #edf1f5;
+    font-size: 0.9rem;
+}
+
+.ebdp-data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.record-id {
+    color: #c2410c !important;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.appointment-status {
+    border: 1px solid #fed7aa;
+    background: #fff7ed;
+    color: #9a3412;
+    font-weight: 700;
+}
+
+.appointment-notes {
+    max-width: 24rem;
+    color: #64748b !important;
+}
+
+.table-empty-state {
+    padding: 2.25rem 1rem !important;
+    color: #64748b !important;
+    text-align: center;
+}
+
+.table-empty-state i {
+    color: #f97316;
+}
+
+@media (max-width: 575.98px) {
+    .admin-record-heading {
+        padding: 1rem;
+    }
+
+    .ebdp-data-table tbody td {
+        padding: 0.75rem 0.85rem;
+    }
+}

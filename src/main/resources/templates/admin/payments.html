@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Payment Records')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">Recorded Repair Payments</h3>
+        <div class="badge bg-success fs-6">Total: ETB <span th:text="${stats['totalPayments']}">0.00</span></div>
+    </div>
+    <div class="card ebdp-card p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Request</th><th>Amount (ETB)</th><th>Method</th><th>Reference</th><th>Status</th><th>Paid At</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${payments}">
+                        <td th:text="'#' + ${p.repairRequest.id}">#1</td>
+                        <td class="fw-bold" th:text="${p.amount}">800.00</td>
+                        <td th:text="${p.paymentMethod}">Telebirr</td>
+                        <td th:text="${p.transactionReference}">TXN</td>
+                        <td><span class="badge bg-success" th:text="${p.paymentStatus}">CONFIRMED</span></td>
+                        <td class="small" th:text="${#temporals.format(p.paidAt, 'yyyy-MM-dd HH:mm')}">Date</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

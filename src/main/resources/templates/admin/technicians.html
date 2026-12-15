@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Verify Technicians')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <h3 class="fw-bold mb-3">Technician Verification Management</h3>
+    <div class="card ebdp-card p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Workshop</th>
+                        <th>Area</th>
+                        <th>Account</th>
+                        <th>Verification</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="t : ${technicians}">
+                        <td class="fw-semibold" th:text="${t.user.fullName}">Name</td>
+                        <td th:text="${t.workshopName}">Workshop</td>
+                        <td th:text="${t.serviceArea}">Area</td>
+                        <td><span class="badge bg-secondary" th:text="${t.user.accountStatus}">ACTIVE</span></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${t.verificationStatus.name() == 'VERIFIED' ? 'bg-success' : (t.verificationStatus.name() == 'REJECTED' ? 'bg-danger' : 'bg-warning text-dark')}"
+                                  th:text="${t.verificationStatus}">PENDING</span>
+                        </td>
+                        <td class="d-flex gap-1">
+                            <form th:action="@{/admin/technicians/{id}/verify(id=${t.id})}" method="post">
+                                <input type="hidden" name="status" value="VERIFIED">
+                                <button type="submit" class="btn btn-sm btn-success">Verify</button>
+                            </form>
+                            <form th:action="@{/admin/technicians/{id}/verify(id=${t.id})}" method="post">
+                                <input type="hidden" name="status" value="REJECTED">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

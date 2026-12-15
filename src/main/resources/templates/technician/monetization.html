@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Subscriptions & Featured Listings')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <div th:replace="~{fragments/sidebars :: technicianSidebar}"></div>
+        </div>
+        <div class="col-lg-9">
+            <h2 class="fw-bold mb-1">Subscriptions &amp; Featured Listings</h2>
+            <p class="text-muted small mb-4">Essential repair access is always free. Upgrade or promote your verified workshop optionally.</p>
+
+            <!-- Active Subscription -->
+            <div class="card ebdp-card p-4 mb-4">
+                <h5 class="fw-bold mb-2">Current Subscription</h5>
+                <div th:if="${activeSubscription != null}" class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-success me-2" th:text="${activeSubscription.plan.tier}">FREE</span>
+                        <strong th:text="${activeSubscription.plan.name}">Plan</strong>
+                        <div class="small text-muted">
+                            Expires: <span th:text="${#temporals.format(activeSubscription.expiryDate, 'yyyy-MM-dd')}">Date</span>
+                        </div>
+                    </div>
+                    <span class="badge bg-info text-dark" th:text="${activeSubscription.status}">ACTIVE</span>
+                </div>
+                <div th:if="${activeSubscription == null}" class="small text-muted">
+                    You are currently on the default <strong>FREE</strong> access tier.
+                </div>
+            </div>
+
+            <!-- Available Plans -->
+            <h5 class="fw-bold mb-3">Available Subscription Plans</h5>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4" th:each="plan : ${plans}">
+                    <div class="card ebdp-card p-3 h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="fw-bold mb-0" th:text="${plan.name}">Plan</h6>
+                            <span class="badge bg-secondary" th:text="${plan.tier}">TIER</span>
+                        </div>
+                        <h4 class="fw-bold text-info mb-2">ETB <span th:text="${plan.price}">0</span>
+                            <small class="fs-6 text-muted fw-normal" th:text="'/ ' + ${plan.durationDays} + 'd'">/ 30d</small>
+                        </h4>
+                        <p class="small text-muted mb-3" th:text="${plan.benefits}">Benefits</p>
+                        <form th:action="@{/technician/subscriptions/subscribe}" method="post" class="mt-auto">
+                            <input type="hidden" name="planId" th:value="${plan.id}">
+                            <div th:if="${plan.price > 0}" class="mb-2">
+                                <select name="gatewayType" class="form-select form-select-sm mb-2">
+                                    <option value="SANDBOX">Sandbox Test Gateway</option>
+                                    <option value="TELEBIRR">Telebirr (Requires Merchant Env)</option>
+                                    <option value="CBE_BIRR">CBE Birr (Requires Merchant Env)</option>
+                                </select>
+                                <div class="form-check small">
+                                    <input class="form-check-input" type="checkbox" name="autoRenewConsent" id="consent">
+                                    <label class="form-check-label" for="consent">Consent to renewal reminders</label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-sm btn-ebdp w-100">Select Plan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscription History & Payment Verification -->
+            <div class="card ebdp-card p-4 mb-4" th:unless="${#lists.isEmpty(subscriptionHistory)}">
+                <h5 class="fw-bold mb-3">Subscription History</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead class="table-light">
+                            <tr><th>Plan</th><th>Status</th><th>Payment</th><th>Ref</th><th>Verify Payment</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="sub : ${subscriptionHistory}">
+                                <td th:text="${sub.plan.name}">Plan</td>
+                                <td><span class="badge bg-info text-dark" th:text="${sub.status}">STATUS</span></td>
+                                <td th:text="${sub.paymentStatus}">PENDING</td>
+                                <td class="small" th:text="${sub.paymentTransactionRef ?: '-'}">Ref</td>
+                                <td>
+                                    <form th:if="${sub.status.name() == 'PENDING_PAYMENT'}"
+                                          th:action="@{/technician/subscriptions/{id}/confirm(id=${sub.id})}"
+                                          method="post" class="d-flex gap-1">
+                                        <input type="text" name="providerReference" class="form-control form-control-sm"
+                                               placeholder="Confirmation Ref" required>
+                                        <button type="submit" class="btn btn-sm btn-success">Verify</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Featured Technician Listing Campaign -->
+            <div class="card ebdp-card p-4">
+                <h5 class="fw-bold mb-2">Promote with a Featured Listing</h5>
+                <p class="small text-muted mb-3">
+                    Featured listings display a clear <strong>Sponsored / Featured</strong> badge on the homepage without altering organic search or verification.
+                </p>
+                <form th:action="@{/technician/featured/create}" method="post" class="row g-2 align-items-end mb-4">
+                    <div class="col-md-5">
+                        <label class="form-label small fw-semibold">Campaign Title</label>
+                        <input type="text" name="campaignTitle" class="form-control form-control-sm"
+                               placeholder="e.g. Fast Laptop Screen Repair" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small fw-semibold">Duration</label>
+                        <select name="durationDays" class="form-select form-select-sm">
+                            <option value="7">7 Days (ETB 150)</option>
+                            <option value="14">14 Days (ETB 300)</option>
+                            <option value="30">30 Days (ETB 750)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Gateway</label>
+                        <select name="gatewayType" class="form-select form-select-sm">
+                            <option value="SANDBOX">Sandbox Test</option>
+                            <option value="TELEBIRR">Telebirr</option>
+                            <option value="CBE_BIRR">CBE Birr</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-sm btn-ebdp">Create</button>
+                    </div>
+                </form>
+
+                <div th:unless="${#lists.isEmpty(featuredCampaigns)}" class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead class="table-light">
+                            <tr><th>Title</th><th>Price</th><th>Status</th><th>Expiry</th><th>Verify Payment</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="fc : ${featuredCampaigns}">
+                                <td th:text="${fc.campaignTitle}">Title</td>
+                                <td th:text="'ETB ' + ${fc.price}">150</td>
+                                <td><span class="badge bg-warning text-dark" th:text="${fc.status}">STATUS</span></td>
+                                <td class="small" th:text="${#temporals.format(fc.expiryDate, 'yyyy-MM-dd')}">Date</td>
+                                <td>
+                                    <form th:if="${fc.status.name() == 'PENDING_PAYMENT'}"
+                                          th:action="@{/technician/featured/{id}/confirm(id=${fc.id})}"
+                                          method="post" class="d-flex gap-1">
+                                        <input type="text" name="providerReference" class="form-control form-control-sm"
+                                               placeholder="Confirmation Ref" required>
+                                        <button type="submit" class="btn btn-sm btn-success">Verify</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

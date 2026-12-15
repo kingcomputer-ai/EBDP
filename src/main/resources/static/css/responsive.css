@@ -1,0 +1,25 @@
+/* Responsive Adjustments for Tablet & Mobile */
+@media (max-width: 991.98px) {
+    .ebdp-hero {
+        border-radius: 0.9rem;
+    }
+
+    .ebdp-hero-img {
+        min-height: 220px;
+        max-height: 280px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .display-5 {
+        font-size: 1.85rem;
+    }
+
+    .category-img-wrap {
+        height: 145px;
+    }
+
+    .table {
+        font-size: 0.875rem;
+    }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Moderate Reviews')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <h3 class="fw-bold mb-3">Review Moderation</h3>
+    <div class="card ebdp-card p-4">
+        <div th:if="${#lists.isEmpty(reviews)}" class="text-muted small">No reviews yet.</div>
+        <div th:each="r : ${reviews}" class="border-bottom pb-3 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <strong th:text="${r.customer.user.fullName}">Customer</strong> ->
+                <span th:text="${r.technician.user.fullName}">Tech</span>
+                (<span class="text-warning fw-bold" th:text="${r.rating} + '/5'">5/5</span>)
+                <p class="small mb-0" th:text="${r.comment}">Comment</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-secondary" th:text="${r.moderationStatus}">VISIBLE</span>
+                <form th:action="@{/admin/reviews/{id}/moderate(id=${r.id})}" method="post">
+                    <input type="hidden" name="status" value="VISIBLE">
+                    <button type="submit" class="btn btn-sm btn-outline-success">Show</button>
+                </form>
+                <form th:action="@{/admin/reviews/{id}/moderate(id=${r.id})}" method="post">
+                    <input type="hidden" name="status" value="HIDDEN">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Hide</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

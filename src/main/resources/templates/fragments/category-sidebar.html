@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="categorySidebar">
+    <div id="categorySidebarBackdrop" class="category-sidebar-backdrop"></div>
+
+    <aside id="categorySidebarDrawer" class="category-sidebar-drawer" aria-hidden="true">
+        <div class="category-sidebar-header">
+            <div class="d-flex align-items-center gap-2 fw-bold">
+                <i class="bi bi-grid-fill"></i>
+                <span>All Repair Categories</span>
+            </div>
+            <button type="button" id="closeCategorySidebarBtn" class="btn btn-sm text-white p-1" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="category-sidebar-body">
+            <!-- Group 1: Electronics & Technology -->
+            <div class="category-group-header" data-group-target="groupElectronics">
+                <span><i class="bi bi-cpu me-2 text-warning"></i>Electronics &amp; Technology</span>
+                <i class="bi bi-chevron-down category-group-chevron"></i>
+            </div>
+            <ul id="groupElectronics" class="category-group-list">
+                <li th:each="cat : ${sidebarCategories}"
+                    th:if="${#strings.containsIgnoreCase(cat.categoryName, 'Computer') || #strings.containsIgnoreCase(cat.categoryName, 'Mobile') || #strings.containsIgnoreCase(cat.categoryName, 'Television')}">
+                    <a th:href="@{/technicians(categoryId=${cat.id})}"
+                       class="category-sidebar-link"
+                       th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
+                        <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
+                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Group 2: Home Appliances -->
+            <div class="category-group-header" data-group-target="groupAppliances">
+                <span><i class="bi bi-house-gear me-2 text-warning"></i>Home Appliances</span>
+                <i class="bi bi-chevron-down category-group-chevron"></i>
+            </div>
+            <ul id="groupAppliances" class="category-group-list">
+                <li th:each="cat : ${sidebarCategories}"
+                    th:if="${#strings.containsIgnoreCase(cat.categoryName, 'Refrigerator')}">
+                    <a th:href="@{/technicians(categoryId=${cat.id})}"
+                       class="category-sidebar-link"
+                       th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
+                        <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
+                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Group 3: Home & Building Services -->
+            <div class="category-group-header" data-group-target="groupHomeBuilding">
+                <span><i class="bi bi-building-gear me-2 text-warning"></i>Home &amp; Building</span>
+                <i class="bi bi-chevron-down category-group-chevron"></i>
+            </div>
+            <ul id="groupHomeBuilding" class="category-group-list">
+                <li th:each="cat : ${sidebarCategories}"
+                    th:if="${#strings.containsIgnoreCase(cat.categoryName, 'Electrical') || #strings.containsIgnoreCase(cat.categoryName, 'Plumbing') || #strings.containsIgnoreCase(cat.categoryName, 'Furniture')}">
+                    <a th:href="@{/technicians(categoryId=${cat.id})}"
+                       class="category-sidebar-link"
+                       th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
+                        <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
+                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Group 4: Vehicle Services -->
+            <div class="category-group-header" data-group-target="groupVehicle">
+                <span><i class="bi bi-car-front me-2 text-warning"></i>Vehicle Services</span>
+                <i class="bi bi-chevron-down category-group-chevron"></i>
+            </div>
+            <ul id="groupVehicle" class="category-group-list">
+                <li th:each="cat : ${sidebarCategories}"
+                    th:if="${#strings.containsIgnoreCase(cat.categoryName, 'Vehicle')}">
+                    <a th:href="@{/technicians(categoryId=${cat.id})}"
+                       class="category-sidebar-link"
+                       th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
+                        <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
+                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Group 5: Other Services -->
+            <div class="category-group-header" data-group-target="groupOther">
+                <span><i class="bi bi-tools me-2 text-warning"></i>Other Services</span>
+                <i class="bi bi-chevron-down category-group-chevron"></i>
+            </div>
+            <ul id="groupOther" class="category-group-list">
+                <li th:each="cat : ${sidebarCategories}"
+                    th:if="${!#strings.containsIgnoreCase(cat.categoryName, 'Computer') && !#strings.containsIgnoreCase(cat.categoryName, 'Mobile') && !#strings.containsIgnoreCase(cat.categoryName, 'Television') && !#strings.containsIgnoreCase(cat.categoryName, 'Refrigerator') && !#strings.containsIgnoreCase(cat.categoryName, 'Electrical') && !#strings.containsIgnoreCase(cat.categoryName, 'Plumbing') && !#strings.containsIgnoreCase(cat.categoryName, 'Furniture') && !#strings.containsIgnoreCase(cat.categoryName, 'Vehicle')}">
+                    <a th:href="@{/technicians(categoryId=${cat.id})}"
+                       class="category-sidebar-link"
+                       th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
+                        <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
+                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+</html>

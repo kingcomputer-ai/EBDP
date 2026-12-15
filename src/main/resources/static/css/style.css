@@ -1,0 +1,167 @@
+/* Global Design System */
+:root {
+    --ebdp-navy: #13293d;
+    --ebdp-navy-light: #1e3d59;
+    --ebdp-teal: #1b7f8e;
+    --ebdp-teal-dark: #14626e;
+    --ebdp-gold: #c59b43;
+    --ebdp-bg: #f4f7fa;
+    --ebdp-card: #ffffff;
+    --ebdp-border: #e2e8f0;
+}
+
+body {
+    background-color: var(--ebdp-bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Top Navigation Bar (Orange Market Style) */
+.ebdp-navbar {
+    background: linear-gradient(90deg, #f97316 0%, #ea580c 100%);
+    box-shadow: 0 2px 12px rgba(234, 88, 12, 0.22);
+}
+
+.ebdp-navbar .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #ffffff !important;
+}
+
+.ebdp-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.94) !important;
+    font-weight: 500;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+    border-radius: 0.4rem;
+}
+
+.ebdp-navbar .nav-link:hover,
+.ebdp-navbar .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Hero Section */
+.ebdp-hero {
+    background: linear-gradient(135deg, var(--ebdp-navy) 0%, var(--ebdp-navy-light) 100%);
+    color: #ffffff;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(19, 41, 61, 0.16);
+}
+
+.ebdp-hero-img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    max-height: 410px;
+    object-fit: cover;
+    border-radius: 0.9rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.ebdp-accent-bar {
+    width: 64px;
+    height: 4px;
+    background-color: var(--ebdp-teal);
+    border-radius: 2px;
+}
+
+/* Cards */
+.ebdp-card {
+    background: var(--ebdp-card);
+    border: 1px solid var(--ebdp-border);
+    border-radius: 0.9rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ebdp-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(19, 41, 61, 0.12);
+}
+
+/* Category Image Cards */
+.category-img-wrap {
+    position: relative;
+    height: 165px;
+    overflow: hidden;
+    border-top-left-radius: 0.9rem;
+    border-top-right-radius: 0.9rem;
+}
+
+.category-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.ebdp-card-hover:hover .category-img-wrap img {
+    transform: scale(1.06);
+}
+
+.category-icon-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ebdp-navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* Buttons */
+.btn-ebdp {
+    background-color: var(--ebdp-teal);
+    border-color: var(--ebdp-teal);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-ebdp:hover {
+    background-color: var(--ebdp-teal-dark);
+    border-color: var(--ebdp-teal-dark);
+    color: #ffffff;
+}
+
+.btn-ebdp-navy {
+    background-color: var(--ebdp-navy);
+    border-color: var(--ebdp-navy);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-ebdp-navy:hover {
+    background-color: var(--ebdp-navy-light);
+    color: #ffffff;
+}
+
+/* Badges */
+.bg-indigo {
+    background-color: #4f46e5 !important;
+    color: #fff !important;
+}
+
+.bg-teal {
+    background-color: var(--ebdp-teal) !important;
+    color: #fff !important;
+}
+
+/* Footer */
+.ebdp-footer {
+    background-color: var(--ebdp-navy);
+    color: rgba(255, 255, 255, 0.8);
+}

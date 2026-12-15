@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Technician Profile')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card ebdp-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fw-bold mb-0">Technician Profile &amp; Specialties</h3>
+                    <span class="badge bg-info text-dark" th:text="'Status: ' + ${technician.verificationStatus}">VERIFIED</span>
+                </div>
+
+                <form th:action="@{/technician/profile}" th:object="${profileDto}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" th:field="*{fullName}" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone</label>
+                            <input type="text" th:field="*{phone}" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Workshop Name</label>
+                            <input type="text" th:field="*{workshopName}" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Workshop Address</label>
+                            <input type="text" th:field="*{workshopAddress}" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Home Service Area</label>
+                            <input type="text" th:field="*{serviceArea}" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Availability</label>
+                            <input type="text" th:field="*{availability}" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Years of Experience</label>
+                            <input type="number" min="0" max="60" th:field="*{experienceYears}" class="form-control">
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" id="availableSwitch" th:field="*{available}">
+                                <label class="form-check-label fw-semibold" for="availableSwitch">Available for Public Booking</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Bio &amp; Experience</label>
+                            <textarea th:field="*{bio}" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Repair Specialties</label>
+                            <div class="row g-2">
+                                <div class="col-md-6" th:each="cat : ${allCategories}">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox"
+                                               th:field="*{categoryIds}" th:value="${cat.id}"
+                                               th:id="'cat_' + ${cat.id}">
+                                        <label class="form-check-label small" th:for="'cat_' + ${cat.id}"
+                                               th:text="${cat.categoryName}">Category</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex justify-content-end gap-2">
+                        <a th:href="@{/technician/dashboard}" class="btn btn-outline-secondary">Back</a>
+                        <button type="submit" class="btn btn-ebdp">Save Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

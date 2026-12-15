@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Manage Complaints')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <h3 class="fw-bold mb-3">Customer Complaints</h3>
+    <div class="card ebdp-card p-4">
+        <div th:if="${#lists.isEmpty(complaints)}" class="text-muted small">No complaints found.</div>
+        <div th:each="c : ${complaints}" class="border-bottom pb-3 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong th:text="${c.subject}">Subject</strong>
+                <span class="badge bg-secondary" th:text="${c.complaintStatus}">OPEN</span>
+            </div>
+            <p class="small text-muted mb-1">From: <span th:text="${c.customer.user.fullName}">Customer</span></p>
+            <p class="small mb-2" th:text="${c.description}">Description</p>
+            <form th:action="@{/admin/complaints/{id}/update(id=${c.id})}" method="post" class="row g-2 align-items-center">
+                <div class="col-md-3">
+                    <select name="status" class="form-select form-select-sm">
+                        <option value="OPEN" th:selected="${c.complaintStatus.name() == 'OPEN'}">OPEN</option>
+                        <option value="IN_REVIEW" th:selected="${c.complaintStatus.name() == 'IN_REVIEW'}">IN_REVIEW</option>
+                        <option value="RESOLVED" th:selected="${c.complaintStatus.name() == 'RESOLVED'}">RESOLVED</option>
+                        <option value="DISMISSED" th:selected="${c.complaintStatus.name() == 'DISMISSED'}">DISMISSED</option>
+                    </select>
+                </div>
+                <div class="col-md-7">
+                    <input type="text" name="adminNotes" th:value="${c.adminNotes}" class="form-control form-control-sm" placeholder="Admin notes...">
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-sm btn-ebdp">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

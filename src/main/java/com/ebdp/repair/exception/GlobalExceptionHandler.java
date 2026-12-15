@@ -1,0 +1,52 @@
+package com.ebdp.repair.exception;
+
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import java.util.Map;
+
+/**
+ * Central error handler so users always see safe, clear messages
+ * instead of raw stack traces.
+ */
+@ControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public Object handleNotFound(ResourceNotFoundException ex, HttpServletRequest request, Model model) {
+        if (isApiRequest(request)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", ex.getMessage()));
+        }
+        model.addAttribute("errorTitle", "Record Not Found");
+        model.addAttribute("errorMessage", ex.getMessage());
+        return "error/custom-error";
+    }
+
+    @ExceptionHandler(UnauthorizedAccessException.class)
+    public Object handleUnauthorized(UnauthorizedAccessException ex, HttpServletRequest request, Model model) {
+        if (isApiRequest(request)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", ex.getMessage()));
+        }
+        model.addAttribute("errorTitle", "Access Denied");
+        model.addAttribute("errorMessage", ex.getMessage());
+        return "error/custom-error";
+    }
+
+    @ExceptionHandler(BusinessRuleException.class)
+    public Object handleBusinessRule(BusinessRuleException ex, HttpServletRequest request, Model model) {
+        if (isApiRequest(request)) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", ex.getMessage()));
+        }
+        model.addAttribute("errorTitle", "Action Not Allowed");
+        model.addAttribute("errorMessage", ex.getMessage());
+        return "error/custom-error";
+    }
+
+    private boolean isApiRequest(HttpServletRequest request) {
+        String uri = request.getRequestURI();
+        return uri != null && uri.startsWith("/api/");
+    }
+}

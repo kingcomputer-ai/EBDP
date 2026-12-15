@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('All Requests & Appointments')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4 admin-requests-page">
+    <header class="requests-page-heading mb-4">
+        <span class="requests-page-eyebrow">ADMINISTRATION</span>
+        <h1 class="fw-bold mb-1">Requests &amp; Appointments</h1>
+        <p class="text-muted mb-0">Review repair activity and scheduled visits across the platform.</p>
+    </header>
+
+    <section class="card ebdp-card admin-record-card mb-4" aria-labelledby="requests-heading">
+        <div class="admin-record-heading">
+            <div>
+                <span class="admin-record-kicker">SERVICE WORKFLOW</span>
+                <h2 id="requests-heading" class="h5 fw-bold mb-0">All Repair Requests</h2>
+            </div>
+            <span class="admin-record-icon" aria-hidden="true"><i class="bi bi-tools"></i></span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 ebdp-data-table requests-table">
+                <thead>
+                    <tr><th scope="col">Request</th><th scope="col">Customer</th><th scope="col">Technician</th><th scope="col">Category</th><th scope="col">Service Mode</th><th scope="col">Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${requests}">
+                        <td class="record-id" th:text="'#' + ${r.id}">#1</td>
+                        <td class="fw-semibold" th:text="${r.customer.user.fullName}">Customer</td>
+                        <td th:text="${r.technician != null ? r.technician.user.fullName : 'Unassigned'}">Tech</td>
+                        <td th:text="${r.category.categoryName}">Cat</td>
+                        <td th:text="${r.serviceMode.displayName}">Mode</td>
+                        <td><span class="badge" th:classappend="${r.status.badgeClass}" th:text="${r.status.displayName}">Status</span></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(requests)}">
+                        <td colspan="6" class="table-empty-state"><i class="bi bi-inbox me-2"></i>No repair requests to display.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card ebdp-card admin-record-card" aria-labelledby="appointments-heading">
+        <div class="admin-record-heading">
+            <div>
+                <span class="admin-record-kicker">SCHEDULED VISITS</span>
+                <h2 id="appointments-heading" class="h5 fw-bold mb-0">Appointments</h2>
+            </div>
+            <span class="admin-record-icon" aria-hidden="true"><i class="bi bi-calendar2-check"></i></span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 ebdp-data-table appointments-table">
+                <thead>
+                    <tr><th scope="col">Request</th><th scope="col">Scheduled Time</th><th scope="col">Status</th><th scope="col">Notes</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="a : ${appointments}">
+                        <td class="record-id" th:text="'#' + ${a.repairRequest.id}">#1</td>
+                        <td class="text-nowrap" th:text="${#temporals.format(a.scheduledDatetime, 'yyyy-MM-dd HH:mm')}">Time</td>
+                        <td><span class="badge appointment-status" th:text="${a.appointmentStatus}">SCHEDULED</span></td>
+                        <td class="appointment-notes" th:text="${a.notes != null and !a.notes.isBlank() ? a.notes : '—'}">Notes</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(appointments)}">
+                        <td colspan="4" class="table-empty-state"><i class="bi bi-calendar2-x me-2"></i>No appointments to display.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

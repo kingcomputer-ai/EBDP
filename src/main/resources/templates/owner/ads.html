@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Manage Advertisements')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Advertising Management</h2>
+        <a th:href="@{/owner/dashboard}" class="btn btn-sm btn-outline-secondary">Back to Revenue Dashboard</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card ebdp-card p-4">
+                <h5 class="fw-bold mb-3">Create Advertisement</h5>
+                <form th:action="@{/owner/ads}" method="post">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Advertiser / Business Name</label>
+                        <input type="text" name="advertiserName" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Ad Title</label>
+                        <input type="text" name="title" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Image URL (e.g. /images/service-modes.jpg or https://...)</label>
+                        <input type="text" name="imageUrl" value="/images/service-modes.jpg" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Destination URL (http:// or https://)</label>
+                        <input type="url" name="destinationUrl" placeholder="https://example.com" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Placement</label>
+                            <select name="placement" class="form-select form-select-sm">
+                                <option value="HOME_SIDEBAR">HOME_SIDEBAR</option>
+                                <option value="HOME_TOP">HOME_TOP</option>
+                                <option value="SEARCH_RESULTS">SEARCH_RESULTS</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Price (ETB)</label>
+                            <input type="number" step="0.01" min="0" name="price" value="500.00" class="form-control form-control-sm" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Start Date</label>
+                            <input type="datetime-local" name="startDate" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">End Date</label>
+                            <input type="datetime-local" name="endDate" class="form-control form-control-sm" required>
+                        </div>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="approved" id="adApproved" checked>
+                        <label class="form-check-label small" for="adApproved">Approve immediately</label>
+                    </div>
+                    <button type="submit" class="btn btn-ebdp w-100">Create Ad</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card ebdp-card p-4">
+                <h5 class="fw-bold mb-3">All Advertisements</h5>
+                <div th:if="${#lists.isEmpty(ads)}" class="text-muted small">No advertisements created yet.</div>
+                <div th:each="ad : ${ads}" class="border rounded-3 p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                        <div>
+                            <strong th:text="${ad.title}">Title</strong>
+                            <small class="text-muted d-block" th:text="${ad.advertiserName + ' • ' + ad.placement}">Info</small>
+                        </div>
+                        <span class="badge" th:classappend="${ad.approved && ad.active ? 'bg-success' : 'bg-secondary'}"
+                              th:text="${ad.approved && ad.active ? 'LIVE' : 'INACTIVE'}">STATUS</span>
+                    </div>
+                    <div class="small text-muted mb-2">
+                        Impressions: <strong th:text="${impressions[ad.id]}">0</strong> |
+                        Clicks: <strong th:text="${clicks[ad.id]}">0</strong> |
+                        Payment: <strong th:text="${ad.paymentStatus}">PENDING</strong>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <form th:action="@{/owner/ads/{id}/toggle(id=${ad.id})}" method="post">
+                            <input type="hidden" name="active" th:value="${!ad.active}">
+                            <input type="hidden" name="approved" th:value="${ad.approved}">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                    th:text="${ad.active ? 'Deactivate' : 'Activate'}">Toggle</button>
+                        </form>
+                        <form th:if="${ad.paymentStatus.name() == 'PENDING'}"
+                              th:action="@{/owner/ads/{id}/confirm-payment(id=${ad.id})}" method="post" class="d-flex gap-1">
+                            <input type="text" name="providerReference" class="form-control form-control-sm" placeholder="Payment Ref" required>
+                            <button type="submit" class="btn btn-sm btn-success">Verify Payment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

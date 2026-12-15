@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Find Technicians')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Find Verified Technicians</h2>
+        <div class="ebdp-accent-bar mb-2"></div>
+        <p class="text-muted small">Only administrator-verified and active technicians appear in public search.</p>
+    </div>
+
+    <!-- Live Search & Filter Bar -->
+    <div class="card ebdp-card p-3 mb-4">
+        <form th:action="@{/technicians}" method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Search Name, Workshop, or Area</label>
+                <input type="text" id="liveSearchKeyword" name="keyword" th:value="${keyword}"
+                       class="form-control" placeholder="e.g. Laptop, Kebele 04, Abebe...">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Repair Category</label>
+                <select id="liveSearchCategory" name="categoryId" class="form-select">
+                    <option value="">All Categories</option>
+                    <option th:each="cat : ${categories}"
+                            th:value="${cat.id}"
+                            th:text="${cat.categoryName}"
+                            th:selected="${selectedCategoryId != null && selectedCategoryId == cat.id}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold">Min Rating</label>
+                <select id="liveSearchMinRating" name="minRating" class="form-select">
+                    <option value="">Any</option>
+                    <option value="4" th:selected="${minRating != null && minRating == 4.0}">4+ Stars</option>
+                    <option value="3" th:selected="${minRating != null && minRating == 3.0}">3+ Stars</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold">Sort By</label>
+                <select id="liveSearchSort" name="sort" class="form-select">
+                    <option value="name" th:selected="${sort == 'name'}">Name</option>
+                    <option value="rating" th:selected="${sort == 'rating'}">Top Rated</option>
+                    <option value="experience" th:selected="${sort == 'experience'}">Experience</option>
+                </select>
+            </div>
+            <div class="col-md-1 d-grid">
+                <button type="submit" class="btn btn-ebdp" title="Search">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Results Grid (also dynamically updated by JS) -->
+    <div id="techniciansGrid" class="row g-3">
+        <div class="col-12" th:if="${#lists.isEmpty(technicians)}">
+            <div class="alert alert-info mb-0">
+                <i class="bi bi-info-circle me-2"></i>No verified technicians match your search criteria.
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4" th:each="tech : ${technicians}">
+            <div class="card ebdp-card ebdp-card-hover h-100">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h5 class="card-title fw-bold mb-0" th:text="${tech.user.fullName}">Name</h5>
+                            <small class="text-muted" th:text="${tech.workshopName ?: 'Mobile Technician'}">Workshop</small>
+                        </div>
+                        <span class="badge bg-success"><i class="bi bi-patch-check-fill me-1"></i>Verified</span>
+                    </div>
+                    <p class="small text-muted mb-2">
+                        <i class="bi bi-geo-alt me-1"></i><span th:text="${tech.serviceArea ?: 'Debre Berhan'}">Area</span>
+                    </p>
+                    <div class="mb-3">
+                        <span th:each="spec : ${tech.specialties}"
+                              class="badge bg-light text-dark border me-1 mb-1"
+                              th:text="${spec.category.categoryName}">Specialty</span>
+                    </div>
+                    <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
+                        <span class="small fw-semibold text-warning">
+                            <i class="bi bi-star-fill me-1"></i>
+                            <span th:text="${ratings[tech.id] > 0 ? ratings[tech.id] + ' / 5.0' : 'New'}">Rating</span>
+                        </span>
+                        <a th:href="@{/technicians/{id}(id=${tech.id})}" class="btn btn-sm btn-ebdp">View &amp; Book</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
