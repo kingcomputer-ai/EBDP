@@ -6,6 +6,7 @@ import com.ebdp.repair.repository.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -32,11 +33,18 @@ public class DataInitializer {
                                    ReviewRepository reviewRepo,
                                    CommissionSettingsRepository commissionSettingsRepo,
                                    SubscriptionPlanRepository subscriptionPlanRepo,
-                                   PasswordEncoder passwordEncoder) {
+                                   PasswordEncoder passwordEncoder,
+                                   @Value("${app.demo-data.enabled:false}") boolean demoDataEnabled) {
         return args -> {
             // Safely ensure new roles & monetization defaults exist even on existing DBs
+            // Ensure every supported role exists, including legacy business OWNER.
+            for (RoleName roleName : RoleName.values()) {
+                roleRepo.findByRoleName(roleName)
+                        .orElseGet(() -> roleRepo.save(new Role(roleName)));
+            }
+
             Role ownerRole = roleRepo.findByRoleName(RoleName.PLATFORM_OWNER)
-                    .orElseGet(() -> roleRepo.save(new Role(RoleName.PLATFORM_OWNER)));
+                    .orElseThrow(() -> new IllegalStateException("PLATFORM_OWNER role was not initialized"));
 
             if (commissionSettingsRepo.count() == 0) {
                 CommissionSettings settings = new CommissionSettings();
@@ -71,6 +79,12 @@ public class DataInitializer {
                 subscriptionPlanRepo.save(premiumPlan);
             }
 
+            // Demo identities and sample repair records must be explicitly enabled.
+            // Production keeps roles and monetization defaults without creating shared passwords.
+            if (!demoDataEnabled) {
+                return;
+            }
+
             if (userRepo.findByEmailIgnoreCase("owner@ebdp.et").isEmpty()) {
                 User ownerUser = new User();
                 ownerUser.setRole(ownerRole);
@@ -83,13 +97,13 @@ public class DataInitializer {
                 userRepo.save(ownerUser);
             }
 
-            if (roleRepo.findByRoleName(RoleName.ADMIN).isPresent()) {
+            if (userRepo.findByEmailIgnoreCase("admin@ebdp.et").isPresent()) {
                 return;
             }
 
-            Role adminRole = roleRepo.save(new Role(RoleName.ADMIN));
-            Role customerRole = roleRepo.save(new Role(RoleName.CUSTOMER));
-            Role techRole = roleRepo.save(new Role(RoleName.TECHNICIAN));
+            Role adminRole = roleRepo.findByRoleName(RoleName.ADMIN).orElseThrow();
+            Role customerRole = roleRepo.findByRoleName(RoleName.CUSTOMER).orElseThrow();
+            Role techRole = roleRepo.findByRoleName(RoleName.TECHNICIAN).orElseThrow();
 
             // 9 Repair Categories from Project Scope (Slide 8) with generated images
             RepairCategory catComputer = categoryRepo.save(new RepairCategory(
