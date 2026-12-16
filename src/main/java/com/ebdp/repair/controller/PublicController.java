@@ -208,6 +208,7 @@ public class PublicController {
             case CUSTOMER -> "redirect:/customer/dashboard";
             case TECHNICIAN -> "redirect:/technician/dashboard";
             case ADMIN -> "redirect:/admin/dashboard";
+            case OWNER -> "redirect:/";
             case PLATFORM_OWNER -> "redirect:/owner/dashboard";
         };
     }
