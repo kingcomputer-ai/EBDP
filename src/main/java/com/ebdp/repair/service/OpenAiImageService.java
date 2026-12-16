@@ -30,7 +30,10 @@ public class OpenAiImageService {
     private static final long USER_COOLDOWN_MS = 60_000L;
     private static final String PUBLIC_PREFIX = "/uploads/media/ai/";
     private final RestClient client = RestClient.builder().baseUrl("https://api.openai.com/v1").build();
-    private final Path directory = Path.of("uploads", "media", "ai").toAbsolutePath().normalize();
+    @Value("${app.media.storage-dir:uploads/media}")
+    private String mediaStorageDir;
+
+    private Path directory() { return Path.of(mediaStorageDir, "ai").toAbsolutePath().normalize(); }
     private final ConcurrentHashMap<Long, Long> lastRequestByUser = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Long> imageOwners = new ConcurrentHashMap<>();
 
@@ -79,6 +82,7 @@ public class OpenAiImageService {
                 throw new IllegalStateException("The image service returned no image data.");
             }
             byte[] bytes = Base64.getDecoder().decode(encoded);
+            Path directory = directory();
             Files.createDirectories(directory);
             String imageId = UUID.randomUUID().toString();
             Path target = directory.resolve(imageId + ".png").normalize();
@@ -100,6 +104,7 @@ public class OpenAiImageService {
 
     public String animate(Long userId, String imageId) {
         Path sourcePath = validateOwnership(userId, imageId);
+        Path directory = directory();
         Path gifPath = directory.resolve(imageId + "-animated.gif").normalize();
         if (!gifPath.startsWith(directory)) throw new IllegalArgumentException("Invalid animation path.");
         try {
@@ -117,6 +122,7 @@ public class OpenAiImageService {
                 || !userId.equals(imageOwners.get(imageId))) {
             throw new IllegalArgumentException("That image is not available in your current session.");
         }
+        Path directory = directory();
         Path source = directory.resolve(imageId + ".png").normalize();
         if (!source.startsWith(directory) || !Files.isRegularFile(source)) {
             throw new IllegalArgumentException("The source image could not be found.");

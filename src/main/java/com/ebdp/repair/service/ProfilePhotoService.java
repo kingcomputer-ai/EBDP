@@ -4,6 +4,7 @@ import com.ebdp.repair.entity.User;
 import com.ebdp.repair.exception.ResourceNotFoundException;
 import com.ebdp.repair.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import javax.imageio.ImageIO;
@@ -17,7 +18,10 @@ public class ProfilePhotoService {
     private static final long MAX_BYTES = 3L * 1024 * 1024;
     private static final String PUBLIC_PREFIX = "/uploads/media/profile/";
     private final UserRepository userRepository;
-    private final Path directory = Path.of("uploads", "media", "profile").toAbsolutePath().normalize();
+    @Value("${app.media.storage-dir:uploads/media}")
+    private String mediaStorageDir;
+
+    private Path directory() { return Path.of(mediaStorageDir, "profile").toAbsolutePath().normalize(); }
 
     public ProfilePhotoService(UserRepository userRepository) { this.userRepository = userRepository; }
 
@@ -32,6 +36,7 @@ public class ProfilePhotoService {
             else if (bytes.length >= 3 && (bytes[0] & 0xff) == 0xff && (bytes[1] & 0xff) == 0xd8 && (bytes[2] & 0xff) == 0xff) extension = ".jpg";
             else throw new IllegalArgumentException("Only PNG and JPEG photos are supported.");
             if (ImageIO.read(new ByteArrayInputStream(bytes)) == null) throw new IllegalArgumentException("Invalid image file.");
+            Path directory = directory();
             Files.createDirectories(directory);
             String filename = UUID.randomUUID() + extension;
             Path target = directory.resolve(filename).normalize();

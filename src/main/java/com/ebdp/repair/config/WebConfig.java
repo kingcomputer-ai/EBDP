@@ -1,6 +1,7 @@
 package com.ebdp.repair.config;
 
 import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -15,6 +16,9 @@ import java.nio.file.Path;
  */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
+
+    @Value("${app.media.storage-dir:uploads/media}")
+    private String mediaStorageDir;
 
     @Bean
     public SessionLocaleResolver localeResolver() {
@@ -37,7 +41,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        String uploadPath = Path.of("uploads", "media").toAbsolutePath().toUri().toString();
+        String uploadPath = Path.of(mediaStorageDir).toAbsolutePath().normalize().toUri().toString();
         registry.addResourceHandler("/uploads/media/**")
                 .addResourceLocations(uploadPath);
     }
