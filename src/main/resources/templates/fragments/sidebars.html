@@ -8,7 +8,7 @@
         <div class="sidebar-avatar"><i class="bi bi-person-fill"></i></div>
         <div class="overflow-hidden">
             <div class="fw-semibold small text-truncate" sec:authentication="name">customer@ebdp.et</div>
-            <small class="text-white-50">Customer</small>
+            <small class="text-white-50" th:text="#{role.customer}">Customer</small>
         </div>
         <button class="btn btn-sm btn-outline-light border-0 ms-auto d-lg-none" type="button"
                 data-bs-toggle="collapse" data-bs-target="#customerSidebarMenu">
@@ -18,33 +18,33 @@
     <div id="customerSidebarMenu" class="collapse d-lg-block">
         <a th:href="@{/customer/dashboard}" class="sidebar-nav-link"
            th:classappend="${activeFilter == null || activeFilter == 'all' ? 'active-item' : ''}">
-            <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+            <i class="bi bi-speedometer2"></i><span th:text="#{nav.dashboard}">Dashboard</span>
         </a>
         <a th:href="@{/technicians}" class="sidebar-nav-link">
-            <i class="bi bi-search"></i><span>Find Technicians</span>
+            <i class="bi bi-search"></i><span th:text="#{nav.findTechnicians}">Find Technicians</span>
         </a>
         <a th:href="@{/#categories}" class="sidebar-nav-link">
-            <i class="bi bi-grid"></i><span>Repair Categories</span>
+            <i class="bi bi-grid"></i><span th:text="#{nav.repairCategories}">Repair Categories</span>
         </a>
         <a th:href="@{/customer/requests/new}" class="sidebar-nav-link">
-            <i class="bi bi-plus-circle"></i><span>New Request</span>
+            <i class="bi bi-plus-circle"></i><span th:text="#{nav.newRequest}">New Request</span>
         </a>
         <a th:href="@{/customer/dashboard(filter='active')}" class="sidebar-nav-link"
            th:classappend="${activeFilter == 'active' ? 'active-item' : ''}">
-            <i class="bi bi-tools"></i><span>Active Repairs</span>
+            <i class="bi bi-tools"></i><span th:text="#{nav.activeRepairs}">Active Repairs</span>
         </a>
         <a th:href="@{/customer/dashboard(filter='completed')}" class="sidebar-nav-link"
            th:classappend="${activeFilter == 'completed' ? 'active-item' : ''}">
-            <i class="bi bi-check2-circle"></i><span>Completed Repairs</span>
+            <i class="bi bi-check2-circle"></i><span th:text="#{nav.completedRepairs}">Completed Repairs</span>
         </a>
         <a th:href="@{/customer/complaints}" class="sidebar-nav-link">
-            <i class="bi bi-chat-square-text"></i><span>Complaints</span>
+            <i class="bi bi-chat-square-text"></i><span th:text="#{nav.complaints}">Complaints</span>
         </a>
         <a th:href="@{/customer/notifications}" class="sidebar-nav-link">
-            <i class="bi bi-bell"></i><span>Notifications</span>
+            <i class="bi bi-bell"></i><span th:text="#{nav.notifications}">Notifications</span>
         </a>
         <a th:href="@{/customer/profile}" class="sidebar-nav-link">
-            <i class="bi bi-gear"></i><span>Profile Settings</span>
+            <i class="bi bi-gear"></i><span th:text="#{nav.profileSettings}">Profile Settings</span>
         </a>
     </div>
 </aside>
@@ -55,7 +55,7 @@
         <div class="sidebar-avatar"><i class="bi bi-wrench-adjustable"></i></div>
         <div class="overflow-hidden">
             <div class="fw-semibold small text-truncate" sec:authentication="name">tech@ebdp.et</div>
-            <small class="text-white-50">Technician</small>
+            <small class="text-white-50" th:text="#{role.technician}">Technician</small>
         </div>
         <button class="btn btn-sm btn-outline-light border-0 ms-auto d-lg-none" type="button"
                 data-bs-toggle="collapse" data-bs-target="#techSidebarMenu">
@@ -67,10 +67,10 @@
             <i class="bi bi-speedometer2"></i><span>Dashboard</span>
         </a>
         <a th:href="@{/technician/profile}" class="sidebar-nav-link">
-            <i class="bi bi-person-badge"></i><span>Profile &amp; Specialties</span>
+            <i class="bi bi-person-badge"></i><span th:text="#{nav.profileSpecialties}">Profile &amp; Specialties</span>
         </a>
         <a th:href="@{/technician/monetization}" class="sidebar-nav-link">
-            <i class="bi bi-award"></i><span>Subscriptions &amp; Featured</span>
+            <i class="bi bi-award"></i><span th:text="#{nav.subscriptionsFeatured}">Subscriptions &amp; Featured</span>
         </a>
         <a th:href="@{/technician/notifications}" class="sidebar-nav-link">
             <i class="bi bi-bell"></i><span>Notifications</span>
@@ -84,7 +84,7 @@
         <div class="sidebar-avatar"><i class="bi bi-shield-lock"></i></div>
         <div class="overflow-hidden">
             <div class="fw-semibold small text-truncate" sec:authentication="name">admin@ebdp.et</div>
-            <small class="text-white-50">Administrator</small>
+            <small class="text-white-50" th:text="#{role.administrator}">Administrator</small>
         </div>
         <button class="btn btn-sm btn-outline-light border-0 ms-auto d-lg-none" type="button"
                 data-bs-toggle="collapse" data-bs-target="#adminSidebarMenu">
@@ -96,25 +96,25 @@
             <i class="bi bi-speedometer2"></i><span>Dashboard</span>
         </a>
         <a th:href="@{/admin/users}" class="sidebar-nav-link">
-            <i class="bi bi-people"></i><span>Users</span>
+            <i class="bi bi-people"></i><span th:text="#{nav.users}">Users</span>
         </a>
         <a th:href="@{/admin/technicians}" class="sidebar-nav-link">
-            <i class="bi bi-patch-check"></i><span>Verify Technicians</span>
+            <i class="bi bi-patch-check"></i><span th:text="#{nav.verifyTechnicians}">Verify Technicians</span>
         </a>
         <a th:href="@{/admin/categories}" class="sidebar-nav-link">
-            <i class="bi bi-tags"></i><span>Repair Categories</span>
+            <i class="bi bi-tags"></i><span th:text="#{nav.repairCategories}">Repair Categories</span>
         </a>
         <a th:href="@{/admin/requests}" class="sidebar-nav-link">
-            <i class="bi bi-clipboard-check"></i><span>Repair Requests</span>
+            <i class="bi bi-clipboard-check"></i><span th:text="#{nav.repairRequests}">Repair Requests</span>
         </a>
         <a th:href="@{/admin/reviews}" class="sidebar-nav-link">
-            <i class="bi bi-star"></i><span>Reviews</span>
+            <i class="bi bi-star"></i><span th:text="#{nav.reviews}">Reviews</span>
         </a>
         <a th:href="@{/admin/complaints}" class="sidebar-nav-link">
-            <i class="bi bi-exclamation-circle"></i><span>Complaints</span>
+            <i class="bi bi-exclamation-circle"></i><span th:text="#{nav.complaints}">Complaints</span>
         </a>
         <a th:href="@{/admin/payments}" class="sidebar-nav-link">
-            <i class="bi bi-cash-stack"></i><span>Payments &amp; Reports</span>
+            <i class="bi bi-cash-stack"></i><span th:text="#{nav.paymentsReports}">Payments &amp; Reports</span>
         </a>
     </div>
 </aside>
