@@ -14,12 +14,12 @@
                 <strong th:text="${c.subject}">Subject</strong>
                 <span class="badge bg-secondary" th:text="${c.complaintStatus}">OPEN</span>
             </div>
-            <p class="small text-muted mb-1">From: <span th:text="${c.customer.user.fullName}">Customer</span></p>
+            <p class="small text-muted mb-1"><span th:text="#{common.from}">From:</span> <span th:text="${c.customer.user.fullName}">Customer</span></p>
             <p class="small mb-2" th:text="${c.description}">Description</p>
             <form th:action="@{/admin/complaints/{id}/update(id=${c.id})}" method="post" class="row g-2 align-items-center">
                 <div class="col-md-3">
                     <select name="status" class="form-select form-select-sm">
-                        <option value="OPEN" th:selected="${c.complaintStatus.name() == 'OPEN'}">OPEN</option>
+                        <option value="OPEN" th:selected="${c.complaintStatus.name() == 'OPEN'}" th:text="#{complaint.open}">OPEN</option>
                         <option value="IN_REVIEW" th:selected="${c.complaintStatus.name() == 'IN_REVIEW'}" th:text="#{complaint.inReview}">IN_REVIEW</option>
                         <option value="RESOLVED" th:selected="${c.complaintStatus.name() == 'RESOLVED'}" th:text="#{complaint.resolved}">RESOLVED</option>
                         <option value="DISMISSED" th:selected="${c.complaintStatus.name() == 'DISMISSED'}" th:text="#{complaint.dismissed}">DISMISSED</option>
