@@ -6,23 +6,23 @@
 
 <main class="container py-4 admin-requests-page">
     <header class="requests-page-heading mb-4">
-        <span class="requests-page-eyebrow">ADMINISTRATION</span>
-        <h1 class="fw-bold mb-1">Requests &amp; Appointments</h1>
-        <p class="text-muted mb-0">Review repair activity and scheduled visits across the platform.</p>
+        <span class="requests-page-eyebrow" th:text="#{admin.administration}">ADMINISTRATION</span>
+        <h1 class="fw-bold mb-1" th:text="#{admin.requestsAppointments}">Requests &amp; Appointments</h1>
+        <p class="text-muted mb-0" th:text="#{admin.requestsIntro}">Review repair activity and scheduled visits across the platform.</p>
     </header>
 
     <section class="card ebdp-card admin-record-card mb-4" aria-labelledby="requests-heading">
         <div class="admin-record-heading">
             <div>
-                <span class="admin-record-kicker">SERVICE WORKFLOW</span>
-                <h2 id="requests-heading" class="h5 fw-bold mb-0">All Repair Requests</h2>
+                <span class="admin-record-kicker" th:text="#{admin.serviceWorkflow}">SERVICE WORKFLOW</span>
+                <h2 id="requests-heading" class="h5 fw-bold mb-0" th:text="#{admin.allRepairRequests}">All Repair Requests</h2>
             </div>
             <span class="admin-record-icon" aria-hidden="true"><i class="bi bi-tools"></i></span>
         </div>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0 ebdp-data-table requests-table">
                 <thead>
-                    <tr><th scope="col">Request</th><th scope="col">Customer</th><th scope="col">Technician</th><th scope="col">Category</th><th scope="col">Service Mode</th><th scope="col">Status</th></tr>
+                    <tr><th scope="col" th:text="#{common.request}">Request</th><th scope="col" th:text="#{common.customer}">Customer</th><th scope="col" th:text="#{common.technician}">Technician</th><th scope="col" th:text="#{common.category}">Category</th><th scope="col" th:text="#{common.mode}">Service Mode</th><th scope="col" th:text="#{common.status}">Status</th></tr>
                 </thead>
                 <tbody>
                     <tr th:each="r : ${requests}">
@@ -34,7 +34,7 @@
                         <td><span class="badge" th:classappend="${r.status.badgeClass}" th:text="${r.status.displayName}">Status</span></td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(requests)}">
-                        <td colspan="6" class="table-empty-state"><i class="bi bi-inbox me-2"></i>No repair requests to display.</td>
+                        <td colspan="6" class="table-empty-state"><i class="bi bi-inbox me-2"></i><span th:text="#{admin.noRequests}">No repair requests to display.</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -44,15 +44,15 @@
     <section class="card ebdp-card admin-record-card" aria-labelledby="appointments-heading">
         <div class="admin-record-heading">
             <div>
-                <span class="admin-record-kicker">SCHEDULED VISITS</span>
-                <h2 id="appointments-heading" class="h5 fw-bold mb-0">Appointments</h2>
+                <span class="admin-record-kicker" th:text="#{admin.scheduledVisits}">SCHEDULED VISITS</span>
+                <h2 id="appointments-heading" class="h5 fw-bold mb-0" th:text="#{common.appointments}">Appointments</h2>
             </div>
             <span class="admin-record-icon" aria-hidden="true"><i class="bi bi-calendar2-check"></i></span>
         </div>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0 ebdp-data-table appointments-table">
                 <thead>
-                    <tr><th scope="col">Request</th><th scope="col">Scheduled Time</th><th scope="col">Status</th><th scope="col">Notes</th></tr>
+                    <tr><th scope="col" th:text="#{common.request}">Request</th><th scope="col" th:text="#{common.scheduledTime}">Scheduled Time</th><th scope="col" th:text="#{common.status}">Status</th><th scope="col" th:text="#{common.notes}">Notes</th></tr>
                 </thead>
                 <tbody>
                     <tr th:each="a : ${appointments}">
@@ -62,7 +62,7 @@
                         <td class="appointment-notes" th:text="${a.notes != null and !a.notes.isBlank() ? a.notes : '—'}">Notes</td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(appointments)}">
-                        <td colspan="4" class="table-empty-state"><i class="bi bi-calendar2-x me-2"></i>No appointments to display.</td>
+                        <td colspan="4" class="table-empty-state"><i class="bi bi-calendar2-x me-2"></i><span th:text="#{admin.noAppointments}">No appointments to display.</span></td>
                     </tr>
                 </tbody>
             </table>
