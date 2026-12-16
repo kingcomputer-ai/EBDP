@@ -25,11 +25,11 @@
                         <td class="fw-semibold" th:text="${t.user.fullName}">Name</td>
                         <td th:text="${t.workshopName}">Workshop</td>
                         <td th:text="${t.serviceArea}">Area</td>
-                        <td><span class="badge bg-secondary" th:text="${t.user.accountStatus}">ACTIVE</span></td>
+                        <td><span class="badge bg-secondary" th:text="${#messages.msg('status.' + t.user.accountStatus.name())}">ACTIVE</span></td>
                         <td>
                             <span class="badge"
                                   th:classappend="${t.verificationStatus.name() == 'VERIFIED' ? 'bg-success' : (t.verificationStatus.name() == 'REJECTED' ? 'bg-danger' : 'bg-warning text-dark')}"
-                                  th:text="${t.verificationStatus}">PENDING</span>
+                                  th:text="${#messages.msg('status.' + t.verificationStatus.name())}">PENDING</span>
                         </td>
                         <td class="d-flex gap-1">
                             <form th:action="@{/admin/technicians/{id}/verify(id=${t.id})}" method="post">
