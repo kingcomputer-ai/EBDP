@@ -80,6 +80,7 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
                 throw new OAuth2AuthenticationException(new OAuth2Error("account_suspended"), "Account is suspended.");
             }
             if (existingUser.getRole().getRoleName() == RoleName.ADMIN
+                    || existingUser.getRole().getRoleName() == RoleName.OWNER
                     || existingUser.getRole().getRoleName() == RoleName.PLATFORM_OWNER) {
                 throw new OAuth2AuthenticationException(
                         new OAuth2Error("privileged_oauth_blocked"),
