@@ -73,7 +73,7 @@
                     <div class="d-flex justify-content-between align-items-start mb-1">
                         <div>
                             <strong th:text="${ad.title}">Title</strong>
-                            <small class="text-muted d-block" th:text="${ad.advertiserName + ' • ' + ad.placement}">Info</small>
+                            <small class="text-muted d-block" th:text="${ad.advertiserName + ' • ' + (ad.placement.name() == 'HOME_SIDEBAR' ? #messages.msg('owner.homeSidebar') : (ad.placement.name() == 'HOME_TOP' ? #messages.msg('owner.homeTop') : #messages.msg('owner.searchResults')))}">Info</small>
                         </div>
                         <span class="badge" th:classappend="${ad.approved && ad.active ? 'bg-success' : 'bg-secondary'}"
                               th:text="${ad.approved && ad.active ? #messages.msg('owner.live') : #messages.msg('owner.inactive')}">STATUS</span>
