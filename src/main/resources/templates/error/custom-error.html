@@ -12,8 +12,8 @@
                 <h3 class="fw-bold" th:text="${errorTitle ?: 'Something went wrong'}">Error</h3>
                 <p class="text-muted mb-4" th:text="${errorMessage ?: 'Please try again or return to your dashboard.'}">Message</p>
                 <div>
-                    <a th:href="@{/dashboard}" class="btn btn-ebdp me-2">Go to Dashboard</a>
-                    <a th:href="@{/}" class="btn btn-outline-secondary">Home</a>
+                    <a th:href="@{/dashboard}" class="btn btn-ebdp me-2" th:text="#{common.goToDashboard}">Go to Dashboard</a>
+                    <a th:href="@{/}" class="btn btn-outline-secondary" th:text="#{nav.home}">Home</a>
                 </div>
             </div>
         </div>
