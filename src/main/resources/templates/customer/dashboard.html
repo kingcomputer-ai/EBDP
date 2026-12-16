@@ -13,7 +13,7 @@
         <div class="col-lg-9">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Welcome, <span th:text="${customer.user.fullName}">Customer</span></h2>
+            <h2 class="fw-bold mb-1"><span th:text="#{customer.welcome}">Welcome,</span> <span th:text="${customer.user.fullName}">Customer</span></h2>
             <p class="text-muted small mb-0" th:text="#{customer.dashboardIntro}">Track your repair requests, estimates, and appointments.</p>
         </div>
         <div class="d-flex gap-2">
@@ -78,10 +78,10 @@
                     <tr th:each="req : ${requests}">
                         <td class="fw-semibold" th:text="'#' + ${req.id}">#1</td>
                         <td th:text="${req.category.categoryName}">Category</td>
-                        <td th:text="${req.serviceMode.displayName}">Mode</td>
-                        <td th:text="${req.technician != null ? req.technician.user.fullName : 'Open (Unassigned)'}">Tech</td>
+                        <td th:text="${#messages.msg('serviceMode.' + req.serviceMode.name())}">Mode</td>
+                        <td th:text="${req.technician != null ? req.technician.user.fullName : #messages.msg('common.unassigned')}">Tech</td>
                         <td>
-                            <span class="badge" th:classappend="${req.status.badgeClass}" th:text="${req.status.displayName}">Status</span>
+                            <span class="badge" th:classappend="${req.status.badgeClass}" th:text="${#messages.msg('status.' + req.status.name())}">Status</span>
                         </td>
                         <td class="small" th:text="${#temporals.format(req.preferredDatetime, 'yyyy-MM-dd HH:mm')}">Time</td>
                         <td>
