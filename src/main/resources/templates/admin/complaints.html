@@ -12,7 +12,7 @@
         <div th:each="c : ${complaints}" class="border-bottom pb-3 mb-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
                 <strong th:text="${c.subject}">Subject</strong>
-                <span class="badge bg-secondary" th:text="${c.complaintStatus}">OPEN</span>
+                <span class="badge bg-secondary" th:text="${#messages.msg('status.' + c.complaintStatus.name())}">OPEN</span>
             </div>
             <p class="small text-muted mb-1"><span th:text="#{common.from}">From:</span> <span th:text="${c.customer.user.fullName}">Customer</span></p>
             <p class="small mb-2" th:text="${c.description}">Description</p>
