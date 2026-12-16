@@ -23,7 +23,7 @@
                 </thead>
                 <tbody>
                     <tr th:each="u : ${users}">
-                        <td><img th:if="${u.profilePhotoPath != null}" th:src="${u.profilePhotoPath}" alt="Profile" class="rounded-circle" style="width:40px;height:40px;object-fit:cover"></td>
+                        <td><img th:if="${u.profilePhotoPath != null}" th:src="${u.profilePhotoPath}" th:alt="#{profile.photo}" alt="Profile" class="rounded-circle" style="width:40px;height:40px;object-fit:cover"></td>
                         <td class="fw-semibold" th:text="${u.fullName}">Name</td>
                         <td th:text="${u.email}">Email</td>
                         <td th:text="${u.phone}">Phone</td>
@@ -37,7 +37,7 @@
                                 <form th:action="@{/admin/users/{id}/profile(id=${u.id})}" method="post" enctype="multipart/form-data" class="mt-2">
                                     <input class="form-control form-control-sm mb-1" name="fullName" th:value="${u.fullName}" required>
                                     <input class="form-control form-control-sm mb-1" name="phone" th:value="${u.phone}" required>
-                                    <input class="form-control form-control-sm mb-1" type="file" name="photo" accept="image/png,image/jpeg">
+                                    <label class="form-label small" th:text="#{profile.changePhoto}">Change Photo</label><input class="form-control form-control-sm mb-1" type="file" name="photo" accept="image/png,image/jpeg">
                                     <button class="btn btn-sm btn-primary" type="submit" th:text="#{profile.save}">Save</button>
                                 </form>
                             </details>
