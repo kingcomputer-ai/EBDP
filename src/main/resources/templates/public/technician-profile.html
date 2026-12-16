@@ -31,25 +31,25 @@
                     <div class="col-md-6">
                         <div class="p-3 bg-light rounded-3">
                             <strong><i class="bi bi-shop me-1 text-info"></i><span th:text="#{profile.workshopAddress}">Workshop Address</span></strong><br>
-                            <span th:text="${technician.workshopAddress ?: 'Not specified'}">Address</span>
+                            <span th:text="${technician.workshopAddress ?: #messages.msg('common.notSpecified')}">Address</span>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="p-3 bg-light rounded-3">
                             <strong><i class="bi bi-geo-alt me-1 text-info"></i><span th:text="#{profile.serviceArea}">Home Service Area</span></strong><br>
-                            <span th:text="${technician.serviceArea ?: 'Debre Berhan'}">Area</span>
+                            <span th:text="${technician.serviceArea ?: #messages.msg('common.debreBerhan')}">Area</span>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="p-3 bg-light rounded-3">
                             <strong><i class="bi bi-clock me-1 text-info"></i><span th:text="#{profile.availability}">Availability</span></strong><br>
-                            <span th:text="${technician.availability ?: 'Mon-Sat'}">Availability</span>
+                            <span th:text="${technician.availability ?: #messages.msg('public.mondaySaturday')}">Availability</span>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="p-3 bg-light rounded-3">
                             <strong><i class="bi bi-star-fill me-1 text-warning"></i><span th:text="#{public.averageRating}">Average Rating</span></strong><br>
-                            <span th:text="${averageRating > 0 ? averageRating + ' / 5.0' : 'No reviews yet'}">Rating</span>
+                            <span th:text="${averageRating > 0 ? averageRating + ' / 5.0' : #messages.msg('public.noReviewsYet')}">Rating</span>
                         </div>
                     </div>
                 </div>
