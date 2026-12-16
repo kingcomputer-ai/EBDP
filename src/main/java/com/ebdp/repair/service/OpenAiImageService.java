@@ -52,13 +52,12 @@ public class OpenAiImageService {
             throw new IllegalArgumentException("Enter a prompt between 1 and 1,200 characters.");
         }
         long now = System.currentTimeMillis();
-        Long previous = lastRequestByUser.putIfAbsent(userId, now);
-        if (previous != null) {
-            if (now - previous < USER_COOLDOWN_MS) {
+        lastRequestByUser.compute(userId, (id, previous) -> {
+            if (previous != null && now - previous < USER_COOLDOWN_MS) {
                 throw new IllegalStateException("Please wait one minute before generating another image.");
             }
-            lastRequestByUser.replace(userId, previous, now);
-        }
+            return now;
+        });
 
         Map<String, Object> body = Map.of(
                 "model", model,
