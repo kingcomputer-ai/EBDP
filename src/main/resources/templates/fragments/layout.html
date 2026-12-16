@@ -65,7 +65,7 @@
                     <li class="nav-item">
                         <button type="button" data-open-category-sidebar
                                 class="btn btn-sm btn-light text-dark fw-semibold me-lg-2 my-1 my-lg-0">
-                            <i class="bi bi-grid-fill text-warning me-1"></i>All Categories
+                            <i class="bi bi-grid-fill text-warning me-1"></i><span th:text="#{nav.categories}">All Categories</span>
                         </button>
                     </li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/}" th:text="#{nav.home}">Home</a></li>
@@ -81,7 +81,7 @@
                         <a class="nav-link" th:href="@{/technician/dashboard}" th:text="#{nav.dashboard}">Dashboard</a>
                     </li>
                     <li class="nav-item" sec:authorize="hasRole('TECHNICIAN')">
-                        <a class="nav-link" th:href="@{/technician/profile}">My Profile</a>
+                        <a class="nav-link" th:href="@{/technician/profile}" th:text="#{nav.myProfile}">My Profile</a>
                     </li>
                     <li class="nav-item" sec:authorize="hasRole('ADMIN')">
                         <a class="nav-link" th:href="@{/admin/dashboard}" th:text="#{nav.admin}">Admin</a>
@@ -93,7 +93,7 @@
                         <a class="nav-link" th:href="@{/owner/dashboard}" th:text="#{nav.ownerRevenue}">Owner Revenue</a>
                     </li>
                     <li class="nav-item" sec:authorize="hasRole('PLATFORM_OWNER')">
-                        <a class="nav-link" th:href="@{/owner/profile}">My Profile</a>
+                        <a class="nav-link" th:href="@{/owner/profile}" th:text="#{nav.myProfile}">My Profile</a>
                     </li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/about}" th:text="#{nav.about}">About Us</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/contact}" th:text="#{nav.contact}">Contact</a></li>
