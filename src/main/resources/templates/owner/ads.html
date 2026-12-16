@@ -76,10 +76,10 @@
                             <small class="text-muted d-block" th:text="${ad.advertiserName + ' • ' + ad.placement}">Info</small>
                         </div>
                         <span class="badge" th:classappend="${ad.approved && ad.active ? 'bg-success' : 'bg-secondary'}"
-                              th:text="${ad.approved && ad.active ? 'LIVE' : 'INACTIVE'}">STATUS</span>
+                              th:text="${ad.approved && ad.active ? #messages.msg('owner.live') : #messages.msg('owner.inactive')}">STATUS</span>
                     </div>
                     <div class="small text-muted mb-2">
-                        Impressions: <strong th:text="${impressions[ad.id]}">0</strong> |
+                        <span th:text="#{owner.impressions}">Impressions:</span> <strong th:text="${impressions[ad.id]}">0</strong> |
                         Clicks: <strong th:text="${clicks[ad.id]}">0</strong> |
                         Payment: <strong th:text="${ad.paymentStatus}">PENDING</strong>
                     </div>
@@ -88,7 +88,7 @@
                             <input type="hidden" name="active" th:value="${!ad.active}">
                             <input type="hidden" name="approved" th:value="${ad.approved}">
                             <button type="submit" class="btn btn-sm btn-outline-secondary"
-                                    th:text="${ad.active ? 'Deactivate' : 'Activate'}">Toggle</button>
+                                    th:text="${ad.active ? #messages.msg('common.deactivate') : #messages.msg('common.activate')}">Toggle</button>
                         </form>
                         <form th:if="${ad.paymentStatus.name() == 'PENDING'}"
                               th:action="@{/owner/ads/{id}/confirm-payment(id=${ad.id})}" method="post" class="d-flex gap-1">
