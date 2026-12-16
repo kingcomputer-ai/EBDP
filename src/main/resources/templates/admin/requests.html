@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: headDashboard('All Requests & Appointments')}"></head>
 <body>
@@ -6,10 +6,42 @@
 
 <main class="container py-4 admin-requests-page">
     <header class="requests-page-heading mb-4">
-        <span class="requests-page-eyebrow" th:text="#{admin.administration}">ADMINISTRATION</span>
-        <h1 class="fw-bold mb-1" th:text="#{admin.requestsAppointments}">Requests &amp; Appointments</h1>
-        <p class="text-muted mb-0" th:text="#{admin.requestsIntro}">Review repair activity and scheduled visits across the platform.</p>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <span class="requests-page-eyebrow" th:text="#{admin.administration}">ADMINISTRATION</span>
+                <h1 class="fw-bold mb-1" th:text="#{admin.requestsAppointments}">Requests &amp; Appointments</h1>
+                <p class="text-muted mb-0" th:text="#{admin.requestsIntro}">Review repair activity and scheduled visits across the platform.</p>
+            </div>
+            <a th:href="@{/admin/dashboard}" class="btn btn-sm btn-outline-secondary" th:text="#{common.backToDashboard}">Back to Dashboard</a>
+        </div>
     </header>
+
+    <div class="card ebdp-card p-3 mb-4">
+        <form th:action="@{/admin/requests}" method="get" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small fw-semibold">Search Requests</label>
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control form-control-sm" placeholder="ID, customer, technician, category...">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Status</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">All Statuses</option>
+                    <option value="PENDING" th:selected="${selectedStatus != null && selectedStatus.name() == 'PENDING'}">Pending</option>
+                    <option value="ACCEPTED" th:selected="${selectedStatus != null && selectedStatus.name() == 'ACCEPTED'}">Accepted</option>
+                    <option value="ESTIMATE_SENT" th:selected="${selectedStatus != null && selectedStatus.name() == 'ESTIMATE_SENT'}">Estimate Sent</option>
+                    <option value="CUSTOMER_CONFIRMED" th:selected="${selectedStatus != null && selectedStatus.name() == 'CUSTOMER_CONFIRMED'}">Customer Confirmed</option>
+                    <option value="IN_PROGRESS" th:selected="${selectedStatus != null && selectedStatus.name() == 'IN_PROGRESS'}">In Progress</option>
+                    <option value="COMPLETED" th:selected="${selectedStatus != null && selectedStatus.name() == 'COMPLETED'}">Completed</option>
+                    <option value="CANCELLED" th:selected="${selectedStatus != null && selectedStatus.name() == 'CANCELLED'}">Cancelled</option>
+                    <option value="REJECTED" th:selected="${selectedStatus != null && selectedStatus.name() == 'REJECTED'}">Rejected</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-sm btn-ebdp flex-fill">Filter</button>
+                <a th:href="@{/admin/requests}" class="btn btn-sm btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
 
     <section class="card ebdp-card admin-record-card mb-4" aria-labelledby="requests-heading">
         <div class="admin-record-heading">
@@ -26,7 +58,7 @@
                 </thead>
                 <tbody>
                     <tr th:each="r : ${requests}">
-                        <td class="record-id" th:text="'#' + ${r.id}">#1</td>
+                        <td class="record-id"><a th:href="@{/admin/requests/{id}(id=${r.id})}" class="text-decoration-none" th:text="'#' + ${r.id}">#1</a></td>
                         <td class="fw-semibold" th:text="${r.customer.user.fullName}">Customer</td>
                         <td th:text="${r.technician != null ? r.technician.user.fullName : #messages.msg('common.unassigned')}">Tech</td>
                         <td th:text="${r.category.categoryName}">Cat</td>

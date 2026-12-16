@@ -96,7 +96,9 @@ public class PublicController {
 
         // Live Database Statistics (never hardcoded)
         model.addAttribute("statCustomers", customerRepository.count());
-        model.addAttribute("statVerifiedTechs", technicianRepository.countByVerificationStatus(VerificationStatus.VERIFIED));
+        model.addAttribute("statVerifiedTechs", technicianRepository
+                .countByVerificationStatusAndAvailableTrueAndUserAccountStatus(
+                        VerificationStatus.VERIFIED, com.ebdp.repair.entity.enums.AccountStatus.ACTIVE));
         model.addAttribute("statCompletedRepairs", requestRepository.countByStatus(RepairStatus.COMPLETED));
         model.addAttribute("statCategories", categories.size());
         return "public/home";
@@ -176,6 +178,7 @@ public class PublicController {
     @GetMapping("/register")
     public String registerForm(Model model) {
         model.addAttribute("registerDto", new RegisterRequestDto());
+        model.addAttribute("categories", categoryService.getActiveCategories());
         return "public/register";
     }
 
@@ -185,6 +188,7 @@ public class PublicController {
                                  Model model,
                                  RedirectAttributes redirectAttributes) {
         if (bindingResult.hasErrors()) {
+            model.addAttribute("categories", categoryService.getActiveCategories());
             return "public/register";
         }
         try {
@@ -194,6 +198,7 @@ public class PublicController {
             return "redirect:/login";
         } catch (BusinessRuleException ex) {
             model.addAttribute("errorMessage", ex.getMessage());
+            model.addAttribute("categories", categoryService.getActiveCategories());
             return "public/register";
         }
     }

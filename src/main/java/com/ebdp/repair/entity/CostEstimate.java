@@ -44,6 +44,9 @@ public class CostEstimate {
     @Column(name = "description", nullable = false, length = 500)
     private String description;
 
+    @Column(name = "estimated_completion_time", length = 120)
+    private String estimatedCompletionTime;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "customer_decision", nullable = false, length = 20)
     private EstimateDecision customerDecision = EstimateDecision.PENDING;
@@ -143,6 +146,14 @@ public class CostEstimate {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getEstimatedCompletionTime() {
+        return estimatedCompletionTime;
+    }
+
+    public void setEstimatedCompletionTime(String estimatedCompletionTime) {
+        this.estimatedCompletionTime = estimatedCompletionTime;
     }
 
     public EstimateDecision getCustomerDecision() {

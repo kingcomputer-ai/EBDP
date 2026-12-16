@@ -38,6 +38,26 @@
                     </div>
                     <button type="submit" class="btn btn-ebdp" th:text="#{profile.saveChanges}">Save Changes</button>
                 </form>
+
+                <hr class="my-4">
+                <h5 class="fw-bold mb-3">Change Password</h5>
+                <form th:action="@{/customer/profile/password}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Current Password (leave blank if Google-only)</label>
+                        <input type="password" name="currentPassword" class="form-control">
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">New Password</label>
+                            <input type="password" name="newPassword" minlength="6" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Confirm New Password</label>
+                            <input type="password" name="confirmPassword" minlength="6" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary">Update Password</button>
+                </form>
             </div>
         </div>
     </div>

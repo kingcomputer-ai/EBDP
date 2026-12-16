@@ -33,3 +33,8 @@ desktop.ini
 *.bak
 
 data/
+uploads/
+
+# Frontend (Vite / Node)
+node_modules/
+dist/

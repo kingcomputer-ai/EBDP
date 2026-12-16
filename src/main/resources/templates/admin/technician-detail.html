@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Technician Details')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <a th:href="@{/admin/technicians}" class="btn btn-sm btn-outline-secondary mb-3">
+        <i class="bi bi-arrow-left me-1"></i>Back to Technicians
+    </a>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card ebdp-card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                    <div>
+                        <h3 class="fw-bold mb-1" th:text="${technician.user.fullName}">Name</h3>
+                        <div class="text-muted small">
+                            <span th:text="${technician.user.email}">email</span> &bull;
+                            <span th:text="${technician.user.phone}">phone</span>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <span class="badge" th:classappend="${technician.user.active ? 'bg-success' : 'bg-danger'}"
+                              th:text="${#messages.msg('status.' + technician.user.accountStatus.name())}">ACTIVE</span>
+                        <span class="badge"
+                              th:classappend="${technician.verificationStatus.name() == 'VERIFIED' ? 'bg-success' : (technician.verificationStatus.name() == 'REJECTED' ? 'bg-danger' : 'bg-warning text-dark')}"
+                              th:text="${#messages.msg('status.' + technician.verificationStatus.name())}">PENDING</span>
+                    </div>
+                </div>
+
+                <p class="mb-3" th:text="${technician.bio ?: 'No bio provided.'}">Bio</p>
+
+                <div class="row g-2 small mb-3">
+                    <div class="col-md-6"><strong>Workshop:</strong> <span th:text="${technician.workshopName ?: 'Not specified'}">-</span></div>
+                    <div class="col-md-6"><strong>Workshop Address:</strong> <span th:text="${technician.workshopAddress ?: 'Not specified'}">-</span></div>
+                    <div class="col-md-6"><strong>Service Area:</strong> <span th:text="${technician.serviceArea ?: 'Not specified'}">-</span></div>
+                    <div class="col-md-6"><strong>Availability:</strong> <span th:text="${technician.availability ?: 'Not specified'}">-</span></div>
+                    <div class="col-md-6"><strong>Experience:</strong> <span th:text="${technician.experienceYears} + ' years'">1 year</span></div>
+                    <div class="col-md-6"><strong>Completed Jobs / Rating:</strong> <span th:text="${completedJobsCount}">0</span> jobs &bull; <span th:text="${averageRating > 0 ? averageRating + '/5.0' : 'New'}">New</span></div>
+                </div>
+
+                <div class="mb-3">
+                    <strong class="small d-block mb-1">Specialties:</strong>
+                    <span th:if="${#lists.isEmpty(technician.specialties)}" class="text-muted small">None selected.</span>
+                    <span th:each="spec : ${technician.specialties}" class="badge bg-light text-dark border me-1" th:text="${spec.category.categoryName}">Category</span>
+                </div>
+
+                <div class="mb-3">
+                    <strong class="small d-block mb-1">Submitted Verification Document:</strong>
+                    <a th:if="${technician.verificationDocumentPath != null}"
+                       th:href="@{/admin/technicians/{id}/document(id=${technician.id})}"
+                       target="_blank" class="btn btn-sm btn-outline-info">
+                        <i class="bi bi-file-earmark-text me-1"></i>Open Verification Document
+                    </a>
+                    <span th:if="${technician.verificationDocumentPath == null}" class="text-muted small">No verification document uploaded.</span>
+                </div>
+
+                <div class="border-top pt-3 d-flex flex-wrap gap-2">
+                    <form th:action="@{/admin/technicians/{id}/verify(id=${technician.id})}" method="post">
+                        <input type="hidden" name="status" value="VERIFIED">
+                        <button type="submit" class="btn btn-sm btn-success">Approve / Verify</button>
+                    </form>
+                    <form th:action="@{/admin/technicians/{id}/verify(id=${technician.id})}" method="post">
+                        <input type="hidden" name="status" value="REJECTED">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                    </form>
+                    <form th:action="@{/admin/technicians/{id}/verify(id=${technician.id})}" method="post">
+                        <input type="hidden" name="status" value="PENDING">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Set Pending</button>
+                    </form>
+                    <form th:action="@{/admin/technicians/{id}/toggle-account(id=${technician.id})}" method="post">
+                        <button type="submit" class="btn btn-sm"
+                                th:classappend="${technician.user.active ? 'btn-warning' : 'btn-outline-success'}"
+                                th:text="${technician.user.active ? 'Suspend Account' : 'Reactivate Account'}">Toggle</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card ebdp-card p-4">
+                <h5 class="fw-bold mb-3">Assigned Requests (<span th:text="${#lists.size(requests)}">0</span>)</h5>
+                <div th:if="${#lists.isEmpty(requests)}" class="text-muted small">No requests assigned yet.</div>
+                <div th:each="r : ${requests}" class="border-bottom pb-2 mb-2 small">
+                    <a th:href="@{/admin/requests/{id}(id=${r.id})}" class="fw-bold text-decoration-none" th:text="'#' + ${r.id}">#1</a>
+                    <span class="badge ms-1" th:classappend="${r.status.badgeClass}" th:text="${r.status}">STATUS</span>
+                    <div class="text-muted" th:text="${r.category.categoryName}">Category</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
+

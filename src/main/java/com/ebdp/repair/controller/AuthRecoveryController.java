@@ -29,17 +29,20 @@ public class AuthRecoveryController {
     private final RoleRepository roleRepository;
     private final CustomerRepository customerRepository;
     private final TechnicianRepository technicianRepository;
+    private final RepairRequestRepository repairRequestRepository;
 
     public AuthRecoveryController(TokenSecurityService tokenSecurityService,
                                   UserRepository userRepository,
                                   RoleRepository roleRepository,
                                   CustomerRepository customerRepository,
-                                  TechnicianRepository technicianRepository) {
+                                  TechnicianRepository technicianRepository,
+                                  RepairRequestRepository repairRequestRepository) {
         this.tokenSecurityService = tokenSecurityService;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.customerRepository = customerRepository;
         this.technicianRepository = technicianRepository;
+        this.repairRequestRepository = repairRequestRepository;
     }
 
     @GetMapping("/forgot-password")
@@ -152,6 +155,11 @@ public class AuthRecoveryController {
                 tech.setAvailability("Mon - Sat, 8:30 AM - 5:30 PM");
                 technicianRepository.save(tech);
             }
+            customerRepository.findByUserId(user.getId()).ifPresent(customer -> {
+                if (repairRequestRepository.countByCustomerId(customer.getId()) == 0) {
+                    customerRepository.delete(customer);
+                }
+            });
             // Refresh security context with updated role
             CustomUserDetails updated = new CustomUserDetails(user);
             SecurityContextHolder.getContext().setAuthentication(

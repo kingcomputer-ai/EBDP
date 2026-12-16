@@ -1,20 +1,72 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const BACKEND = (import.meta.env.VITE_BACKEND_URL || "https://ebdp-backend.onrender.com").replace(/\/$/, "");
+const BACKEND = (import.meta.env.VITE_BACKEND_URL || "https://ebdp-backend-production.onrender.com").replace(/\/$/, "");
 
-const categories = [
-  { icon: "💻", title: "Computer & Laptop", detail: "Hardware, software and device repairs" },
-  { icon: "📱", title: "Mobile Phones", detail: "Phone diagnostics and repair" },
-  { icon: "⚡", title: "Electrical", detail: "Home electrical services" },
-  { icon: "🚿", title: "Plumbing", detail: "Pipes, taps and water systems" },
-  { icon: "🧊", title: "Appliances", detail: "Household appliance repair" },
-  { icon: "🚗", title: "Vehicle Repair", detail: "Local vehicle service specialists" },
+const fallbackCategories = [
+  { id: null, name: "Computer and Laptop Repair", description: "Hardware, software and device repairs", icon: "💻" },
+  { id: null, name: "Mobile Phone Repair", description: "Phone diagnostics and repair", icon: "📱" },
+  { id: null, name: "Electrical Repair", description: "Home electrical services", icon: "⚡" },
+  { id: null, name: "Plumbing Repair", description: "Pipes, taps and water systems", icon: "🚿" },
+  { id: null, name: "Refrigerator and Washing Machine Repair", description: "Household appliance repair", icon: "🧊" },
+  { id: null, name: "Vehicle and Motorcycle Repair", description: "Local vehicle service specialists", icon: "🚗" },
 ];
+
+function iconForCategory(name = "") {
+  const n = name.toLowerCase();
+  if (n.includes("computer") || n.includes("laptop")) return "💻";
+  if (n.includes("phone") || n.includes("mobile")) return "📱";
+  if (n.includes("television") || n.includes("tv")) return "📺";
+  if (n.includes("refrigerator") || n.includes("washing") || n.includes("appliance")) return "🧊";
+  if (n.includes("electrical")) return "⚡";
+  if (n.includes("plumbing")) return "🚿";
+  if (n.includes("vehicle") || n.includes("motorcycle")) return "🚗";
+  if (n.includes("furniture")) return "🪑";
+  return "🔧";
+}
 
 function App() {
   const [keyword, setKeyword] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [categories, setCategories] = useState(fallbackCategories);
+  const [technicians, setTechnicians] = useState([]);
+  const [techsLoaded, setTechsLoaded] = useState(false);
+
   const searchUrl = `${BACKEND}/technicians${keyword.trim() ? `?keyword=${encodeURIComponent(keyword.trim())}` : ""}`;
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${BACKEND}/api/public/categories`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data) && data.length > 0) {
+          setCategories(
+            data.map((c) => ({
+              id: c.id,
+              name: c.name,
+              description: c.description || "",
+              icon: iconForCategory(c.name),
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+
+    fetch(`${BACKEND}/api/public/technicians?sort=rating`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data)) {
+          setTechnicians(data.slice(0, 6));
+          setTechsLoaded(true);
+        }
+      })
+      .catch(() => {
+        if (active) setTechsLoaded(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="site-shell">
@@ -66,14 +118,39 @@ function App() {
             <a className="text-link" href={`${BACKEND}/technicians`}>Browse all technicians <span>→</span></a>
           </div>
           <div className="category-grid">
-            {categories.map((item) => (
-              <a className="category-card" href={`${BACKEND}/technicians?keyword=${encodeURIComponent(item.title)}`} key={item.title}>
-                <span className="category-icon">{item.icon}</span>
-                <strong>{item.title}</strong><span className="category-detail">{item.detail}</span><span className="card-arrow">↗</span>
-              </a>
-            ))}
+            {categories.map((item) => {
+              const targetHref = item.id
+                ? `${BACKEND}/technicians?categoryId=${encodeURIComponent(item.id)}`
+                : `${BACKEND}/technicians?keyword=${encodeURIComponent(item.name)}`;
+              return (
+                <a className="category-card" href={targetHref} key={item.name}>
+                  <span className="category-icon">{item.icon}</span>
+                  <strong>{item.name}</strong><span className="category-detail">{item.description}</span><span className="card-arrow">↗</span>
+                </a>
+              );
+            })}
           </div>
         </section>
+
+        {techsLoaded && technicians.length > 0 && (
+          <section className="services-section" id="verified-technicians">
+            <div className="section-heading">
+              <div><div className="eyebrow dark">VERIFIED PROFESSIONALS</div><h2>Featured technicians in Debre Berhan</h2><p>Administrator-verified technicians ready for home or workshop service.</p></div>
+              <a className="text-link" href={`${BACKEND}/technicians`}>View directory <span>→</span></a>
+            </div>
+            <div className="category-grid">
+              {technicians.map((tech) => (
+                <a className="category-card" href={`${BACKEND}/technicians/${tech.id}`} key={tech.id}>
+                  <span className="category-icon">✓</span>
+                  <strong>{tech.fullName}</strong>
+                  <span className="category-detail">{tech.workshopName || tech.serviceArea || "Debre Berhan"}</span>
+                  <span className="category-detail">{tech.rating > 0 ? `★ ${tech.rating} / 5.0` : "New"} · {tech.completedJobs} completed</span>
+                  <span className="card-arrow">↗</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="cta-panel">
           <div><div className="eyebrow">GET STARTED</div><h2>Ready to find the right repair professional?</h2><p>Visit the EBDP marketplace to search verified technician profiles and explore available services.</p></div>

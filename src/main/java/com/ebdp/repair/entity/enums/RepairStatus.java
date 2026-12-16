@@ -50,7 +50,7 @@ public enum RepairStatus {
         return switch (this) {
             case PENDING -> EnumSet.of(ACCEPTED, REJECTED, CANCELLED);
             case ACCEPTED -> EnumSet.of(ESTIMATE_SENT, CANCELLED);
-            case ESTIMATE_SENT -> EnumSet.of(CUSTOMER_CONFIRMED, CANCELLED);
+            case ESTIMATE_SENT -> EnumSet.of(CUSTOMER_CONFIRMED, ACCEPTED, CANCELLED);
             case CUSTOMER_CONFIRMED -> EnumSet.of(IN_PROGRESS, CANCELLED);
             case IN_PROGRESS -> EnumSet.of(COMPLETED);
             case COMPLETED, CANCELLED, REJECTED -> EnumSet.noneOf(RepairStatus.class);

@@ -3,6 +3,8 @@ package com.ebdp.repair.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Registration form data. Public users can register only as CUSTOMER or TECHNICIAN.
@@ -32,6 +34,7 @@ public class RegisterRequestDto {
     private String workshopName;
     private String workshopAddress;
     private String serviceArea;
+    private List<Long> categoryIds = new ArrayList<>();
 
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
@@ -59,4 +62,7 @@ public class RegisterRequestDto {
 
     public String getServiceArea() { return serviceArea; }
     public void setServiceArea(String serviceArea) { this.serviceArea = serviceArea; }
+
+    public List<Long> getCategoryIds() { return categoryIds; }
+    public void setCategoryIds(List<Long> categoryIds) { this.categoryIds = categoryIds; }
 }

@@ -29,10 +29,17 @@
         </div>
         <div class="col-lg-8">
             <div class="card ebdp-card p-4">
-                <h5 class="fw-bold mb-3" th:text="#{admin.allCategories}">All Repair Categories</h5>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <h5 class="fw-bold mb-0" th:text="#{admin.allCategories}">All Repair Categories</h5>
+                    <form th:action="@{/admin/categories}" method="get" class="d-flex gap-2">
+                        <input type="text" name="keyword" th:value="${keyword}" class="form-control form-control-sm" placeholder="Search categories...">
+                        <button type="submit" class="btn btn-sm btn-ebdp">Search</button>
+                    </form>
+                </div>
+                <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
-                        <tr><th th:text="#{common.name}">Name</th><th th:text="#{common.status}">Status</th><th th:text="#{common.action}">Action</th></tr>
+                        <tr><th th:text="#{common.name}">Name</th><th>Stats</th><th th:text="#{common.status}">Status</th><th th:text="#{common.action}">Action</th></tr>
                     </thead>
                     <tbody>
                         <tr th:each="c : ${categories}">
@@ -40,19 +47,40 @@
                                 <strong th:text="${c.categoryName}">Name</strong><br>
                                 <small class="text-muted" th:text="${c.description}">Desc</small>
                             </td>
+                            <td class="small text-nowrap">
+                                Techs: <strong th:text="${techCounts != null ? (techCounts[c.id] ?: 0) : 0}">0</strong><br>
+                                Reqs: <strong th:text="${reqCounts != null ? (reqCounts[c.id] ?: 0) : 0}">0</strong>
+                            </td>
                             <td>
                                 <span class="badge" th:classappend="${c.active ? 'bg-success' : 'bg-secondary'}"
                                       th:text="${c.active ? #messages.msg('common.active') : #messages.msg('common.inactive')}">Active</span>
                             </td>
                             <td>
-                                <form th:action="@{/admin/categories/{id}/toggle(id=${c.id})}" method="post">
-                                    <button type="submit" class="btn btn-sm btn-outline-secondary"
-                                            th:text="${c.active ? #messages.msg('common.deactivate') : #messages.msg('common.activate')}">Toggle</button>
-                                </form>
+                                <div class="d-flex flex-wrap gap-1 mb-1">
+                                    <form th:action="@{/admin/categories/{id}/toggle(id=${c.id})}" method="post">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                                th:text="${c.active ? #messages.msg('common.deactivate') : #messages.msg('common.activate')}">Toggle</button>
+                                    </form>
+                                    <form th:action="@{/admin/categories/{id}/delete(id=${c.id})}" method="post">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Delete this unused category?')">Delete</button>
+                                    </form>
+                                </div>
+                                <details>
+                                    <summary class="btn btn-sm btn-outline-primary py-0">Edit</summary>
+                                    <form th:action="@{/admin/categories/{id}/update(id=${c.id})}" method="post" class="mt-2">
+                                        <input type="text" name="categoryName" th:value="${c.categoryName}" class="form-control form-control-sm mb-1" required>
+                                        <input type="text" name="description" th:value="${c.description}" class="form-control form-control-sm mb-1" placeholder="Description">
+                                        <input type="text" name="iconClass" th:value="${c.iconClass}" class="form-control form-control-sm mb-1" placeholder="bi-tools">
+                                        <input type="text" name="imageUrl" th:value="${c.imageUrl}" class="form-control form-control-sm mb-1" placeholder="/images/...">
+                                        <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                    </form>
+                                </details>
                             </td>
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     </div>

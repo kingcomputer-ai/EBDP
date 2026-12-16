@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import java.util.Map;
 
 /**
@@ -42,6 +43,17 @@ public class GlobalExceptionHandler {
         }
         model.addAttribute("errorTitleKey", "error.actionNotAllowed");
         model.addAttribute("errorMessage", ex.getMessage());
+        return "error/custom-error";
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public Object handleMaxUpload(MaxUploadSizeExceededException ex, HttpServletRequest request, Model model) {
+        String msg = "Uploaded file exceeds the maximum allowed size (3 MB).";
+        if (isApiRequest(request)) {
+            return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(Map.of("error", msg));
+        }
+        model.addAttribute("errorTitleKey", "error.actionNotAllowed");
+        model.addAttribute("errorMessage", msg);
         return "error/custom-error";
     }
 

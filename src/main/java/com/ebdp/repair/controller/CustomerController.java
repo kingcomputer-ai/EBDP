@@ -10,6 +10,8 @@ import com.ebdp.repair.repository.ReviewRepository;
 import com.ebdp.repair.security.CustomUserDetails;
 import com.ebdp.repair.service.*;
 import jakarta.validation.Valid;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -33,6 +35,7 @@ public class CustomerController {
     private final NotificationService notificationService;
     private final ReviewRepository reviewRepository;
     private final ProfilePhotoService profilePhotoService;
+    private final VerificationDocumentService documentService;
 
     public CustomerController(UserService userService,
                               RepairRequestService requestService,
@@ -40,7 +43,8 @@ public class CustomerController {
                               TechnicianDiscoveryService discoveryService,
                               NotificationService notificationService,
                               ReviewRepository reviewRepository,
-                              ProfilePhotoService profilePhotoService) {
+                              ProfilePhotoService profilePhotoService,
+                              VerificationDocumentService documentService) {
         this.userService = userService;
         this.requestService = requestService;
         this.categoryService = categoryService;
@@ -48,6 +52,7 @@ public class CustomerController {
         this.notificationService = notificationService;
         this.reviewRepository = reviewRepository;
         this.profilePhotoService = profilePhotoService;
+        this.documentService = documentService;
     }
 
     @GetMapping("/dashboard")
@@ -119,8 +124,27 @@ public class CustomerController {
             model.addAttribute("profilePhotoPath", customer.getUser().getProfilePhotoPath());
             return "customer/profile";
         }
-        userService.updateCustomerProfile(user.getUserId(), dto);
-        redirectAttributes.addFlashAttribute("successMessage", "Profile updated successfully.");
+        try {
+            userService.updateCustomerProfile(user.getUserId(), dto);
+            redirectAttributes.addFlashAttribute("successMessage", "Profile updated successfully.");
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/customer/profile";
+    }
+
+    @PostMapping("/profile/password")
+    public String changePassword(@AuthenticationPrincipal CustomUserDetails user,
+                                 @RequestParam(required = false) String currentPassword,
+                                 @RequestParam String newPassword,
+                                 @RequestParam String confirmPassword,
+                                 RedirectAttributes redirectAttributes) {
+        try {
+            userService.changePassword(user.getUserId(), currentPassword, newPassword, confirmPassword);
+            redirectAttributes.addFlashAttribute("successMessage", "Password updated successfully.");
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
         return "redirect:/customer/profile";
     }
 
@@ -143,6 +167,7 @@ public class CustomerController {
     public String createRequest(@AuthenticationPrincipal CustomUserDetails user,
                                 @Valid @ModelAttribute("requestDto") RepairRequestCreateDto dto,
                                 BindingResult result,
+                                @RequestParam(value = "problemImage", required = false) MultipartFile problemImage,
                                 Model model,
                                 RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
@@ -151,16 +176,40 @@ public class CustomerController {
             return "customer/request-new";
         }
         try {
-            RepairRequest created = requestService.createRequest(user.getUserId(), dto);
+            RepairRequest created = requestService.createRequest(user.getUserId(), dto, problemImage);
             redirectAttributes.addFlashAttribute("successMessage",
                     "Repair request #" + created.getId() + " submitted!");
             return "redirect:/customer/requests/" + created.getId();
-        } catch (BusinessRuleException ex) {
+        } catch (IllegalArgumentException | IllegalStateException | BusinessRuleException ex) {
             model.addAttribute("errorMessage", ex.getMessage());
             model.addAttribute("categories", categoryService.getActiveCategories());
             model.addAttribute("technicians", discoveryService.searchVerifiedTechnicians(null, null));
             return "customer/request-new";
         }
+    }
+
+    @GetMapping("/requests/{id}/image")
+    public ResponseEntity<byte[]> viewRequestImage(@PathVariable Long id,
+                                                   @AuthenticationPrincipal CustomUserDetails user) {
+        RepairRequest request = requestService.getAuthorizedRequest(id, user.getUserId(), RoleName.CUSTOMER);
+        var stored = documentService.loadRequestProblemImage(request.getProblemImagePath());
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(stored.contentType()))
+                .body(stored.bytes());
+    }
+
+    @PostMapping("/requests/{id}/edit")
+    public String editPendingRequest(@PathVariable Long id,
+                                     @ModelAttribute RepairRequestCreateDto dto,
+                                     @AuthenticationPrincipal CustomUserDetails user,
+                                     RedirectAttributes redirectAttributes) {
+        try {
+            requestService.updatePendingRequest(id, user.getUserId(), dto);
+            redirectAttributes.addFlashAttribute("successMessage", "Repair request updated.");
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/customer/requests/" + id;
     }
 
     @GetMapping("/requests/{id}")
@@ -169,6 +218,7 @@ public class CustomerController {
                               Model model) {
         RepairRequest request = requestService.getAuthorizedRequest(id, user.getUserId(), RoleName.CUSTOMER);
         model.addAttribute("repairRequest", request);
+        model.addAttribute("technicians", discoveryService.searchVerifiedTechnicians(null, null));
         model.addAttribute("historyList", requestService.getHistory(id));
         model.addAttribute("estimates", requestService.getEstimates(id));
         model.addAttribute("appointments", requestService.getAppointmentsForRequest(id));
@@ -255,6 +305,21 @@ public class CustomerController {
         try {
             requestService.recordPayment(id, user.getUserId(), dto);
             redirectAttributes.addFlashAttribute("successMessage", "Payment information recorded.");
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/customer/requests/" + id;
+    }
+
+    @PostMapping("/requests/{id}/estimate/revise")
+    public String reviseEstimate(@PathVariable Long id,
+                                 @RequestParam(required = false) String reason,
+                                 @AuthenticationPrincipal CustomUserDetails user,
+                                 RedirectAttributes redirectAttributes) {
+        try {
+            requestService.requestEstimateRevision(id, user.getUserId(), reason);
+            redirectAttributes.addFlashAttribute("successMessage",
+                    "Estimate revision requested. The technician can now submit an updated estimate.");
         } catch (BusinessRuleException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }

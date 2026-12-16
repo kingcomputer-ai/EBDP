@@ -25,6 +25,12 @@
 
                 <p class="mb-3" th:text="${repairRequest.description}">Description</p>
 
+                <div th:if="${repairRequest.problemImagePath != null}" class="mb-3">
+                    <div class="small fw-semibold text-muted mb-1">Attached Problem Photo</div>
+                    <img th:src="@{/customer/requests/{id}/image(id=${repairRequest.id})}" alt="Repair problem photo"
+                         class="img-fluid rounded-3 border" style="max-height: 260px;">
+                </div>
+
                 <!-- 6-Step Visual Progress Tracker -->
                 <div class="mb-3 p-3 bg-light rounded-3"
                      th:if="${repairRequest.status.name() != 'CANCELLED' && repairRequest.status.name() != 'REJECTED'}">
@@ -61,8 +67,8 @@
                     </div>
                 </div>
 
-                <!-- Cancel Button if allowed -->
-                <div class="mt-3 pt-3 border-top"
+                <!-- Cancel / Edit if allowed -->
+                <div class="mt-3 pt-3 border-top d-flex flex-wrap gap-2 align-items-center"
                      th:if="${!repairRequest.status.terminal && repairRequest.status.name() != 'IN_PROGRESS'}">
                     <form th:action="@{/customer/requests/{id}/cancel(id=${repairRequest.id})}" method="post" class="d-inline">
                         <button type="submit" class="btn btn-outline-danger btn-sm"
@@ -71,6 +77,34 @@
                         </button>
                     </form>
                 </div>
+
+                <!-- Modify Request while PENDING -->
+                <details th:if="${repairRequest.status.name() == 'PENDING'}" class="mt-3 pt-3 border-top">
+                    <summary class="btn btn-sm btn-outline-primary">Modify Pending Request</summary>
+                    <form th:action="@{/customer/requests/{id}/edit(id=${repairRequest.id})}" method="post" class="mt-3 row g-2">
+                        <input type="hidden" name="serviceMode" th:value="${repairRequest.serviceMode.name()}">
+                        <div class="col-md-6" th:if="${repairRequest.serviceMode.name() == 'HOME_SERVICE'}">
+                            <label class="form-label small fw-semibold">Service Location</label>
+                            <input type="text" name="serviceLocation" th:value="${repairRequest.serviceLocation}" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-6" th:if="${repairRequest.serviceMode.name() == 'WORKSHOP_SERVICE' && repairRequest.technician != null}">
+                            <input type="hidden" name="selectedWorkshopTechnicianId" th:value="${repairRequest.technician.id}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Preferred Date &amp; Time</label>
+                            <input type="datetime-local" name="preferredDatetime"
+                                   th:value="${#temporals.format(repairRequest.preferredDatetime, 'yyyy-MM-dd''T''HH:mm')}"
+                                   class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold">Problem Description</label>
+                            <textarea name="description" class="form-control form-control-sm" rows="3" minlength="10" required th:text="${repairRequest.description}"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-sm btn-ebdp">Save Changes</button>
+                        </div>
+                    </form>
+                </details>
             </div>
 
             <!-- Cost Estimates -->
@@ -85,18 +119,34 @@
                         <span class="badge bg-secondary" th:text="${#messages.msg('estimate.' + est.customerDecision.name())}">PENDING</span>
                     </div>
                     <p class="small mb-2" th:text="${est.description}">Details</p>
+                    <div class="small text-muted mb-1">
+                        <span th:text="#{request.labor}">Labor</span>: ETB <span th:text="${est.laborCost}">0</span> |
+                        <span th:text="#{request.parts}">Parts</span>: ETB <span th:text="${est.partsCost}">0</span>
+                        <span th:if="${est.travelFee != null && est.travelFee.doubleValue() > 0}"> | Travel: ETB <span th:text="${est.travelFee}">0</span></span>
+                        <span th:if="${est.otherCharges != null && est.otherCharges.doubleValue() > 0}"> | Other: ETB <span th:text="${est.otherCharges}">0</span></span>
+                    </div>
                     <div class="small text-muted mb-2">
-                        <span th:text="#{request.labor}">Labor</span>: ETB <span th:text="${est.laborCost}">0</span> | <span th:text="#{request.parts}">Parts</span>: ETB <span th:text="${est.partsCost}">0</span>
+                        <span th:if="${est.estimatedCompletionTime != null && !est.estimatedCompletionTime.isBlank()}">
+                            Est. Completion: <strong th:text="${est.estimatedCompletionTime}">1 day</strong> |
+                        </span>
+                        By <span th:text="${est.technician.user.fullName}">Tech</span> on
+                        <span th:text="${#temporals.format(est.sentAt, 'yyyy-MM-dd HH:mm')}">Date</span>
                     </div>
                     <div th:if="${repairRequest.status.name() == 'ESTIMATE_SENT' && est.customerDecision.name() == 'PENDING'}"
-                         class="d-flex gap-2 mt-2">
+                         class="d-flex flex-wrap gap-2 mt-2">
                         <form th:action="@{/customer/requests/{id}/estimate/decide(id=${repairRequest.id})}" method="post">
                             <input type="hidden" name="accept" value="true">
                             <button type="submit" class="btn btn-success btn-sm" th:text="#{request.confirmEstimate}">Confirm Estimate</button>
                         </form>
+                        <form th:action="@{/customer/requests/{id}/estimate/revise(id=${repairRequest.id})}" method="post" class="d-flex gap-1">
+                            <input type="text" name="reason" class="form-control form-control-sm" placeholder="Revision note (optional)">
+                            <button type="submit" class="btn btn-outline-warning btn-sm text-dark text-nowrap">Request Revision</button>
+                        </form>
                         <form th:action="@{/customer/requests/{id}/estimate/decide(id=${repairRequest.id})}" method="post">
                             <input type="hidden" name="accept" value="false">
-                            <button type="submit" class="btn btn-outline-danger btn-sm" th:text="#{common.decline}">Decline</button>
+                            <button type="submit" class="btn btn-outline-danger btn-sm"
+                                    onclick="return confirm('Declining cancels this repair request. Continue?')"
+                                    th:text="#{common.decline}">Decline</button>
                         </form>
                     </div>
                 </div>
@@ -150,8 +200,18 @@
             </div>
         </div>
 
-        <!-- Right Sidebar: Status Timeline & Payment -->
+        <!-- Right Sidebar: Appointments, Status Timeline & Payment -->
         <div class="col-lg-4">
+            <div class="card ebdp-card p-4 mb-4">
+                <h5 class="fw-bold mb-3" th:text="#{common.appointments}">Appointments</h5>
+                <div th:if="${#lists.isEmpty(appointments)}" class="text-muted small">No appointments scheduled yet.</div>
+                <div th:each="appt : ${appointments}" class="border-bottom pb-2 mb-2 small">
+                    <div class="fw-semibold" th:text="${#temporals.format(appt.scheduledDatetime, 'yyyy-MM-dd HH:mm')}">Time</div>
+                    <div class="text-muted" th:if="${appt.notes != null}" th:text="${appt.notes}">Notes</div>
+                    <span class="badge bg-info text-dark" th:text="${#messages.msg('appointment.' + appt.appointmentStatus.name())}">SCHEDULED</span>
+                </div>
+            </div>
+
             <div class="card ebdp-card p-4 mb-4">
                 <h5 class="fw-bold mb-3" th:text="#{request.statusHistory}">Status History</h5>
                 <div th:each="h : ${historyList}" class="timeline-item">

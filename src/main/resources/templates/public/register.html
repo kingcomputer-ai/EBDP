@@ -66,6 +66,20 @@
                                 <label class="form-label fw-semibold" th:text="#{auth.workshopAddress}">Workshop Address</label>
                                 <input type="text" th:field="*{workshopAddress}" class="form-control">
                             </div>
+                            <div class="col-12" th:if="${categories != null && !#lists.isEmpty(categories)}">
+                                <label class="form-label fw-semibold" th:text="#{profile.specialties}">Repair Specialties</label>
+                                <div class="row g-2">
+                                    <div class="col-md-6" th:each="cat : ${categories}">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox"
+                                                   th:field="*{categoryIds}" th:value="${cat.id}"
+                                                   th:id="'reg_cat_' + ${cat.id}">
+                                            <label class="form-check-label small" th:for="'reg_cat_' + ${cat.id}"
+                                                   th:text="${cat.categoryName}">Category</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 

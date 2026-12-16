@@ -9,6 +9,8 @@ import com.ebdp.repair.exception.UnauthorizedAccessException;
 import com.ebdp.repair.repository.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -33,6 +35,7 @@ public class RepairRequestService {
     private final UserRepository userRepository;
     private final NotificationService notificationService;
     private final CommissionService commissionService;
+    private final VerificationDocumentService documentService;
 
     public RepairRequestService(RepairRequestRepository requestRepository,
                                 RepairStatusHistoryRepository historyRepository,
@@ -47,7 +50,8 @@ public class RepairRequestService {
                                 PaymentRepository paymentRepository,
                                 UserRepository userRepository,
                                 NotificationService notificationService,
-                                CommissionService commissionService) {
+                                CommissionService commissionService,
+                                VerificationDocumentService documentService) {
         this.requestRepository = requestRepository;
         this.historyRepository = historyRepository;
         this.customerRepository = customerRepository;
@@ -62,6 +66,7 @@ public class RepairRequestService {
         this.userRepository = userRepository;
         this.notificationService = notificationService;
         this.commissionService = commissionService;
+        this.documentService = documentService;
     }
 
     /**
@@ -70,6 +75,11 @@ public class RepairRequestService {
      */
     @Transactional
     public RepairRequest createRequest(Long customerUserId, RepairRequestCreateDto dto) {
+        return createRequest(customerUserId, dto, null);
+    }
+
+    @Transactional
+    public RepairRequest createRequest(Long customerUserId, RepairRequestCreateDto dto, MultipartFile problemImage) {
         Customer customer = customerRepository.findByUserId(customerUserId)
                 .orElseThrow(() -> new ResourceNotFoundException("Customer profile not found"));
 
@@ -129,6 +139,9 @@ public class RepairRequestService {
                 ? dto.getProblemTitle().trim()
                 : category.getCategoryName());
         request.setDescription(dto.getDescription().trim());
+        if (problemImage != null && !problemImage.isEmpty()) {
+            request.setProblemImagePath(documentService.saveRequestProblemImage(problemImage));
+        }
         request.setPreferredDatetime(dto.getPreferredDatetime());
         request.setStatus(RepairStatus.PENDING);
 
@@ -141,7 +154,56 @@ public class RepairRequestService {
                     "New Repair Request #" + saved.getId(),
                     customer.getUser().getFullName() + " submitted a " + category.getCategoryName() + " request.");
         }
+        notificationService.notifyUser(customer.getUser(),
+                "Repair Request #" + saved.getId() + " Submitted",
+                "Your " + category.getCategoryName() + " request has been submitted and is pending review.");
         return saved;
+    }
+
+    @Transactional
+    public void updatePendingRequest(Long requestId, Long customerUserId, RepairRequestCreateDto dto) {
+        Customer customer = customerRepository.findByUserId(customerUserId)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found"));
+        RepairRequest request = getRequestOrThrow(requestId);
+        if (!request.getCustomer().getId().equals(customer.getId())) {
+            throw new UnauthorizedAccessException("You can only modify your own repair requests.");
+        }
+        if (request.getStatus() != RepairStatus.PENDING) {
+            throw new BusinessRuleException("Only PENDING repair requests can be modified.");
+        }
+        if (dto.getServiceMode() == ServiceMode.HOME_SERVICE) {
+            if (dto.getServiceLocation() == null || dto.getServiceLocation().isBlank()) {
+                throw new BusinessRuleException("Home Service requires a non-empty service location.");
+            }
+            request.setServiceMode(ServiceMode.HOME_SERVICE);
+            request.setServiceLocation(dto.getServiceLocation().trim());
+            request.setWorkshopDetails(null);
+        } else if (dto.getServiceMode() == ServiceMode.WORKSHOP_SERVICE) {
+            Long workshopTechId = dto.getSelectedWorkshopTechnicianId() != null
+                    ? dto.getSelectedWorkshopTechnicianId()
+                    : (request.getTechnician() != null ? request.getTechnician().getId() : null);
+            if (workshopTechId == null) {
+                throw new BusinessRuleException("Workshop Service requires selecting a technician workshop.");
+            }
+            Technician workshopTech = technicianRepository.findById(workshopTechId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Selected workshop technician not found"));
+            if (!workshopTech.isEligibleForPublicBooking() || !workshopTech.hasValidWorkshop()) {
+                throw new BusinessRuleException("Selected technician does not have an eligible workshop.");
+            }
+            request.setTechnician(workshopTech);
+            request.setServiceMode(ServiceMode.WORKSHOP_SERVICE);
+            request.setServiceLocation(null);
+            request.setWorkshopDetails(workshopTech.getWorkshopName() + " - " + workshopTech.getWorkshopAddress());
+        }
+        if (dto.getDescription() != null && !dto.getDescription().isBlank()) {
+            request.setDescription(dto.getDescription().trim());
+        }
+        if (dto.getPreferredDatetime() != null) {
+            request.setPreferredDatetime(dto.getPreferredDatetime());
+        }
+        requestRepository.save(request);
+        historyRepository.save(new RepairStatusHistory(request, RepairStatus.PENDING, RepairStatus.PENDING,
+                customer.getUser(), "Request details updated by customer"));
     }
 
     public RepairRequest getAuthorizedRequest(Long requestId, Long currentUserId, RoleName roleName) {
@@ -252,7 +314,12 @@ public class RepairRequestService {
         estimate.setTechnician(tech);
         estimate.setLaborCost(dto.getLaborCost());
         estimate.setPartsCost(dto.getPartsCost());
+        estimate.setTravelFee(dto.getTravelFee() != null ? dto.getTravelFee() : BigDecimal.ZERO);
+        estimate.setOtherCharges(dto.getOtherCharges() != null ? dto.getOtherCharges() : BigDecimal.ZERO);
         estimate.calculateTotal(); // Always calculated in service layer
+        if (dto.getEstimatedCompletionTime() != null && !dto.getEstimatedCompletionTime().isBlank()) {
+            estimate.setEstimatedCompletionTime(dto.getEstimatedCompletionTime().trim());
+        }
         estimate.setDescription(dto.getDescription().trim());
         estimate.setCustomerDecision(EstimateDecision.PENDING);
         CostEstimate savedEstimate = estimateRepository.save(estimate);
@@ -314,6 +381,39 @@ public class RepairRequestService {
     }
 
     /**
+     * Customer requests a revised cost estimate instead of cancelling the request.
+     */
+    @Transactional
+    public void requestEstimateRevision(Long requestId, Long customerUserId, String reason) {
+        Customer customer = customerRepository.findByUserId(customerUserId)
+                .orElseThrow(() -> new ResourceNotFoundException("Customer not found"));
+        RepairRequest request = getRequestOrThrow(requestId);
+        if (!request.getCustomer().getId().equals(customer.getId())) {
+            throw new UnauthorizedAccessException("Only the owning customer can request an estimate revision.");
+        }
+        if (request.getStatus() != RepairStatus.ESTIMATE_SENT) {
+            throw new BusinessRuleException("Estimate revision can only be requested while an estimate is pending.");
+        }
+        CostEstimate estimate = estimateRepository.findTopByRepairRequestIdOrderBySentAtDesc(requestId)
+                .orElseThrow(() -> new ResourceNotFoundException("Cost estimate not found"));
+        estimate.setCustomerDecision(EstimateDecision.DECLINED);
+        estimate.setDecidedAt(LocalDateTime.now());
+        estimateRepository.save(estimate);
+
+        String note = (reason != null && !reason.isBlank())
+                ? "Customer requested estimate revision: " + reason.trim()
+                : "Customer requested estimate revision";
+        transitionStatus(request, RepairStatus.ACCEPTED, customer.getUser(), note);
+        requestRepository.save(request);
+
+        if (request.getTechnician() != null) {
+            notificationService.notifyUser(request.getTechnician().getUser(),
+                    "Estimate Revision Requested (#" + request.getId() + ")",
+                    note);
+        }
+    }
+
+    /**
      * Assigned technician starts repair work.
      * BR-05: Cannot move to IN_PROGRESS until customer has confirmed the estimate.
      */
@@ -362,7 +462,11 @@ public class RepairRequestService {
         appointment.setScheduledDatetime(datetime);
         appointment.setAppointmentStatus(AppointmentStatus.CONFIRMED);
         appointment.setNotes(notes);
-        return appointmentRepository.save(appointment);
+        Appointment saved = appointmentRepository.save(appointment);
+        notificationService.notifyUser(request.getCustomer().getUser(),
+                "Appointment Scheduled (#" + request.getId() + ")",
+                "Your repair appointment is scheduled for " + datetime + ".");
+        return saved;
     }
 
     @Transactional
@@ -376,6 +480,9 @@ public class RepairRequestService {
         }
         appointment.setAppointmentStatus(status);
         appointmentRepository.save(appointment);
+        notificationService.notifyUser(appointment.getRepairRequest().getCustomer().getUser(),
+                "Appointment Updated (#" + appointment.getRepairRequest().getId() + ")",
+                "Appointment status changed to " + status + ".");
     }
 
     @Transactional
@@ -464,7 +571,12 @@ public class RepairRequestService {
         complaint.setSubject(dto.getSubject().trim());
         complaint.setDescription(dto.getDescription().trim());
         complaint.setComplaintStatus(ComplaintStatus.OPEN);
-        return complaintRepository.save(complaint);
+        Complaint saved = complaintRepository.save(complaint);
+        userRepository.findByRoleRoleNameAndAccountStatus(RoleName.ADMIN, AccountStatus.ACTIVE)
+                .forEach(admin -> notificationService.notifyUser(admin,
+                        "New Customer Complaint #" + saved.getId(),
+                        customer.getUser().getFullName() + ": " + saved.getSubject()));
+        return saved;
     }
 
     @Transactional

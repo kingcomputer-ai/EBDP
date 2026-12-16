@@ -91,17 +91,23 @@ function initServiceModeToggle() {
 function initEstimateCalculator() {
     const laborInput = document.getElementById("laborCost");
     const partsInput = document.getElementById("partsCost");
+    const travelInput = document.getElementById("travelFee");
+    const otherInput = document.getElementById("otherCharges");
     const totalPreview = document.getElementById("totalCostPreview");
     if (!laborInput || !partsInput || !totalPreview) return;
 
     const updateTotal = () => {
         const labor = parseFloat(laborInput.value) || 0;
         const parts = parseFloat(partsInput.value) || 0;
-        totalPreview.textContent = "ETB " + (labor + parts).toFixed(2);
+        const travel = travelInput ? (parseFloat(travelInput.value) || 0) : 0;
+        const other = otherInput ? (parseFloat(otherInput.value) || 0) : 0;
+        totalPreview.textContent = "ETB " + (labor + parts + travel + other).toFixed(2);
     };
 
     laborInput.addEventListener("input", updateTotal);
     partsInput.addEventListener("input", updateTotal);
+    if (travelInput) travelInput.addEventListener("input", updateTotal);
+    if (otherInput) otherInput.addEventListener("input", updateTotal);
     updateTotal();
 }
 
@@ -265,4 +271,31 @@ function initRequestCategoryPreview() {
 
     select.addEventListener("change", updatePreview);
     updatePreview();
+}
+
+function markNotificationRead(id, btn) {
+    const csrfToken = document.querySelector('meta[name="_csrf"]')?.getAttribute("content");
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.getAttribute("content");
+    const headers = {};
+    if (csrfToken && csrfHeader) {
+        headers[csrfHeader] = csrfToken;
+    }
+    fetch(`/api/notifications/${id}/read`, { method: "POST", headers })
+        .then(res => {
+            if (res.ok) {
+                const row = btn.closest(".notification-item");
+                if (row) row.classList.remove("bg-light");
+                btn.remove();
+                const badge = document.getElementById("navUnreadBadge");
+                if (badge) {
+                    const current = parseInt(badge.textContent || "0", 10);
+                    if (current > 1) {
+                        badge.textContent = String(current - 1);
+                    } else {
+                        badge.classList.add("d-none");
+                    }
+                }
+            }
+        })
+        .catch(() => {});
 }

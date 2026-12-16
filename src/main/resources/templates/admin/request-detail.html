@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('Admin Request Detail')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<main class="container py-4">
+    <a th:href="@{/admin/requests}" class="btn btn-sm btn-outline-secondary mb-3">
+        <i class="bi bi-arrow-left me-1"></i>Back to All Requests
+    </a>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card ebdp-card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h3 class="fw-bold mb-0">Request #<span th:text="${repairRequest.id}">1</span></h3>
+                        <small class="text-muted" th:text="${repairRequest.category.categoryName}">Category</small>
+                    </div>
+                    <span class="badge fs-6" th:classappend="${repairRequest.status.badgeClass}"
+                          th:text="${#messages.msg('status.' + repairRequest.status.name())}">Status</span>
+                </div>
+
+                <p class="mb-3" th:text="${repairRequest.description}">Description</p>
+
+                <div th:if="${repairRequest.problemImagePath != null}" class="mb-3">
+                    <img th:src="@{/admin/requests/{id}/image(id=${repairRequest.id})}" alt="Problem photo"
+                         class="img-fluid rounded-3 border" style="max-height: 260px;">
+                </div>
+
+                <div class="row g-2 small mb-3">
+                    <div class="col-md-6">
+                        <strong>Customer:</strong> <span th:text="${repairRequest.customer.user.fullName}">Customer</span> (<span th:text="${repairRequest.customer.user.phone}">Phone</span>)<br>
+                        <strong>Technician:</strong> <span th:text="${repairRequest.technician != null ? repairRequest.technician.user.fullName : 'Unassigned'}">Tech</span>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Mode:</strong> <span th:text="${#messages.msg('serviceMode.' + repairRequest.serviceMode.name())}">Mode</span><br>
+                        <span th:if="${repairRequest.serviceLocation != null}"><strong>Location:</strong> <span th:text="${repairRequest.serviceLocation}">Loc</span></span>
+                        <span th:if="${repairRequest.workshopDetails != null}"><strong>Workshop:</strong> <span th:text="${repairRequest.workshopDetails}">Workshop</span></span>
+                    </div>
+                </div>
+
+                <div th:if="${!repairRequest.status.terminal}" class="border-top pt-3">
+                    <form th:action="@{/admin/requests/{id}/cancel(id=${repairRequest.id})}" method="post" class="d-flex gap-2">
+                        <input type="text" name="reason" class="form-control form-control-sm" placeholder="Administrator cancellation reason..." required>
+                        <button type="submit" class="btn btn-sm btn-outline-danger text-nowrap"
+                                onclick="return confirm('Cancel this request as administrator?')">Cancel Request</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card ebdp-card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Cost Estimates</h5>
+                <div th:if="${#lists.isEmpty(estimates)}" class="text-muted small">No estimates submitted.</div>
+                <div th:each="est : ${estimates}" class="border rounded-3 p-3 mb-2 small">
+                    <div class="d-flex justify-content-between">
+                        <strong>Total: ETB <span th:text="${est.totalCost}">0</span></strong>
+                        <span class="badge bg-secondary" th:text="${est.customerDecision}">PENDING</span>
+                    </div>
+                    <p class="mb-1" th:text="${est.description}"></p>
+                    <div class="text-muted">Labor: ETB <span th:text="${est.laborCost}">0</span> | Parts: ETB <span th:text="${est.partsCost}">0</span> | Travel: ETB <span th:text="${est.travelFee}">0</span> | Other: ETB <span th:text="${est.otherCharges}">0</span></div>
+                </div>
+            </div>
+
+            <div class="card ebdp-card p-4">
+                <h5 class="fw-bold mb-3">Messages</h5>
+                <div th:if="${#lists.isEmpty(messages)}" class="text-muted small">No messages.</div>
+                <div th:each="m : ${messages}" class="p-2 rounded-3 mb-2 bg-light small">
+                    <strong th:text="${m.sender.fullName}">Sender</strong>:
+                    <span th:text="${m.messageText}">Text</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card ebdp-card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Status History</h5>
+                <div th:each="h : ${historyList}" class="timeline-item">
+                    <div class="fw-semibold small" th:text="${#messages.msg('status.' + h.toStatus.name())}">Status</div>
+                    <div class="text-muted small" th:text="${h.note}">Note</div>
+                    <small class="text-muted" th:text="${#temporals.format(h.changedAt, 'yyyy-MM-dd HH:mm')}"></small>
+                </div>
+            </div>
+
+            <div class="card ebdp-card p-4">
+                <h5 class="fw-bold mb-3">Payments</h5>
+                <div th:if="${#lists.isEmpty(payments)}" class="text-muted small">No payment records.</div>
+                <div th:each="p : ${payments}" class="border-bottom pb-2 mb-2 small">
+                    <strong>ETB <span th:text="${p.amount}">0</span></strong> via <span th:text="${p.paymentMethod}">Method</span>
+                    <span class="badge bg-success ms-1" th:text="${p.paymentStatus}">RECORDED</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
+

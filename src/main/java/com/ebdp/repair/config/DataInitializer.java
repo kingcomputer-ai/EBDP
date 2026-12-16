@@ -34,7 +34,11 @@ public class DataInitializer {
                                    CommissionSettingsRepository commissionSettingsRepo,
                                    SubscriptionPlanRepository subscriptionPlanRepo,
                                    PasswordEncoder passwordEncoder,
-                                   @Value("${app.demo-data.enabled:false}") boolean demoDataEnabled) {
+                                   @Value("${app.demo-data.enabled:false}") boolean demoDataEnabled,
+                                   @Value("${app.bootstrap-admin.email:}") String bootstrapAdminEmail,
+                                   @Value("${app.bootstrap-admin.password:}") String bootstrapAdminPassword,
+                                   @Value("${app.bootstrap-admin.name:EBDP Administrator}") String bootstrapAdminName,
+                                   @Value("${app.bootstrap-admin.phone:+251116810001}") String bootstrapAdminPhone) {
         return args -> {
             // Safely ensure new roles & monetization defaults exist even on existing DBs
             // Ensure every supported role exists, including legacy business OWNER.
@@ -79,8 +83,63 @@ public class DataInitializer {
                 subscriptionPlanRepo.save(premiumPlan);
             }
 
+            // Always seed the 9 core repair categories if missing so production never starts with 0 categories.
+            RepairCategory catComputer = ensureCategory(categoryRepo,
+                    "Computer and Laptop Repair",
+                    "Hardware diagnostics, OS installation, screen and keyboard replacement.",
+                    "bi-laptop", "/images/cat-computer.jpg");
+            RepairCategory catPhone = ensureCategory(categoryRepo,
+                    "Mobile Phone Repair",
+                    "Screen repair, battery replacement, charging port and software recovery.",
+                    "bi-phone", "/images/cat-phone.jpg");
+            RepairCategory catTv = ensureCategory(categoryRepo,
+                    "Television and Electronics Repair",
+                    "Smart TVs, audio systems, power boards and display troubleshooting.",
+                    "bi-tv", "/images/cat-tv.jpg");
+            RepairCategory catAppliance = ensureCategory(categoryRepo,
+                    "Refrigerator and Washing Machine Repair",
+                    "Cooling systems, compressors, motors and household appliance servicing.",
+                    "bi-snow", "/images/cat-appliance.jpg");
+            RepairCategory catElectrical = ensureCategory(categoryRepo,
+                    "Electrical Repair",
+                    "Home wiring, circuit breakers, lighting and socket installations.",
+                    "bi-lightning-charge", "/images/cat-electrical.svg");
+            RepairCategory catPlumbing = ensureCategory(categoryRepo,
+                    "Plumbing Repair",
+                    "Pipe leaks, water heaters, bathroom fixtures and drainage repair.",
+                    "bi-droplet", "/images/cat-plumbing.jpg");
+            RepairCategory catVehicle = ensureCategory(categoryRepo,
+                    "Vehicle and Motorcycle Repair",
+                    "Engine diagnostics, brake servicing, electrical and mechanical maintenance.",
+                    "bi-car-front", "/images/cat-vehicle.jpg");
+            ensureCategory(categoryRepo,
+                    "Furniture Repair",
+                    "Woodwork restoration, hinges, upholstery and structural repairs.",
+                    "bi-hammer", "/images/cat-furniture.svg");
+            ensureCategory(categoryRepo,
+                    "Other Repair Services",
+                    "General technical maintenance and specialized local repair needs.",
+                    "bi-wrench-adjustable", "/images/cat-other.svg");
+
+            // Optional env-configured bootstrap admin for production environments without demo data.
+            if (bootstrapAdminEmail != null && !bootstrapAdminEmail.isBlank()
+                    && bootstrapAdminPassword != null && bootstrapAdminPassword.length() >= 6
+                    && userRepo.findByEmailIgnoreCase(bootstrapAdminEmail.trim()).isEmpty()) {
+                Role adminRole = roleRepo.findByRoleName(RoleName.ADMIN).orElseThrow();
+                User adminUser = new User();
+                adminUser.setRole(adminRole);
+                adminUser.setFullName(bootstrapAdminName != null && !bootstrapAdminName.isBlank()
+                        ? bootstrapAdminName.trim() : "EBDP Administrator");
+                adminUser.setEmail(bootstrapAdminEmail.trim().toLowerCase());
+                adminUser.setPhone(bootstrapAdminPhone != null ? bootstrapAdminPhone.trim() : "+251116810001");
+                adminUser.setPasswordHash(passwordEncoder.encode(bootstrapAdminPassword));
+                adminUser.setAccountStatus(AccountStatus.ACTIVE);
+                adminUser.setEmailVerified(true);
+                userRepo.save(adminUser);
+            }
+
             // Demo identities and sample repair records must be explicitly enabled.
-            // Production keeps roles and monetization defaults without creating shared passwords.
+            // Production keeps roles, categories, and monetization defaults without creating shared passwords.
             if (!demoDataEnabled) {
                 return;
             }
@@ -104,44 +163,6 @@ public class DataInitializer {
             Role adminRole = roleRepo.findByRoleName(RoleName.ADMIN).orElseThrow();
             Role customerRole = roleRepo.findByRoleName(RoleName.CUSTOMER).orElseThrow();
             Role techRole = roleRepo.findByRoleName(RoleName.TECHNICIAN).orElseThrow();
-
-            // 9 Repair Categories from Project Scope (Slide 8) with generated images
-            RepairCategory catComputer = categoryRepo.save(new RepairCategory(
-                    "Computer and Laptop Repair",
-                    "Hardware diagnostics, OS installation, screen and keyboard replacement.",
-                    "bi-laptop", "/images/cat-computer.jpg"));
-            RepairCategory catPhone = categoryRepo.save(new RepairCategory(
-                    "Mobile Phone Repair",
-                    "Screen repair, battery replacement, charging port and software recovery.",
-                    "bi-phone", "/images/cat-phone.jpg"));
-            RepairCategory catTv = categoryRepo.save(new RepairCategory(
-                    "Television and Electronics Repair",
-                    "Smart TVs, audio systems, power boards and display troubleshooting.",
-                    "bi-tv", "/images/cat-tv.jpg"));
-            RepairCategory catAppliance = categoryRepo.save(new RepairCategory(
-                    "Refrigerator and Washing Machine Repair",
-                    "Cooling systems, compressors, motors and household appliance servicing.",
-                    "bi-snow", "/images/cat-appliance.jpg"));
-            RepairCategory catElectrical = categoryRepo.save(new RepairCategory(
-                    "Electrical Repair",
-                    "Home wiring, circuit breakers, lighting and socket installations.",
-                    "bi-lightning-charge", "/images/cat-electrical.svg"));
-            RepairCategory catPlumbing = categoryRepo.save(new RepairCategory(
-                    "Plumbing Repair",
-                    "Pipe leaks, water heaters, bathroom fixtures and drainage repair.",
-                    "bi-droplet", "/images/cat-plumbing.jpg"));
-            RepairCategory catVehicle = categoryRepo.save(new RepairCategory(
-                    "Vehicle and Motorcycle Repair",
-                    "Engine diagnostics, brake servicing, electrical and mechanical maintenance.",
-                    "bi-car-front", "/images/cat-vehicle.jpg"));
-            RepairCategory catFurniture = categoryRepo.save(new RepairCategory(
-                    "Furniture Repair",
-                    "Woodwork restoration, hinges, upholstery and structural repairs.",
-                    "bi-hammer", "/images/cat-furniture.svg"));
-            categoryRepo.save(new RepairCategory(
-                    "Other Repair Services",
-                    "General technical maintenance and specialized local repair needs.",
-                    "bi-wrench-adjustable", "/images/cat-other.svg"));
 
             // Admin Account
             User adminUser = new User();
@@ -314,5 +335,14 @@ public class DataInitializer {
             requestRepo.save(pendingReq);
             historyRepo.save(new RepairStatusHistory(pendingReq, null, RepairStatus.PENDING, customerUser, "Submitted"));
         };
+    }
+
+    private RepairCategory ensureCategory(RepairCategoryRepository categoryRepo,
+                                          String name,
+                                          String description,
+                                          String iconClass,
+                                          String imageUrl) {
+        return categoryRepo.findByCategoryNameIgnoreCase(name)
+                .orElseGet(() -> categoryRepo.save(new RepairCategory(name, description, iconClass, imageUrl)));
     }
 }

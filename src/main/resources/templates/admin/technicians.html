@@ -6,7 +6,33 @@
 <div th:replace="~{fragments/layout :: alerts}"></div>
 
 <main class="container py-4">
-    <h3 class="fw-bold mb-3" th:text="#{admin.technicianVerification}">Technician Verification Management</h3>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h3 class="fw-bold mb-0" th:text="#{admin.technicianVerification}">Technician Verification Management</h3>
+        <a th:href="@{/admin/dashboard}" class="btn btn-sm btn-outline-secondary" th:text="#{common.backToDashboard}">Back to Dashboard</a>
+    </div>
+
+    <div class="card ebdp-card p-3 mb-3">
+        <form th:action="@{/admin/technicians}" method="get" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small fw-semibold">Search</label>
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control form-control-sm" placeholder="Name, email, workshop, area...">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Verification Status</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">All Statuses</option>
+                    <option value="PENDING" th:selected="${selectedStatus != null && selectedStatus.name() == 'PENDING'}">Pending</option>
+                    <option value="VERIFIED" th:selected="${selectedStatus != null && selectedStatus.name() == 'VERIFIED'}">Verified</option>
+                    <option value="REJECTED" th:selected="${selectedStatus != null && selectedStatus.name() == 'REJECTED'}">Rejected</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-sm btn-ebdp flex-fill">Filter</button>
+                <a th:href="@{/admin/technicians}" class="btn btn-sm btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+
     <div class="card ebdp-card p-4">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -15,6 +41,7 @@
                         <th th:text="#{profile.fullName}">Name</th>
                         <th th:text="#{profile.workshopName}">Workshop</th>
                         <th th:text="#{profile.serviceArea}">Area</th>
+                        <th>Document</th>
                         <th th:text="#{admin.account}">Account</th>
                         <th th:text="#{admin.verification}">Verification</th>
                         <th th:text="#{common.actions}">Actions</th>
@@ -22,25 +49,43 @@
                 </thead>
                 <tbody>
                     <tr th:each="t : ${technicians}">
-                        <td class="fw-semibold" th:text="${t.user.fullName}">Name</td>
-                        <td th:text="${t.workshopName}">Workshop</td>
-                        <td th:text="${t.serviceArea}">Area</td>
-                        <td><span class="badge bg-secondary" th:text="${#messages.msg('status.' + t.user.accountStatus.name())}">ACTIVE</span></td>
+                        <td>
+                            <a th:href="@{/admin/technicians/{id}(id=${t.id})}" class="fw-semibold text-decoration-none" th:text="${t.user.fullName}">Name</a>
+                            <div class="small text-muted" th:text="${t.user.email}">Email</div>
+                        </td>
+                        <td th:text="${t.workshopName ?: '-'}">Workshop</td>
+                        <td th:text="${t.serviceArea ?: '-'}">Area</td>
+                        <td>
+                            <a th:if="${t.verificationDocumentPath != null}" th:href="@{/admin/technicians/{id}/document(id=${t.id})}" target="_blank" class="btn btn-sm btn-outline-info">View Doc</a>
+                            <span th:if="${t.verificationDocumentPath == null}" class="text-muted small">None</span>
+                        </td>
+                        <td><span class="badge" th:classappend="${t.user.active ? 'bg-success' : 'bg-danger'}" th:text="${#messages.msg('status.' + t.user.accountStatus.name())}">ACTIVE</span></td>
                         <td>
                             <span class="badge"
                                   th:classappend="${t.verificationStatus.name() == 'VERIFIED' ? 'bg-success' : (t.verificationStatus.name() == 'REJECTED' ? 'bg-danger' : 'bg-warning text-dark')}"
                                   th:text="${#messages.msg('status.' + t.verificationStatus.name())}">PENDING</span>
                         </td>
-                        <td class="d-flex gap-1">
-                            <form th:action="@{/admin/technicians/{id}/verify(id=${t.id})}" method="post">
-                                <input type="hidden" name="status" value="VERIFIED">
-                                <button type="submit" class="btn btn-sm btn-success" th:text="#{common.verify}">Verify</button>
-                            </form>
-                            <form th:action="@{/admin/technicians/{id}/verify(id=${t.id})}" method="post">
-                                <input type="hidden" name="status" value="REJECTED">
-                                <button type="submit" class="btn btn-sm btn-outline-danger" th:text="#{common.reject}">Reject</button>
-                            </form>
+                        <td>
+                            <div class="d-flex flex-wrap gap-1">
+                                <a th:href="@{/admin/technicians/{id}(id=${t.id})}" class="btn btn-sm btn-outline-secondary">Details</a>
+                                <form th:action="@{/admin/technicians/{id}/verify(id=${t.id})}" method="post">
+                                    <input type="hidden" name="status" value="VERIFIED">
+                                    <button type="submit" class="btn btn-sm btn-success" th:text="#{common.verify}">Verify</button>
+                                </form>
+                                <form th:action="@{/admin/technicians/{id}/verify(id=${t.id})}" method="post">
+                                    <input type="hidden" name="status" value="REJECTED">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" th:text="#{common.reject}">Reject</button>
+                                </form>
+                                <form th:action="@{/admin/technicians/{id}/toggle-account(id=${t.id})}" method="post">
+                                    <button type="submit" class="btn btn-sm"
+                                            th:classappend="${t.user.active ? 'btn-outline-warning text-dark' : 'btn-outline-success'}"
+                                            th:text="${t.user.active ? #messages.msg('admin.suspend') : #messages.msg('admin.activate')}">Toggle</button>
+                                </form>
+                            </div>
                         </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(technicians)}">
+                        <td colspan="7" class="text-center text-muted py-3">No technicians match your filter.</td>
                     </tr>
                 </tbody>
             </table>

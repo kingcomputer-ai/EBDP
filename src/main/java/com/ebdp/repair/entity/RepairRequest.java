@@ -49,6 +49,9 @@ public class RepairRequest extends BaseEntity {
     @Column(name = "description", nullable = false, length = 1000)
     private String description;
 
+    @Column(name = "problem_image_path", length = 500)
+    private String problemImagePath;
+
     @Column(name = "preferred_datetime", nullable = false)
     private LocalDateTime preferredDatetime;
 
@@ -125,6 +128,14 @@ public class RepairRequest extends BaseEntity {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getProblemImagePath() {
+        return problemImagePath;
+    }
+
+    public void setProblemImagePath(String problemImagePath) {
+        this.problemImagePath = problemImagePath;
     }
 
     public LocalDateTime getPreferredDatetime() {

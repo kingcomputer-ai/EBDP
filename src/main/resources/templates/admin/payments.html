@@ -5,6 +5,7 @@
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3 class="fw-bold mb-0" th:text="#{admin.recordedPayments}">Recorded Repair Payments</h3>
         <div class="badge bg-success fs-6"><span th:text="#{common.totalETB}">Total: ETB</span> <span th:text="${stats['totalPayments']}">0.00</span></div>
@@ -13,16 +14,22 @@
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
-                    <tr><th th:text="#{common.request}">Request</th><th th:text="#{common.amountETB}">Amount (ETB)</th><th th:text="#{common.method}">Method</th><th th:text="#{common.reference}">Reference</th><th th:text="#{common.status}">Status</th><th th:text="#{common.paidAt}">Paid At</th></tr>
+                    <tr><th th:text="#{common.request}">Request</th><th th:text="#{common.amountETB}">Amount (ETB)</th><th th:text="#{common.method}">Method</th><th th:text="#{common.reference}">Reference</th><th th:text="#{common.status}">Status</th><th th:text="#{common.paidAt}">Paid At</th><th th:text="#{common.action}">Action</th></tr>
                 </thead>
                 <tbody>
                     <tr th:each="p : ${payments}">
-                        <td th:text="'#' + ${p.repairRequest.id}">#1</td>
+                        <td><a th:href="@{/admin/requests/{id}(id=${p.repairRequest.id})}" class="text-decoration-none fw-semibold" th:text="'#' + ${p.repairRequest.id}">#1</a></td>
                         <td class="fw-bold" th:text="${p.amount}">800.00</td>
-                        <td th:text="${#messages.msg('payment.method.' + p.paymentMethod)}">Telebirr</td>
+                        <td th:text="${p.paymentMethod == 'Telebirr' ? #messages.msg('payment.telebirr') : (p.paymentMethod == 'Cash' ? #messages.msg('payment.cash') : (p.paymentMethod == 'CBE Birr' ? #messages.msg('payment.cbeBirr') : (p.paymentMethod == 'Bank Transfer' ? #messages.msg('payment.bankTransfer') : p.paymentMethod)))}">Telebirr</td>
                         <td th:text="${p.transactionReference}">TXN</td>
-                        <td><span class="badge bg-success" th:text="${#messages.msg('status.' + p.paymentStatus.name())}">CONFIRMED</span></td>
+                        <td><span class="badge" th:classappend="${p.paymentStatus.name() == 'CONFIRMED' ? 'bg-success' : 'bg-warning text-dark'}" th:text="${#messages.msg('status.' + p.paymentStatus.name())}">CONFIRMED</span></td>
                         <td class="small" th:text="${#temporals.format(p.paidAt, 'yyyy-MM-dd HH:mm')}">Date</td>
+                        <td>
+                            <form th:if="${p.paymentStatus.name() != 'CONFIRMED'}" th:action="@{/admin/payments/{id}/confirm(id=${p.id})}" method="post">
+                                <button type="submit" class="btn btn-sm btn-outline-success">Confirm</button>
+                            </form>
+                            <span th:if="${p.paymentStatus.name() == 'CONFIRMED'}" class="text-muted small">Verified</span>
+                        </td>
                     </tr>
                 </tbody>
             </table>

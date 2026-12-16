@@ -24,6 +24,12 @@
 
                 <p class="mb-3" th:text="${repairRequest.description}">Description</p>
 
+                <div th:if="${repairRequest.problemImagePath != null}" class="mb-3">
+                    <div class="small fw-semibold text-muted mb-1">Customer Problem Photo</div>
+                    <img th:src="@{/technician/requests/{id}/image(id=${repairRequest.id})}" alt="Repair problem photo"
+                         class="img-fluid rounded-3 border" style="max-height: 260px;">
+                </div>
+
                 <div class="row g-2 small mb-3">
                     <div class="col-md-6">
                         <strong th:text="#{common.customer}">Customer:</strong> <span th:text="${repairRequest.customer.user.fullName}">Name</span><br>
@@ -47,8 +53,11 @@
                         <button type="submit" class="btn btn-success" th:text="#{technician.acceptRequest}">Accept Request</button>
                     </form>
                     <form th:if="${repairRequest.status.name() == 'PENDING' && repairRequest.technician != null}"
-                          th:action="@{/technician/requests/{id}/reject(id=${repairRequest.id})}" method="post">
-                        <button type="submit" class="btn btn-outline-danger" th:text="#{technician.rejectRequest}">Reject Request</button>
+                          th:action="@{/technician/requests/{id}/reject(id=${repairRequest.id})}" method="post" class="d-flex gap-1">
+                        <input type="text" name="reason" class="form-control form-control-sm" placeholder="Reason (optional)">
+                        <button type="submit" class="btn btn-outline-danger text-nowrap"
+                                onclick="return confirm('Reject this repair request?')"
+                                th:text="#{technician.rejectRequest}">Reject Request</button>
                     </form>
 
                     <form th:if="${repairRequest.status.name() == 'CUSTOMER_CONFIRMED'}"
@@ -75,7 +84,19 @@
                         </div>
                         <div class="col-md-6">
                             <label for="partsCost" class="form-label fw-semibold" th:text="#{technician.partsCost}">Parts Cost (ETB)</label>
-                            <input type="number" step="0.01" id="partsCost" th:field="*{partsCost}" class="form-control" required>
+                            <input type="number" step="0.01" min="0" id="partsCost" th:field="*{partsCost}" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="travelFee" class="form-label fw-semibold">Travel Fee (ETB)</label>
+                            <input type="number" step="0.01" min="0" id="travelFee" th:field="*{travelFee}" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="otherCharges" class="form-label fw-semibold">Other Charges (ETB)</label>
+                            <input type="number" step="0.01" min="0" id="otherCharges" th:field="*{otherCharges}" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="estimatedCompletionTime" class="form-label fw-semibold">Est. Completion Time</label>
+                            <input type="text" id="estimatedCompletionTime" th:field="*{estimatedCompletionTime}" class="form-control" placeholder="e.g. 2 hours, 1-2 days">
                         </div>
                         <div class="col-12">
                             <div class="p-2 bg-light rounded-3 fw-bold">
@@ -95,11 +116,17 @@
             <div class="card ebdp-card p-4 mb-4" th:unless="${#lists.isEmpty(estimates)}">
                 <h5 class="fw-bold mb-3" th:text="#{technician.submittedEstimates}">Submitted Cost Estimates</h5>
                 <div th:each="est : ${estimates}" class="border rounded-3 p-3 mb-2">
-                    <div class="d-flex justify-content-between">
+                    <div class="d-flex justify-content-between mb-1">
                         <strong>Total: ETB <span th:text="${est.totalCost}">0</span></strong>
                         <span class="badge bg-secondary" th:text="${#messages.msg('estimate.' + est.customerDecision.name())}">PENDING</span>
                     </div>
-                    <p class="small mb-0" th:text="${est.description}"></p>
+                    <p class="small mb-1" th:text="${est.description}"></p>
+                    <div class="small text-muted">
+                        Labor: ETB <span th:text="${est.laborCost}">0</span> | Parts: ETB <span th:text="${est.partsCost}">0</span>
+                        <span th:if="${est.travelFee != null && est.travelFee.doubleValue() > 0}"> | Travel: ETB <span th:text="${est.travelFee}">0</span></span>
+                        <span th:if="${est.otherCharges != null && est.otherCharges.doubleValue() > 0}"> | Other: ETB <span th:text="${est.otherCharges}">0</span></span>
+                        <span th:if="${est.estimatedCompletionTime != null && !est.estimatedCompletionTime.isBlank()}"> | Est.: <span th:text="${est.estimatedCompletionTime}">Time</span></span>
+                    </div>
                 </div>
             </div>
 
@@ -130,7 +157,19 @@
                 <div th:each="appt : ${appointments}" class="border-bottom pb-2 mb-2 small">
                     <div class="fw-semibold" th:text="${#temporals.format(appt.scheduledDatetime, 'yyyy-MM-dd HH:mm')}">Time</div>
                     <div class="text-muted" th:text="${appt.notes}">Notes</div>
-                    <span class="badge bg-info text-dark" th:text="${#messages.msg('appointment.' + appt.appointmentStatus.name())}">SCHEDULED</span>
+                    <div class="d-flex align-items-center justify-content-between gap-1 mt-1">
+                        <span class="badge bg-info text-dark" th:text="${#messages.msg('appointment.' + appt.appointmentStatus.name())}">SCHEDULED</span>
+                        <form th:if="${appt.appointmentStatus.name() != 'COMPLETED' && appt.appointmentStatus.name() != 'CANCELLED'}"
+                              th:action="@{/technician/appointments/{apptId}/status(apptId=${appt.id})}" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="requestId" th:value="${repairRequest.id}">
+                            <select name="status" class="form-select form-select-sm py-0" style="width:auto;">
+                                <option value="CONFIRMED" th:selected="${appt.appointmentStatus.name() == 'CONFIRMED'}">Confirm</option>
+                                <option value="COMPLETED">Complete</option>
+                                <option value="CANCELLED">Cancel</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-primary py-0">Update</button>
+                        </form>
+                    </div>
                 </div>
                 <form th:if="${!repairRequest.status.terminal && repairRequest.technician != null}"
                       th:action="@{/technician/requests/{id}/appointment(id=${repairRequest.id})}" method="post" class="mt-3">

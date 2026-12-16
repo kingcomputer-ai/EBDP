@@ -43,7 +43,7 @@ public class SecurityConfig {
                     "/", "/home", "/about", "/contact", "/technicians", "/technicians/**",
                     "/ads/click/**", "/register", "/login", "/forgot-password", "/reset-password",
                     "/verify-email", "/resend-verification", "/oauth2/**", "/login/oauth2/**",
-                    "/css/**", "/js/**", "/images/**",
+                    "/css/**", "/js/**", "/images/**", "/uploads/media/profile/**",
                     "/api/public/**", "/actuator/health", "/actuator/health/**", "/h2-console/**", "/error"
                 ).permitAll()
                 .requestMatchers("/customer/**").hasRole("CUSTOMER")

@@ -84,6 +84,21 @@ public class PlatformOwnerController {
         return "redirect:/owner/profile";
     }
 
+    @PostMapping("/profile/password")
+    public String changePassword(@AuthenticationPrincipal CustomUserDetails user,
+                                 @RequestParam(required = false) String currentPassword,
+                                 @RequestParam String newPassword,
+                                 @RequestParam String confirmPassword,
+                                 RedirectAttributes redirectAttributes) {
+        try {
+            userService.changePassword(user.getUserId(), currentPassword, newPassword, confirmPassword);
+            redirectAttributes.addFlashAttribute("successMessage", "Password updated successfully.");
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/owner/profile";
+    }
+
     @GetMapping("/dashboard")
     public String dashboard(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
                             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,

@@ -29,7 +29,7 @@ Import the `kingcomputer-ai/EBDP` GitHub repository and set:
 
 Add this environment variable if you want to change the backend URL:
 
-- `VITE_BACKEND_URL=https://ebdp-backend.onrender.com`
+- `VITE_BACKEND_URL=https://ebdp-backend-production.onrender.com`
 
 The frontend currently links to the existing Spring Boot routes for login, registration, technician search, about, and contact. Those pages continue to run on Render and use the existing Render PostgreSQL database. The React landing page itself does not connect directly to PostgreSQL.
 

@@ -13,10 +13,14 @@
     </div>
     <div class="card ebdp-card p-3">
         <div th:if="${#lists.isEmpty(notifications)}" class="text-muted small" th:text="#{common.noNotifications}">No notifications.</div>
-        <div th:each="n : ${notifications}" class="p-3 border-bottom" th:classappend="${!n.read ? 'bg-light' : ''}">
-            <div class="d-flex justify-content-between">
+        <div th:each="n : ${notifications}" class="p-3 border-bottom notification-item" th:classappend="${!n.read ? 'bg-light' : ''}">
+            <div class="d-flex justify-content-between align-items-center">
                 <strong th:text="${n.title}">Title</strong>
-                <small class="text-muted" th:text="${#temporals.format(n.createdAt, 'yyyy-MM-dd HH:mm')}"></small>
+                <div class="d-flex align-items-center gap-2">
+                    <small class="text-muted" th:text="${#temporals.format(n.createdAt, 'yyyy-MM-dd HH:mm')}"></small>
+                    <button th:if="${!n.read}" type="button" class="btn btn-sm btn-outline-primary py-0"
+                            th:attr="onclick='markNotificationRead(' + ${n.id} + ', this)'">Mark Read</button>
+                </div>
             </div>
             <p class="small mb-0" th:text="${n.message}">Message</p>
         </div>

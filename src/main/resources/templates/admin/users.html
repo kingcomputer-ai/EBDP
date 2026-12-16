@@ -6,7 +6,42 @@
 <div th:replace="~{fragments/layout :: alerts}"></div>
 
 <main class="container py-4">
-    <h3 class="fw-bold mb-3" th:text="#{admin.userManagement}">User Account Management</h3>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h3 class="fw-bold mb-0" th:text="#{admin.userManagement}">User Account Management</h3>
+        <a th:href="@{/admin/dashboard}" class="btn btn-sm btn-outline-secondary" th:text="#{common.backToDashboard}">Back to Dashboard</a>
+    </div>
+
+    <div class="card ebdp-card p-3 mb-3">
+        <form th:action="@{/admin/users}" method="get" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Search</label>
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control form-control-sm" placeholder="Name, email, or phone...">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold" th:text="#{admin.role}">Role</label>
+                <select name="role" class="form-select form-select-sm">
+                    <option value="">All Roles</option>
+                    <option value="CUSTOMER" th:selected="${selectedRole != null && selectedRole.name() == 'CUSTOMER'}">Customer</option>
+                    <option value="TECHNICIAN" th:selected="${selectedRole != null && selectedRole.name() == 'TECHNICIAN'}">Technician</option>
+                    <option value="ADMIN" th:selected="${selectedRole != null && selectedRole.name() == 'ADMIN'}">Admin</option>
+                    <option value="PLATFORM_OWNER" th:selected="${selectedRole != null && selectedRole.name() == 'PLATFORM_OWNER'}">Platform Owner</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold" th:text="#{admin.status}">Status</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">All Statuses</option>
+                    <option value="ACTIVE" th:selected="${selectedStatus != null && selectedStatus.name() == 'ACTIVE'}">Active</option>
+                    <option value="SUSPENDED" th:selected="${selectedStatus != null && selectedStatus.name() == 'SUSPENDED'}">Suspended</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-sm btn-ebdp flex-fill">Filter</button>
+                <a th:href="@{/admin/users}" class="btn btn-sm btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+
     <div class="card ebdp-card p-4">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -41,12 +76,23 @@
                                     <button class="btn btn-sm btn-primary" type="submit" th:text="#{profile.save}">Save</button>
                                 </form>
                             </details>
-                            <form th:if="${u.role.roleName.name() != 'ADMIN'}"
-                                  th:action="@{/admin/users/{id}/toggle-status(id=${u.id})}" method="post">
-                                <button type="submit" class="btn btn-sm"
-                                        th:classappend="${u.active ? 'btn-outline-danger' : 'btn-outline-success'}"
-                                        th:text="${u.active ? #messages.msg('admin.suspend') : #messages.msg('admin.activate')}">Toggle</button>
-                            </form>
+                            <div class="d-flex flex-wrap gap-1 align-items-center">
+                                <form th:if="${u.role.roleName.name() != 'ADMIN' && u.role.roleName.name() != 'PLATFORM_OWNER'}"
+                                      th:action="@{/admin/users/{id}/toggle-status(id=${u.id})}" method="post">
+                                    <button type="submit" class="btn btn-sm"
+                                            th:classappend="${u.active ? 'btn-outline-danger' : 'btn-outline-success'}"
+                                            th:text="${u.active ? #messages.msg('admin.suspend') : #messages.msg('admin.activate')}">Toggle</button>
+                                </form>
+                                <form th:if="${u.role.roleName.name() != 'PLATFORM_OWNER' && (currentUserId == null || currentUserId != u.id)}"
+                                      th:action="@{/admin/users/{id}/role(id=${u.id})}" method="post" class="d-flex gap-1">
+                                    <select name="role" class="form-select form-select-sm" style="width:auto;">
+                                        <option value="CUSTOMER" th:selected="${u.role.roleName.name() == 'CUSTOMER'}">CUSTOMER</option>
+                                        <option value="TECHNICIAN" th:selected="${u.role.roleName.name() == 'TECHNICIAN'}">TECHNICIAN</option>
+                                        <option value="ADMIN" th:selected="${u.role.roleName.name() == 'ADMIN'}">ADMIN</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">Set Role</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 </tbody>

@@ -16,6 +16,8 @@ import com.ebdp.repair.security.CustomUserDetails;
 import com.ebdp.repair.service.*;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -43,6 +45,7 @@ public class TechnicianController {
     private final SubscriptionService subscriptionService;
     private final FeaturedListingService featuredListingService;
     private final ProfilePhotoService profilePhotoService;
+    private final VerificationDocumentService documentService;
 
     public TechnicianController(UserService userService,
                                 RepairRequestService requestService,
@@ -53,7 +56,8 @@ public class TechnicianController {
                                 CommissionService commissionService,
                                 SubscriptionService subscriptionService,
                                 FeaturedListingService featuredListingService,
-                                ProfilePhotoService profilePhotoService) {
+                                ProfilePhotoService profilePhotoService,
+                                VerificationDocumentService documentService) {
         this.userService = userService;
         this.requestService = requestService;
         this.categoryService = categoryService;
@@ -64,6 +68,7 @@ public class TechnicianController {
         this.subscriptionService = subscriptionService;
         this.featuredListingService = featuredListingService;
         this.profilePhotoService = profilePhotoService;
+        this.documentService = documentService;
     }
 
     @GetMapping("/dashboard")
@@ -142,9 +147,61 @@ public class TechnicianController {
             model.addAttribute("allCategories", categoryService.getActiveCategories());
             return "technician/profile";
         }
-        userService.updateTechnicianProfile(user.getUserId(), dto);
-        redirectAttributes.addFlashAttribute("successMessage", "Technician profile and specialties updated.");
+        try {
+            userService.updateTechnicianProfile(user.getUserId(), dto);
+            redirectAttributes.addFlashAttribute("successMessage", "Technician profile and specialties updated.");
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
         return "redirect:/technician/profile";
+    }
+
+    @PostMapping("/profile/password")
+    public String changePassword(@AuthenticationPrincipal CustomUserDetails user,
+                                 @RequestParam(required = false) String currentPassword,
+                                 @RequestParam String newPassword,
+                                 @RequestParam String confirmPassword,
+                                 RedirectAttributes redirectAttributes) {
+        try {
+            userService.changePassword(user.getUserId(), currentPassword, newPassword, confirmPassword);
+            redirectAttributes.addFlashAttribute("successMessage", "Password updated successfully.");
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/technician/profile";
+    }
+
+    @PostMapping("/profile/document")
+    public String uploadVerificationDocument(@AuthenticationPrincipal CustomUserDetails user,
+                                             @RequestParam("document") MultipartFile document,
+                                             RedirectAttributes redirectAttributes) {
+        try {
+            documentService.uploadVerificationDocument(user.getUserId(), document);
+            redirectAttributes.addFlashAttribute("successMessage",
+                    "Verification document uploaded for administrator review.");
+        } catch (IllegalArgumentException | IllegalStateException | BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/technician/profile";
+    }
+
+    @GetMapping("/documents/self")
+    public ResponseEntity<byte[]> viewOwnDocument(@AuthenticationPrincipal CustomUserDetails user) {
+        Technician tech = userService.getTechnicianByUserId(user.getUserId());
+        var stored = documentService.loadVerificationDocument(tech.getId());
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(stored.contentType()))
+                .body(stored.bytes());
+    }
+
+    @GetMapping("/requests/{id}/image")
+    public ResponseEntity<byte[]> viewRequestImage(@PathVariable Long id,
+                                                   @AuthenticationPrincipal CustomUserDetails user) {
+        RepairRequest request = requestService.getAuthorizedRequest(id, user.getUserId(), RoleName.TECHNICIAN);
+        var stored = documentService.loadRequestProblemImage(request.getProblemImagePath());
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(stored.contentType()))
+                .body(stored.bytes());
     }
 
     @GetMapping("/requests/{id}")
@@ -254,8 +311,12 @@ public class TechnicianController {
                                     @RequestParam Long requestId,
                                     @AuthenticationPrincipal CustomUserDetails user,
                                     RedirectAttributes redirectAttributes) {
-        requestService.updateAppointmentStatus(apptId, user.getUserId(), status);
-        redirectAttributes.addFlashAttribute("successMessage", "Appointment status updated.");
+        try {
+            requestService.updateAppointmentStatus(apptId, user.getUserId(), status);
+            redirectAttributes.addFlashAttribute("successMessage", "Appointment status updated.");
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
         return "redirect:/technician/requests/" + requestId;
     }
 

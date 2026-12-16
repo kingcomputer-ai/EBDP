@@ -15,6 +15,8 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
     Optional<Technician> findByUserEmailIgnoreCase(String email);
 
     long countByVerificationStatus(VerificationStatus verificationStatus);
+    long countByVerificationStatusAndAvailableTrueAndUserAccountStatus(
+            VerificationStatus verificationStatus, AccountStatus accountStatus);
 
     /**
      * Finds only verified and active technicians, optionally filtered by category and keyword.
@@ -24,6 +26,7 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
             SELECT DISTINCT t FROM Technician t
             JOIN t.user u
             LEFT JOIN t.specialties ts
+            LEFT JOIN ts.category c
             WHERE t.verificationStatus = :verified
               AND t.available = true
               AND u.accountStatus = :active
@@ -31,8 +34,10 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
               AND (:keyword IS NULL OR :keyword = ''
                    OR LOWER(u.fullName) LIKE LOWER(CONCAT('%', :keyword, '%'))
                    OR LOWER(COALESCE(t.workshopName, '')) LIKE LOWER(CONCAT('%', :keyword, '%'))
+                   OR LOWER(COALESCE(t.workshopAddress, '')) LIKE LOWER(CONCAT('%', :keyword, '%'))
                    OR LOWER(COALESCE(t.serviceArea, '')) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                   OR LOWER(COALESCE(t.bio, '')) LIKE LOWER(CONCAT('%', :keyword, '%')))
+                   OR LOWER(COALESCE(t.bio, '')) LIKE LOWER(CONCAT('%', :keyword, '%'))
+                   OR LOWER(COALESCE(c.categoryName, '')) LIKE LOWER(CONCAT('%', :keyword, '%')))
             """)
     List<Technician> searchPublicTechnicians(
             @Param("verified") VerificationStatus verified,

@@ -7,4 +7,5 @@ import java.util.List;
 public interface TechnicianServiceRepository extends JpaRepository<TechnicianService, Long> {
     List<TechnicianService> findByTechnicianId(Long technicianId);
     void deleteByTechnicianId(Long technicianId);
+    long countByCategoryId(Long categoryId);
 }

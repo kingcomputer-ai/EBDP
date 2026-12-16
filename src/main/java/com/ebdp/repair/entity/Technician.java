@@ -49,6 +49,9 @@ public class Technician {
     @Column(name = "available", nullable = false)
     private boolean available = true;
 
+    @Column(name = "verification_document_path", length = 500)
+    private String verificationDocumentPath;
+
     @OneToMany(mappedBy = "technician", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<TechnicianService> specialties = new ArrayList<>();
 
@@ -144,6 +147,14 @@ public class Technician {
 
     public void setAvailable(boolean available) {
         this.available = available;
+    }
+
+    public String getVerificationDocumentPath() {
+        return verificationDocumentPath;
+    }
+
+    public void setVerificationDocumentPath(String verificationDocumentPath) {
+        this.verificationDocumentPath = verificationDocumentPath;
     }
 
     public List<TechnicianService> getSpecialties() {

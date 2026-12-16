@@ -83,6 +83,39 @@
                         <button type="submit" class="btn btn-ebdp" th:text="#{profile.saveProfile}">Save Profile</button>
                     </div>
                 </form>
+
+                <hr class="my-4">
+                <h5 class="fw-bold mb-2">Verification Document (Trade License / ID / Certificate)</h5>
+                <p class="small text-muted mb-2">Upload a PDF, PNG, or JPEG (max 3 MB) for administrator verification review.</p>
+                <div th:if="${technician.verificationDocumentPath != null}" class="mb-2">
+                    <a th:href="@{/technician/documents/self}" target="_blank" class="btn btn-sm btn-outline-info">
+                        <i class="bi bi-file-earmark-check me-1"></i>View Submitted Document
+                    </a>
+                </div>
+                <form th:action="@{/technician/profile/document}" method="post" enctype="multipart/form-data" class="d-flex align-items-center gap-2 mb-4">
+                    <input type="file" name="document" accept="application/pdf,image/png,image/jpeg" class="form-control" required>
+                    <button type="submit" class="btn btn-outline-primary text-nowrap">Upload Document</button>
+                </form>
+
+                <hr class="my-4">
+                <h5 class="fw-bold mb-3">Change Password</h5>
+                <form th:action="@{/technician/profile/password}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Current Password (leave blank if Google-only)</label>
+                        <input type="password" name="currentPassword" class="form-control">
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">New Password</label>
+                            <input type="password" name="newPassword" minlength="6" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Confirm New Password</label>
+                            <input type="password" name="confirmPassword" minlength="6" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary">Update Password</button>
+                </form>
             </div>
         </div>
     </div>
