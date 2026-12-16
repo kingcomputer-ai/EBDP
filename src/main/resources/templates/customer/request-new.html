@@ -9,15 +9,15 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <div class="card ebdp-card p-4">
-                <h3 class="fw-bold mb-1">Submit a Repair Request</h3>
-                <p class="text-muted small mb-4">Choose a category, service mode, and preferred appointment time.</p>
+                <h3 class="fw-bold mb-1" th:text="#{customer.newRequestTitle}">Submit a Repair Request</h3>
+                <p class="text-muted small mb-4" th:text="#{customer.newRequestIntro}">Choose a category, service mode, and preferred appointment time.</p>
 
                 <form th:action="@{/customer/requests/new}" th:object="${requestDto}" method="post">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Repair Category</label>
+                            <label class="form-label fw-semibold" th:text="#{common.repairCategory}">Repair Category</label>
                             <select id="categoryId" th:field="*{categoryId}" class="form-select" required>
-                                <option value="">-- Select Category --</option>
+                                <option value="" th:text="#{common.selectCategory}">-- Select Category --</option>
                                 <option th:each="cat : ${categories}"
                                         th:value="${cat.id}"
                                         th:text="${cat.categoryName}"
@@ -26,9 +26,9 @@
                             <div class="text-danger small" th:errors="*{categoryId}"></div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Preferred Technician (Optional for Home Service)</label>
+                            <label class="form-label fw-semibold" th:text="#{customer.preferredTechnician}">Preferred Technician (Optional for Home Service)</label>
                             <select id="technicianId" th:field="*{technicianId}" class="form-select">
-                                <option value="">Any Verified Technician</option>
+                                <option value="" th:text="#{customer.anyVerifiedTechnician}">Any Verified Technician</option>
                                 <option th:each="tech : ${technicians}"
                                         th:value="${tech.id}"
                                         th:text="${tech.user.fullName + ' (' + (tech.workshopName ?: 'Mobile') + ')'}"></option>
@@ -50,34 +50,34 @@
 
                     <!-- Service Mode Selection -->
                     <div class="mt-4">
-                        <label class="form-label fw-semibold d-block">Service Delivery Mode</label>
+                        <label class="form-label fw-semibold d-block" th:text="#{common.serviceMode}">Service Delivery Mode</label>
                         <div class="btn-group w-100" role="group">
                             <input type="radio" class="btn-check" name="serviceMode" id="modeHome"
                                    value="HOME_SERVICE" th:checked="${requestDto.serviceMode == null || requestDto.serviceMode.name() == 'HOME_SERVICE'}">
                             <label class="btn btn-outline-primary" for="modeHome">
-                                <i class="bi bi-house-door me-1"></i>Home Service (Technician Visits You)
+                                <i class="bi bi-house-door me-1"></i><span th:text="#{customer.homeService}">Home Service (Technician Visits You)</span>
                             </label>
 
                             <input type="radio" class="btn-check" name="serviceMode" id="modeWorkshop"
                                    value="WORKSHOP_SERVICE" th:checked="${requestDto.serviceMode != null && requestDto.serviceMode.name() == 'WORKSHOP_SERVICE'}">
                             <label class="btn btn-outline-primary" for="modeWorkshop">
-                                <i class="bi bi-shop me-1"></i>Workshop Service (You Visit Workshop)
+                                <i class="bi bi-shop me-1"></i><span th:text="#{customer.workshopService}">Workshop Service (You Visit Workshop)</span>
                             </label>
                         </div>
                     </div>
 
                     <!-- Dynamic Home Location Field -->
                     <div id="homeLocationGroup" class="mt-3">
-                        <label for="serviceLocation" class="form-label fw-semibold">Your Service Location (Kebele / Landmark)</label>
+                        <label for="serviceLocation" class="form-label fw-semibold" th:text="#{common.serviceLocation}">Your Service Location (Kebele / Landmark)</label>
                         <input type="text" id="serviceLocation" th:field="*{serviceLocation}" class="form-control"
-                               placeholder="e.g. Kebele 05, House 112, near Debre Berhan University">
+                               th:placeholder="#{customer.locationPlaceholder}" placeholder="e.g. Kebele 05, House 112, near Debre Berhan University">
                     </div>
 
                     <!-- Dynamic Workshop Selection Field -->
                     <div id="workshopSelectGroup" class="mt-3 d-none">
-                        <label for="selectedWorkshopTechnicianId" class="form-label fw-semibold">Select Technician Workshop</label>
+                        <label for="selectedWorkshopTechnicianId" class="form-label fw-semibold" th:text="#{customer.selectWorkshop}">Select Technician Workshop</label>
                         <select id="selectedWorkshopTechnicianId" th:field="*{selectedWorkshopTechnicianId}" class="form-select">
-                            <option value="">-- Select Registered Workshop --</option>
+                            <option value="" th:text="#{customer.selectRegisteredWorkshop}">-- Select Registered Workshop --</option>
                             <option th:each="tech : ${technicians}"
                                     th:if="${tech.hasValidWorkshop()}"
                                     th:value="${tech.id}"
@@ -86,21 +86,21 @@
                     </div>
 
                     <div class="mt-3">
-                        <label class="form-label fw-semibold">Preferred Date &amp; Time</label>
+                        <label class="form-label fw-semibold" th:text="#{common.preferredDateTime}">Preferred Date &amp; Time</label>
                         <input type="datetime-local" th:field="*{preferredDatetime}" class="form-control" required>
                         <div class="text-danger small" th:errors="*{preferredDatetime}"></div>
                     </div>
 
                     <div class="mt-3">
-                        <label class="form-label fw-semibold">Problem Description</label>
+                        <label class="form-label fw-semibold" th:text="#{common.problemDescription}">Problem Description</label>
                         <textarea th:field="*{description}" class="form-control" rows="4"
-                                  placeholder="Describe the issue clearly (at least 10 characters)..." required></textarea>
+                                  th:placeholder="#{customer.problemPlaceholder}" placeholder="Describe the issue clearly (at least 10 characters)..." required></textarea>
                         <div class="text-danger small" th:errors="*{description}"></div>
                     </div>
 
                     <div class="d-flex justify-content-end gap-2 mt-4">
-                        <a th:href="@{/customer/dashboard}" class="btn btn-outline-secondary">Cancel</a>
-                        <button type="submit" class="btn btn-ebdp px-4">Submit Request</button>
+                        <a th:href="@{/customer/dashboard}" class="btn btn-outline-secondary" th:text="#{common.cancel}">Cancel</a>
+                        <button type="submit" class="btn btn-ebdp px-4" th:text="#{customer.submitRequest}">Submit Request</button>
                     </div>
                 </form>
             </div>
