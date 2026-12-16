@@ -20,7 +20,7 @@
                         <small class="text-muted" th:text="${repairRequest.category.categoryName}">Category</small>
                     </div>
                     <span class="badge fs-6" th:classappend="${repairRequest.status.badgeClass}"
-                          th:text="${repairRequest.status.displayName}">Status</span>
+                          th:text="${#messages.msg('status.' + repairRequest.status.name())}">Status</span>
                 </div>
 
                 <p class="mb-3" th:text="${repairRequest.description}">Description</p>
@@ -45,7 +45,7 @@
 
                 <div class="row g-3 small">
                     <div class="col-md-6">
-                        <strong th:text="#{common.serviceModeLabel}">Service Mode:</strong> <span th:text="${repairRequest.serviceMode.displayName}">Mode</span><br>
+                        <strong th:text="#{common.serviceModeLabel}">Service Mode:</strong> <span th:text="${#messages.msg('serviceMode.' + repairRequest.serviceMode.name())}">Mode</span><br>
                         <span th:if="${repairRequest.serviceLocation != null}">
                             <strong th:text="#{common.locationLabel}">Location:</strong> <span th:text="${repairRequest.serviceLocation}">Loc</span>
                         </span>
@@ -55,7 +55,7 @@
                     </div>
                     <div class="col-md-6">
                         <strong th:text="#{common.technicianLabel}">Technician:</strong>
-                        <span th:text="${repairRequest.technician != null ? repairRequest.technician.user.fullName : 'Waiting for assignment'}">Tech</span><br>
+                        <span th:text="${repairRequest.technician != null ? repairRequest.technician.user.fullName : #messages.msg('common.waitingAssignment')}">Tech</span><br>
                         <strong th:text="#{common.preferredTimeLabel}">Preferred Time:</strong>
                         <span th:text="${#temporals.format(repairRequest.preferredDatetime, 'yyyy-MM-dd HH:mm')}">Time</span>
                     </div>
@@ -82,7 +82,7 @@
                 <div th:each="est : ${estimates}" class="border rounded-3 p-3 mb-2">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <strong class="fs-5 text-info"><span th:text="#{common.totalETB}">Total: ETB</span> <span th:text="${est.totalCost}">0.00</span></strong>
-                        <span class="badge bg-secondary" th:text="${est.customerDecision}">PENDING</span>
+                        <span class="badge bg-secondary" th:text="${#messages.msg('estimate.' + est.customerDecision.name())}">PENDING</span>
                     </div>
                     <p class="small mb-2" th:text="${est.description}">Details</p>
                     <div class="small text-muted mb-2">
@@ -155,7 +155,7 @@
             <div class="card ebdp-card p-4 mb-4">
                 <h5 class="fw-bold mb-3" th:text="#{request.statusHistory}">Status History</h5>
                 <div th:each="h : ${historyList}" class="timeline-item">
-                    <div class="fw-semibold small" th:text="${h.toStatus.displayName}">Status</div>
+                    <div class="fw-semibold small" th:text="${#messages.msg('status.' + h.toStatus.name())}">Status</div>
                     <div class="text-muted small" th:text="${h.note}">Note</div>
                     <small class="text-muted" th:text="${#temporals.format(h.changedAt, 'yyyy-MM-dd HH:mm')}"></small>
                 </div>
@@ -166,7 +166,7 @@
                 <h5 class="fw-bold mb-3" th:text="#{request.paymentRecords}">Payment Records</h5>
                 <div th:each="p : ${payments}" class="border-bottom pb-2 mb-2 small">
                     <strong>ETB <span th:text="${p.amount}">0</span></strong> <span th:text="#{common.via}">via</span> <span th:text="${p.paymentMethod}">Method</span>
-                    <span class="badge bg-success ms-1" th:text="${p.paymentStatus}">RECORDED</span>
+                    <span class="badge bg-success ms-1" th:text="${#messages.msg('status.' + p.paymentStatus.name())}">RECORDED</span>
                 </div>
                 <form th:action="@{/customer/requests/{id}/payment(id=${repairRequest.id})}"
                       th:object="${paymentDto}" method="post" class="mt-3">
