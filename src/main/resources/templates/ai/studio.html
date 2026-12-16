@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: headDashboard('AI Image Studio')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card ebdp-card p-4">
+                <h3 class="fw-bold mb-2" th:text="#{ai.title}">AI Image Studio</h3>
+                <p class="text-muted mb-4" th:text="#{ai.description}">Create a still image or a short animated GIF from a text description.</p>
+                <form th:action="@{/ai-studio/generate}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="prompt" th:text="#{ai.prompt}">Describe your image</label>
+                        <textarea id="prompt" name="prompt" class="form-control" rows="4" maxlength="1200" required></textarea>
+                        <small class="text-muted">Maximum 1,200 characters.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="format" th:text="#{ai.format}">Output</label>
+                        <select id="format" name="format" class="form-select">
+                            <option value="png" th:text="#{ai.still}">Still image (PNG)</option>
+                            <option value="gif" th:text="#{ai.animation}">Animated GIF</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-ebdp" type="submit" th:text="#{ai.generate}">Generate</button>
+                </form>
+                <div th:if="${generatedMediaPath != null}" class="mt-4">
+                    <h5 class="fw-semibold" th:text="#{ai.result}">Generated result</h5>
+                    <img th:src="${generatedMediaPath}" alt="AI generated result" class="img-fluid rounded">
+                    <a class="btn btn-outline-primary mt-3" th:href="${generatedMediaPath}" download th:text="#{ai.download}">Download</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body></html>
