@@ -9,10 +9,10 @@ public class ComplaintDto {
 
     private Long repairRequestId;
 
-    @NotBlank(message = "Subject is required")
+    @NotBlank(message = "{validation.complaint.subject}")
     private String subject;
 
-    @NotBlank(message = "Description is required")
+    @NotBlank(message = "{validation.complaint.description}")
     private String description;
 
     public Long getRepairRequestId() { return repairRequestId; }
