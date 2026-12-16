@@ -22,6 +22,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import org.w3c.dom.NodeList;
 
 @Service
 public class OpenAiImageService {
@@ -174,9 +175,8 @@ public class OpenAiImageService {
     }
 
     private IIOMetadataNode getNode(IIOMetadataNode root, String name) {
-        for (int i = 0; i < root.getLength(); i++) {
-            if (name.equals(root.item(i).getNodeName())) return (IIOMetadataNode) root.item(i);
-        }
+        NodeList nodes = root.getElementsByTagName(name);
+        if (nodes.getLength() > 0) return (IIOMetadataNode) nodes.item(0);
         IIOMetadataNode node = new IIOMetadataNode(name);
         root.appendChild(node);
         return node;
