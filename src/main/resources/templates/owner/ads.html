@@ -81,7 +81,7 @@
                     <div class="small text-muted mb-2">
                         <span th:text="#{owner.impressions}">Impressions:</span> <strong th:text="${impressions[ad.id]}">0</strong> |
                         <span th:text="#{owner.clicks}">Clicks:</span> <strong th:text="${clicks[ad.id]}">0</strong> |
-                        <span th:text="#{common.payment}">Payment:</span> <strong th:text="${ad.paymentStatus}">PENDING</strong>
+                        <span th:text="#{common.payment}">Payment:</span> <strong th:text="${#messages.msg('status.' + ad.paymentStatus.name())}">PENDING</strong>
                     </div>
                     <div class="d-flex flex-wrap gap-2">
                         <form th:action="@{/owner/ads/{id}/toggle(id=${ad.id})}" method="post">
