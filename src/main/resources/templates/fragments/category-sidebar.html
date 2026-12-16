@@ -8,7 +8,7 @@
         <div class="category-sidebar-header">
             <div class="d-flex align-items-center gap-2 fw-bold">
                 <i class="bi bi-grid-fill"></i>
-                <span>All Repair Categories</span>
+                <span th:text="#{public.allRepairCategories}">All Repair Categories</span>
             </div>
             <button type="button" id="closeCategorySidebarBtn" class="btn btn-sm text-white p-1" aria-label="Close">
                 <i class="bi bi-x-lg"></i>
@@ -18,7 +18,7 @@
         <div class="category-sidebar-body">
             <!-- Group 1: Electronics & Technology -->
             <div class="category-group-header" data-group-target="groupElectronics">
-                <span><i class="bi bi-cpu me-2 text-warning"></i>Electronics &amp; Technology</span>
+                <span><i class="bi bi-cpu me-2 text-warning"></i><span th:text="#{category.electronics}">Electronics &amp; Technology</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupElectronics" class="category-group-list">
@@ -35,7 +35,7 @@
 
             <!-- Group 2: Home Appliances -->
             <div class="category-group-header" data-group-target="groupAppliances">
-                <span><i class="bi bi-house-gear me-2 text-warning"></i>Home Appliances</span>
+                <span><i class="bi bi-house-gear me-2 text-warning"></i><span th:text="#{category.appliances}">Home Appliances</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupAppliances" class="category-group-list">
@@ -52,7 +52,7 @@
 
             <!-- Group 3: Home & Building Services -->
             <div class="category-group-header" data-group-target="groupHomeBuilding">
-                <span><i class="bi bi-building-gear me-2 text-warning"></i>Home &amp; Building</span>
+                <span><i class="bi bi-building-gear me-2 text-warning"></i><span th:text="#{category.homeBuilding}">Home &amp; Building</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupHomeBuilding" class="category-group-list">
@@ -69,7 +69,7 @@
 
             <!-- Group 4: Vehicle Services -->
             <div class="category-group-header" data-group-target="groupVehicle">
-                <span><i class="bi bi-car-front me-2 text-warning"></i>Vehicle Services</span>
+                <span><i class="bi bi-car-front me-2 text-warning"></i><span th:text="#{category.vehicle}">Vehicle Services</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupVehicle" class="category-group-list">
@@ -86,7 +86,7 @@
 
             <!-- Group 5: Other Services -->
             <div class="category-group-header" data-group-target="groupOther">
-                <span><i class="bi bi-tools me-2 text-warning"></i>Other Services</span>
+                <span><i class="bi bi-tools me-2 text-warning"></i><span th:text="#{category.other}">Other Services</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupOther" class="category-group-list">
