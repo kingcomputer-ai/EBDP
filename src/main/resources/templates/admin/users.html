@@ -45,7 +45,7 @@
                                   th:action="@{/admin/users/{id}/toggle-status(id=${u.id})}" method="post">
                                 <button type="submit" class="btn btn-sm"
                                         th:classappend="${u.active ? 'btn-outline-danger' : 'btn-outline-success'}"
-                                        th:text="${u.active ? 'Suspend' : 'Activate'}">Toggle</button>
+                                        th:text="${u.active ? #messages.msg('admin.suspend') : #messages.msg('admin.activate')}">Toggle</button>
                             </form>
                         </td>
                     </tr>
