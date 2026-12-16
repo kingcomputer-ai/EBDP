@@ -8,8 +8,8 @@
 <main class="container py-4">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Platform Owner Revenue Dashboard</h2>
-            <p class="text-muted small mb-0">Live database-backed revenue across all 4 monetization streams.</p>
+            <h2 class="fw-bold mb-1" th:text="#{owner.dashboardTitle}">Platform Owner Revenue Dashboard</h2>
+            <p class="text-muted small mb-0" th:text="#{owner.dashboardIntro}">Live database-backed revenue across all 4 monetization streams.</p>
         </div>
         <div class="d-flex gap-2">
             <a th:href="@{/owner/ads}" class="btn btn-ebdp btn-sm">
@@ -23,18 +23,18 @@
     <div class="card ebdp-card p-3 mb-4">
         <form th:action="@{/owner/dashboard}" method="get" class="row g-2 align-items-end">
             <div class="col-md-4">
-                <label class="form-label small fw-semibold">From Date</label>
+                <label class="form-label small fw-semibold" th:text="#{common.fromDate}">From Date</label>
                 <input type="date" name="startDate" th:value="${startDate}" class="form-control form-control-sm">
             </div>
             <div class="col-md-4">
-                <label class="form-label small fw-semibold">To Date</label>
+                <label class="form-label small fw-semibold" th:text="#{common.toDate}">To Date</label>
                 <input type="date" name="endDate" th:value="${endDate}" class="form-control form-control-sm">
             </div>
             <div class="col-md-2 d-grid">
-                <button type="submit" class="btn btn-sm btn-ebdp">Filter Report</button>
+                <button type="submit" class="btn btn-sm btn-ebdp" th:text="#{owner.filterReport}">Filter Report</button>
             </div>
             <div class="col-md-2 d-grid">
-                <a th:href="@{/owner/dashboard}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                <a th:href="@{/owner/dashboard}" class="btn btn-sm btn-outline-secondary" th:text="#{common.reset}">Reset</a>
             </div>
         </form>
     </div>
@@ -43,31 +43,31 @@
     <div class="row g-3 mb-4">
         <div class="col-md-4 col-lg-3">
             <div class="card ebdp-card stat-card navy p-3">
-                <small class="text-muted">Total Platform Revenue</small>
+                <small class="text-muted" th:text="#{owner.totalRevenue}">Total Platform Revenue</small>
                 <h4 class="fw-bold mb-0">ETB <span th:text="${totalPlatformRevenue}">0.00</span></h4>
             </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
             <div class="card ebdp-card stat-card p-3">
-                <small class="text-muted">Commissions</small>
+                <small class="text-muted" th:text="#{owner.commissions}">Commissions</small>
                 <h5 class="fw-bold mb-0">ETB <span th:text="${totalCommissionRevenue}">0.00</span></h5>
             </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
             <div class="card ebdp-card stat-card gold p-3">
-                <small class="text-muted">Subscriptions</small>
+                <small class="text-muted" th:text="#{owner.subscriptions}">Subscriptions</small>
                 <h5 class="fw-bold mb-0">ETB <span th:text="${subscriptionRevenue}">0.00</span></h5>
             </div>
         </div>
         <div class="col-6 col-md-6 col-lg-2">
             <div class="card ebdp-card stat-card p-3">
-                <small class="text-muted">Featured</small>
+                <small class="text-muted" th:text="#{owner.featured}">Featured</small>
                 <h5 class="fw-bold mb-0">ETB <span th:text="${featuredRevenue}">0.00</span></h5>
             </div>
         </div>
         <div class="col-6 col-md-6 col-lg-3">
             <div class="card ebdp-card stat-card gold p-3">
-                <small class="text-muted">Advertising</small>
+                <small class="text-muted" th:text="#{owner.advertising}">Advertising</small>
                 <h5 class="fw-bold mb-0">ETB <span th:text="${adRevenue}">0.00</span></h5>
             </div>
         </div>
@@ -77,25 +77,25 @@
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-3">
             <div class="card ebdp-card p-3 text-center">
-                <small class="text-muted">Completed Repairs</small>
+                <small class="text-muted" th:text="#{owner.completedRepairs}">Completed Repairs</small>
                 <h4 class="fw-bold mb-0" th:text="${completedRepairsCount}">0</h4>
             </div>
         </div>
         <div class="col-6 col-md-3">
             <div class="card ebdp-card p-3 text-center">
-                <small class="text-muted">Active Subscriptions</small>
+                <small class="text-muted" th:text="#{owner.activeSubscriptions}">Active Subscriptions</small>
                 <h4 class="fw-bold mb-0" th:text="${activeSubscriptionsCount}">0</h4>
             </div>
         </div>
         <div class="col-6 col-md-3">
             <div class="card ebdp-card p-3 text-center">
-                <small class="text-muted">Active Featured</small>
+                <small class="text-muted" th:text="#{owner.activeFeatured}">Active Featured</small>
                 <h4 class="fw-bold mb-0" th:text="${activeFeaturedCount}">0</h4>
             </div>
         </div>
         <div class="col-6 col-md-3">
             <div class="card ebdp-card p-3 text-center">
-                <small class="text-muted">Active Ads</small>
+                <small class="text-muted" th:text="#{owner.activeAds}">Active Ads</small>
                 <h4 class="fw-bold mb-0" th:text="${activeAdsCount}">0</h4>
             </div>
         </div>
@@ -105,10 +105,10 @@
         <!-- Commission Policy -->
         <div class="col-lg-5">
             <div class="card ebdp-card p-4 h-100">
-                <h5 class="fw-bold mb-3">Commission Policy Settings</h5>
+                <h5 class="fw-bold mb-3" th:text="#{owner.commissionPolicy}">Commission Policy Settings</h5>
                 <form th:action="@{/owner/commission-settings}" method="post">
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Commission Percentage (%)</label>
+                        <label class="form-label fw-semibold" th:text="#{owner.commissionPercentage}">Commission Percentage (%)</label>
                         <input type="number" step="0.01" min="0" max="50" name="commissionPercent"
                                th:value="${commissionSettings.commissionPercent}" class="form-control" required>
                     </div>
@@ -119,7 +119,7 @@
                             Include Travel Fee &amp; Other Charges in Commission Basis
                         </label>
                     </div>
-                    <button type="submit" class="btn btn-ebdp w-100">Save Commission Policy</button>
+                    <button type="submit" class="btn btn-ebdp w-100" th:text="#{owner.saveCommissionPolicy}">Save Commission Policy</button>
                 </form>
             </div>
         </div>
@@ -127,7 +127,7 @@
         <!-- Subscription Plan Configuration -->
         <div class="col-lg-7">
             <div class="card ebdp-card p-4 h-100">
-                <h5 class="fw-bold mb-3">Configure Subscription Plans</h5>
+                <h5 class="fw-bold mb-3" th:text="#{owner.configurePlans}">Configure Subscription Plans</h5>
                 <div th:each="plan : ${subscriptionPlans}" class="border rounded-3 p-2 mb-2">
                     <form th:action="@{/owner/plans/{id}/update(id=${plan.id})}" method="post" class="row g-2 align-items-center">
                         <div class="col-md-2 fw-bold small" th:text="${plan.tier}">TIER</div>
@@ -144,7 +144,7 @@
                                    class="form-control form-control-sm" required>
                         </div>
                         <div class="col-md-2 d-grid">
-                            <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                            <button type="submit" class="btn btn-sm btn-outline-primary" th:text="#{common.save}">Save</button>
                         </div>
                     </form>
                 </div>
@@ -154,12 +154,12 @@
 
     <!-- Payment Transactions -->
     <div class="card ebdp-card p-4 mb-4">
-        <h5 class="fw-bold mb-3">Verified &amp; Pending Payment Transactions</h5>
-        <div th:if="${#lists.isEmpty(paymentTransactions)}" class="text-muted small">No monetization payment transactions yet.</div>
+        <h5 class="fw-bold mb-3" th:text="#{owner.paymentTransactions}">Verified &amp; Pending Payment Transactions</h5>
+        <div th:if="${#lists.isEmpty(paymentTransactions)}" class="text-muted small" th:text="#{owner.noPaymentTransactions}">No monetization payment transactions yet.</div>
         <div class="table-responsive" th:unless="${#lists.isEmpty(paymentTransactions)}">
             <table class="table table-sm table-hover align-middle mb-0">
                 <thead class="table-light">
-                    <tr><th>Ref</th><th>User</th><th>Purpose</th><th>Amount</th><th>Gateway</th><th>Status</th><th>Date</th></tr>
+                    <tr><th th:text="#{common.reference}">Ref</th><th th:text="#{common.user}">User</th><th th:text="#{common.purpose}">Purpose</th><th th:text="#{common.amount}">Amount</th><th th:text="#{common.gateway}">Gateway</th><th th:text="#{common.status}">Status</th><th th:text="#{common.date}">Date</th></tr>
                 </thead>
                 <tbody>
                     <tr th:each="pt : ${paymentTransactions}">
@@ -184,12 +184,12 @@
     <div class="row g-4">
         <div class="col-lg-7">
             <div class="card ebdp-card p-4 h-100">
-                <h5 class="fw-bold mb-3">Commission Transactions</h5>
-                <div th:if="${#lists.isEmpty(commissionTransactions)}" class="text-muted small">No completed repair commissions recorded yet.</div>
+                <h5 class="fw-bold mb-3" th:text="#{owner.commissionTransactions}">Commission Transactions</h5>
+                <div th:if="${#lists.isEmpty(commissionTransactions)}" class="text-muted small" th:text="#{owner.noCommissions}">No completed repair commissions recorded yet.</div>
                 <div class="table-responsive" th:unless="${#lists.isEmpty(commissionTransactions)}">
                     <table class="table table-sm align-middle mb-0">
                         <thead class="table-light">
-                            <tr><th>Req</th><th>Technician</th><th>Basis</th><th>Commission</th><th>Tech Net</th></tr>
+                            <tr><th th:text="#{common.request}">Req</th><th th:text="#{common.technician}">Technician</th><th th:text="#{owner.basis}">Basis</th><th th:text="#{owner.commission}">Commission</th><th th:text="#{owner.technicianNet}">Tech Net</th></tr>
                         </thead>
                         <tbody>
                             <tr th:each="tx : ${commissionTransactions}">
@@ -206,11 +206,11 @@
         </div>
         <div class="col-lg-5">
             <div class="card ebdp-card p-4 h-100">
-                <h5 class="fw-bold mb-3">Financial Audit Log</h5>
-                <div th:if="${#lists.isEmpty(auditLogs)}" class="text-muted small">No audit entries yet.</div>
+                <h5 class="fw-bold mb-3" th:text="#{owner.auditLog}">Financial Audit Log</h5>
+                <div th:if="${#lists.isEmpty(auditLogs)}" class="text-muted small" th:text="#{owner.noAuditEntries}">No audit entries yet.</div>
                 <div class="table-responsive" style="max-height: 260px;" th:unless="${#lists.isEmpty(auditLogs)}">
                     <table class="table table-sm align-middle mb-0">
-                        <thead class="table-light"><tr><th>Action</th><th>Details</th></tr></thead>
+                        <thead class="table-light"><tr><th th:text="#{common.action}">Action</th><th th:text="#{common.details}">Details</th></tr></thead>
                         <tbody>
                             <tr th:each="log : ${auditLogs}">
                                 <td><span class="badge bg-secondary" th:text="${log.action}">ACTION</span></td>
