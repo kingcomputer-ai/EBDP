@@ -226,13 +226,15 @@ function initHomeCategoryFilter() {
     const cards = document.querySelectorAll(".home-category-item");
     if (!input || !cards.length) return;
 
-    input.addEventListener("input", () => {
+    const applyFilter = () => {
         const q = input.value.trim().toLowerCase();
         cards.forEach(card => {
             const text = card.getAttribute("data-category-text") || "";
             card.classList.toggle("d-none", q !== "" && !text.toLowerCase().includes(q));
         });
-    });
+    };
+    input.addEventListener("input", applyFilter);
+    input.addEventListener("search", applyFilter);
 }
 
 /**

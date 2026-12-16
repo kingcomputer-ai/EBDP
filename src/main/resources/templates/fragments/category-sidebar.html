@@ -4,13 +4,13 @@
 <div th:fragment="categorySidebar">
     <div id="categorySidebarBackdrop" class="category-sidebar-backdrop"></div>
 
-    <aside id="categorySidebarDrawer" class="category-sidebar-drawer" aria-hidden="true">
+    <aside id="categorySidebarDrawer" class="category-sidebar-drawer" aria-hidden="true" aria-label="Repair categories">
         <div class="category-sidebar-header">
-            <div class="d-flex align-items-center gap-2 fw-bold">
-                <i class="bi bi-grid-fill"></i>
+            <div class="d-flex align-items-center gap-2 fw-semibold">
+                <i class="bi bi-grid"></i>
                 <span th:text="#{public.allRepairCategories}">All Repair Categories</span>
             </div>
-            <button type="button" id="closeCategorySidebarBtn" class="btn btn-sm text-white p-1" aria-label="Close">
+            <button type="button" id="closeCategorySidebarBtn" class="category-sidebar-close" aria-label="Close categories">
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>
@@ -18,7 +18,7 @@
         <div class="category-sidebar-body">
             <!-- Group 1: Electronics & Technology -->
             <div class="category-group-header" data-group-target="groupElectronics">
-                <span><i class="bi bi-cpu me-2 text-warning"></i><span th:text="#{category.electronics}">Electronics &amp; Technology</span></span>
+                <span><i class="bi bi-cpu me-2"></i><span th:text="#{category.electronics}">Electronics &amp; Technology</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupElectronics" class="category-group-list">
@@ -28,14 +28,14 @@
                        class="category-sidebar-link"
                        th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
                         <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
-                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                        <span class="category-count" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
                     </a>
                 </li>
             </ul>
 
             <!-- Group 2: Home Appliances -->
             <div class="category-group-header" data-group-target="groupAppliances">
-                <span><i class="bi bi-house-gear me-2 text-warning"></i><span th:text="#{category.appliances}">Home Appliances</span></span>
+                <span><i class="bi bi-house-gear me-2"></i><span th:text="#{category.appliances}">Home Appliances</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupAppliances" class="category-group-list">
@@ -45,14 +45,14 @@
                        class="category-sidebar-link"
                        th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
                         <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
-                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                        <span class="category-count" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
                     </a>
                 </li>
             </ul>
 
             <!-- Group 3: Home & Building Services -->
             <div class="category-group-header" data-group-target="groupHomeBuilding">
-                <span><i class="bi bi-building-gear me-2 text-warning"></i><span th:text="#{category.homeBuilding}">Home &amp; Building</span></span>
+                <span><i class="bi bi-building-gear me-2"></i><span th:text="#{category.homeBuilding}">Home &amp; Building</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupHomeBuilding" class="category-group-list">
@@ -62,14 +62,14 @@
                        class="category-sidebar-link"
                        th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
                         <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
-                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                        <span class="category-count" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
                     </a>
                 </li>
             </ul>
 
             <!-- Group 4: Vehicle Services -->
             <div class="category-group-header" data-group-target="groupVehicle">
-                <span><i class="bi bi-car-front me-2 text-warning"></i><span th:text="#{category.vehicle}">Vehicle Services</span></span>
+                <span><i class="bi bi-car-front me-2"></i><span th:text="#{category.vehicle}">Vehicle Services</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupVehicle" class="category-group-list">
@@ -79,14 +79,14 @@
                        class="category-sidebar-link"
                        th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
                         <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
-                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                        <span class="category-count" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
                     </a>
                 </li>
             </ul>
 
             <!-- Group 5: Other Services -->
             <div class="category-group-header" data-group-target="groupOther">
-                <span><i class="bi bi-tools me-2 text-warning"></i><span th:text="#{category.other}">Other Services</span></span>
+                <span><i class="bi bi-tools me-2"></i><span th:text="#{category.other}">Other Services</span></span>
                 <i class="bi bi-chevron-down category-group-chevron"></i>
             </div>
             <ul id="groupOther" class="category-group-list">
@@ -96,7 +96,7 @@
                        class="category-sidebar-link"
                        th:classappend="${selectedCategoryId != null && selectedCategoryId == cat.id ? 'active' : ''}">
                         <span><i class="bi me-2" th:classappend="${cat.iconClass}"></i><span th:text="${cat.categoryName}">Cat</span></span>
-                        <span class="category-count-pill" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
+                        <span class="category-count" th:text="'(' + (${sidebarCategoryCounts[cat.id] ?: 0}) + ')'">(0)</span>
                     </a>
                 </li>
             </ul>

@@ -9,17 +9,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeButton = document.getElementById("closeCategorySidebarBtn");
 
     if (!drawer || !backdrop) return;
+    let lastTrigger = null;
 
-    const openSidebar = () => {
+    const openSidebar = (event) => {
+        lastTrigger = event?.currentTarget || document.activeElement;
         drawer.classList.add("open");
         backdrop.classList.add("show");
         drawer.setAttribute("aria-hidden", "false");
+        if (closeButton) closeButton.focus();
     };
 
     const closeSidebar = () => {
+        if (document.activeElement && drawer.contains(document.activeElement)) {
+            document.activeElement.blur();
+        }
         drawer.classList.remove("open");
         backdrop.classList.remove("show");
         drawer.setAttribute("aria-hidden", "true");
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+            lastTrigger.focus();
+        }
     };
 
     openButtons.forEach(btn => btn.addEventListener("click", openSidebar));
