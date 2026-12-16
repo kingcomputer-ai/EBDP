@@ -111,8 +111,12 @@ public class CustomerController {
     public String updateProfile(@AuthenticationPrincipal CustomUserDetails user,
                                 @Valid @ModelAttribute("profileDto") CustomerProfileDto dto,
                                 BindingResult result,
+                                Model model,
                                 RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
+            Customer customer = userService.getCustomerByUserId(user.getUserId());
+            model.addAttribute("email", customer.getUser().getEmail());
+            model.addAttribute("profilePhotoPath", customer.getUser().getProfilePhotoPath());
             return "customer/profile";
         }
         userService.updateCustomerProfile(user.getUserId(), dto);

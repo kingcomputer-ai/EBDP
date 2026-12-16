@@ -136,7 +136,9 @@ public class TechnicianController {
                                 Model model,
                                 RedirectAttributes redirectAttributes) {
         if (result.hasErrors()) {
-            model.addAttribute("technician", userService.getTechnicianByUserId(user.getUserId()));
+            Technician technician = userService.getTechnicianByUserId(user.getUserId());
+            model.addAttribute("technician", technician);
+            model.addAttribute("profilePhotoPath", technician.getUser().getProfilePhotoPath());
             model.addAttribute("allCategories", categoryService.getActiveCategories());
             return "technician/profile";
         }
