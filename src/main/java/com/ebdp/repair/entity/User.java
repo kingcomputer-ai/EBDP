@@ -2,6 +2,7 @@ package com.ebdp.repair.entity;
 
 import com.ebdp.repair.entity.enums.AccountStatus;
 import jakarta.persistence.*;
+import java.util.UUID;
 
 /**
  * Core user account shared by Customers, Technicians, and Administrators.
@@ -21,13 +22,16 @@ public class User extends BaseEntity {
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
 
+    @Column(name = "username", nullable = false, unique = true, length = 50)
+    private String username;
+
     @Column(name = "full_name", nullable = false, length = 120)
     private String fullName;
 
     @Column(name = "email", nullable = false, unique = true, length = 150)
     private String email;
 
-    @Column(name = "phone", nullable = false, length = 30)
+    @Column(name = "phone", length = 30)
     private String phone;
 
     @Column(name = "password_hash", length = 255)
@@ -46,6 +50,17 @@ public class User extends BaseEntity {
     public User() {
     }
 
+    @PrePersist
+    protected void ensureUsername() {
+        if (username == null || username.isBlank()) {
+            String localPart = email == null ? "user" : email.substring(0, email.indexOf('@') > 0 ? email.indexOf('@') : email.length());
+            String normalized = localPart.toLowerCase().replaceAll("[^a-z0-9._-]", "");
+            if (normalized.isBlank()) normalized = "user";
+            if (normalized.length() > 38) normalized = normalized.substring(0, 38);
+            username = normalized + "-" + UUID.randomUUID().toString().substring(0, 8);
+        }
+    }
+
     public boolean isActive() {
         return accountStatus == AccountStatus.ACTIVE;
     }
@@ -61,6 +76,10 @@ public class User extends BaseEntity {
     public void setRole(Role role) {
         this.role = role;
     }
+
+    public String getUsername() { return username; }
+
+    public void setUsername(String username) { this.username = username; }
 
     public String getFullName() {
         return fullName;
