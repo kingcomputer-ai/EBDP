@@ -67,6 +67,7 @@ public class OpenAiImageService {
                 "quality", "low",
                 "output_format", "png",
                 "moderation", "auto",
+                "safety_identifier", safetyIdentifier(userId),
                 "n", 1
         );
         try {
@@ -189,6 +190,16 @@ public class OpenAiImageService {
             writer.endWriteSequence();
         } finally {
             writer.dispose();
+        }
+    }
+
+    private String safetyIdentifier(Long userId) {
+        try {
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(("ebdp-user:" + userId).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return java.util.HexFormat.of().formatHex(digest);
+        } catch (java.security.NoSuchAlgorithmException ex) {
+            throw new IllegalStateException("Could not create image safety identifier.", ex);
         }
     }
 
