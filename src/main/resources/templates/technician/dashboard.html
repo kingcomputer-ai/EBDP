@@ -32,25 +32,25 @@
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
             <div class="card ebdp-card stat-card gold p-3">
-                <small class="text-muted">Pending Assigned</small>
+                <small class="text-muted" th:text="#{technician.pendingAssigned}">Pending Assigned</small>
                 <h3 class="fw-bold mb-0" th:text="${pendingCount}">0</h3>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card ebdp-card stat-card p-3">
-                <small class="text-muted">Active Jobs</small>
+                <small class="text-muted" th:text="#{technician.activeJobs}">Active Jobs</small>
                 <h3 class="fw-bold mb-0" th:text="${activeCount}">0</h3>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card ebdp-card stat-card navy p-3">
-                <small class="text-muted">Completed Jobs</small>
+                <small class="text-muted" th:text="#{technician.completedJobs}">Completed Jobs</small>
                 <h3 class="fw-bold mb-0" th:text="${completedCount}">0</h3>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card ebdp-card stat-card p-3">
-                <small class="text-muted">Recorded Earnings</small>
+                <small class="text-muted" th:text="#{technician.recordedEarnings}">Recorded Earnings</small>
                 <h3 class="fw-bold mb-0">ETB <span th:text="${totalEarnings}">0.00</span></h3>
             </div>
         </div>
@@ -58,19 +58,19 @@
 
     <!-- Assigned Requests -->
     <div class="card ebdp-card p-4 mb-4">
-        <h5 class="fw-bold mb-3">Assigned Repair Requests</h5>
-        <div th:if="${#lists.isEmpty(assignedRequests)}" class="text-muted small">No assigned repair requests yet.</div>
+        <h5 class="fw-bold mb-3" th:text="#{technician.assignedRequests}">Assigned Repair Requests</h5>
+        <div th:if="${#lists.isEmpty(assignedRequests)}" class="text-muted small" th:text="#{technician.noAssignedRequests}">No assigned repair requests yet.</div>
         <div class="table-responsive" th:unless="${#lists.isEmpty(assignedRequests)}">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
                         <th>#</th>
-                        <th>Customer</th>
-                        <th>Category</th>
-                        <th>Mode</th>
-                        <th>Status</th>
-                        <th>Preferred Time</th>
-                        <th>Action</th>
+                        <th th:text="#{common.customer}">Customer</th>
+                        <th th:text="#{common.category}">Category</th>
+                        <th th:text="#{common.mode}">Mode</th>
+                        <th th:text="#{common.status}">Status</th>
+                        <th th:text="#{common.preferredTime}">Preferred Time</th>
+                        <th th:text="#{common.action}">Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -81,7 +81,7 @@
                         <td th:text="${req.serviceMode.displayName}">Mode</td>
                         <td><span class="badge" th:classappend="${req.status.badgeClass}" th:text="${req.status.displayName}">Status</span></td>
                         <td class="small" th:text="${#temporals.format(req.preferredDatetime, 'yyyy-MM-dd HH:mm')}">Time</td>
-                        <td><a th:href="@{/technician/requests/{id}(id=${req.id})}" class="btn btn-sm btn-ebdp">Manage</a></td>
+                        <td><a th:href="@{/technician/requests/{id}(id=${req.id})}" class="btn btn-sm btn-ebdp" th:text="#{common.manage}">Manage</a></td>
                     </tr>
                 </tbody>
             </table>
@@ -90,7 +90,7 @@
 
     <!-- Open Unassigned Requests (for Verified Technicians) -->
     <div class="card ebdp-card p-4 mb-4" th:if="${!#lists.isEmpty(openRequests)}">
-        <h5 class="fw-bold mb-3">Open Home-Service Requests Available to Claim</h5>
+        <h5 class="fw-bold mb-3" th:text="#{technician.claimableRequests}">Open Home-Service Requests Available to Claim</h5>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
@@ -98,7 +98,7 @@
                         <th>#</th>
                         <th>Customer</th>
                         <th>Category</th>
-                        <th>Location</th>
+                        <th th:text="#{common.location}">Location</th>
                         <th>Preferred Time</th>
                         <th>Action</th>
                     </tr>
@@ -110,7 +110,7 @@
                         <td th:text="${req.category.categoryName}">Category</td>
                         <td th:text="${req.serviceLocation}">Location</td>
                         <td class="small" th:text="${#temporals.format(req.preferredDatetime, 'yyyy-MM-dd HH:mm')}">Time</td>
-                        <td><a th:href="@{/technician/requests/{id}(id=${req.id})}" class="btn btn-sm btn-outline-primary">Review &amp; Accept</a></td>
+                        <td><a th:href="@{/technician/requests/{id}(id=${req.id})}" class="btn btn-sm btn-outline-primary" th:text="#{technician.reviewAccept}">Review &amp; Accept</a></td>
                     </tr>
                 </tbody>
             </table>
@@ -119,14 +119,14 @@
 
     <!-- Customer Reviews -->
     <div class="card ebdp-card p-4">
-        <h5 class="fw-bold mb-3">My Customer Reviews</h5>
-        <div th:if="${#lists.isEmpty(reviews)}" class="text-muted small">No reviews received yet.</div>
+        <h5 class="fw-bold mb-3" th:text="#{technician.customerReviews}">My Customer Reviews</h5>
+        <div th:if="${#lists.isEmpty(reviews)}" class="text-muted small" th:text="#{technician.noReviews}">No reviews received yet.</div>
         <div th:each="rev : ${reviews}" class="border-bottom pb-2 mb-2">
             <div class="d-flex justify-content-between small">
                 <strong th:text="${rev.customer.user.fullName}">Customer</strong>
                 <span class="text-warning fw-bold"><i class="bi bi-star-fill"></i> <span th:text="${rev.rating} + '/5'">5/5</span></span>
             </div>
-            <p class="small mb-0" th:text="${rev.comment}">Comment</p>
+            <p class="small mb-0" th:text="${rev.comment}" th:text="#{common.comment}">Comment</p>
         </div>
     </div>
     </div>
