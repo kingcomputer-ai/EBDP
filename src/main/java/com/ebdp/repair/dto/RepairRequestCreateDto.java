@@ -12,12 +12,12 @@ import java.time.LocalDateTime;
  */
 public class RepairRequestCreateDto {
 
-    @NotNull(message = "Please select a repair category")
+    @NotNull(message = "{validation.repair.category}")
     private Long categoryId;
 
     private Long technicianId;
 
-    @NotNull(message = "Please select Home Service or Workshop Service")
+    @NotNull(message = "{validation.repair.mode}")
     private ServiceMode serviceMode;
 
     private String serviceLocation;
@@ -26,11 +26,11 @@ public class RepairRequestCreateDto {
 
     private String problemTitle;
 
-    @NotBlank(message = "Please describe the problem")
-    @Size(min = 10, max = 1000, message = "Description must be between 10 and 1000 characters")
+    @NotBlank(message = "{validation.repair.description}")
+    @Size(min = 10, max = 1000, message = "{validation.repair.description.size}")
     private String description;
 
-    @NotNull(message = "Preferred appointment date and time is required")
+    @NotNull(message = "{validation.repair.datetime}")
     @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime preferredDatetime;
 
