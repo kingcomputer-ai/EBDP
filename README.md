@@ -47,3 +47,16 @@ Never hardcode credentials in source files. Set these environment variables in p
 ```powershell
 mvn test
 ```
+
+## Persistent Media Storage (Render)
+
+Profile photos and AI-generated images/GIFs are stored under the directory configured by `MEDIA_STORAGE_DIR`. The default `uploads/media` directory is suitable for local development, but files on a Render service's ordinary filesystem are not durable across replacement or redeployment.
+
+To retain uploaded and generated media in production:
+
+1. Attach a persistent disk to the existing `ebdp-backend` Render web service (do not create or replace the existing PostgreSQL database).
+2. Set the disk mount path to `/var/data`.
+3. Add the environment variable `MEDIA_STORAGE_DIR=/var/data` to the existing backend service.
+4. Save the service configuration. Confirm the disk is mounted before relying on persistent media uploads.
+
+This application setting only changes where media files are stored; it does not alter database connection settings or database contents. Do not put database passwords, OAuth secrets, or API keys in this README.
