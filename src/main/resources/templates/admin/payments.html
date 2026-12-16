@@ -19,9 +19,9 @@
                     <tr th:each="p : ${payments}">
                         <td th:text="'#' + ${p.repairRequest.id}">#1</td>
                         <td class="fw-bold" th:text="${p.amount}">800.00</td>
-                        <td th:text="${p.paymentMethod}">Telebirr</td>
+                        <td th:text="${#messages.msg('payment.method.' + p.paymentMethod)}">Telebirr</td>
                         <td th:text="${p.transactionReference}">TXN</td>
-                        <td><span class="badge bg-success" th:text="${p.paymentStatus}">CONFIRMED</span></td>
+                        <td><span class="badge bg-success" th:text="${#messages.msg('status.' + p.paymentStatus.name())}">CONFIRMED</span></td>
                         <td class="small" th:text="${#temporals.format(p.paidAt, 'yyyy-MM-dd HH:mm')}">Date</td>
                     </tr>
                 </tbody>
