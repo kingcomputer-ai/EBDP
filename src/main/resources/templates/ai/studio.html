@@ -14,13 +14,13 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold" for="prompt" th:text="#{ai.prompt}">Describe your image</label>
                         <textarea id="prompt" name="prompt" class="form-control" rows="4" maxlength="1200" required></textarea>
-                        <small class="text-muted">Maximum 1,200 characters.</small>
+                        <small class="text-muted" th:text="#{ai.maxCharacters}">Maximum 1,200 characters.</small>
                     </div>
                     <button class="btn btn-ebdp" type="submit" th:text="#{ai.generate}">Generate Image</button>
                 </form>
                 <div th:if="${generatedMediaPath != null}" class="mt-4">
                     <h5 class="fw-semibold" th:text="#{ai.result}">Generated image</h5>
-                    <img th:src="${generatedMediaPath}" alt="AI generated image" class="img-fluid rounded">
+                    <img th:src="${generatedMediaPath}" th:alt="#{ai.generatedImageAlt}" alt="AI generated image" class="img-fluid rounded">
                     <a class="btn btn-outline-primary mt-3" th:href="${generatedMediaPath}" download th:text="#{ai.downloadImage}">Download PNG</a>
                     <form th:if="${generatedImageId != null}" th:action="@{/ai-studio/animate}" method="post" class="mt-3">
                         <input type="hidden" name="imageId" th:value="${generatedImageId}">
@@ -29,7 +29,7 @@
                 </div>
                 <div th:if="${animatedMediaPath != null}" class="mt-4">
                     <h5 class="fw-semibold" th:text="#{ai.animationResult}">Animated GIF</h5>
-                    <img th:src="${animatedMediaPath}" alt="Animated GIF" class="img-fluid rounded">
+                    <img th:src="${animatedMediaPath}" th:alt="#{ai.animatedGifAlt}" alt="Animated GIF" class="img-fluid rounded">
                     <a class="btn btn-outline-primary mt-3" th:href="${animatedMediaPath}" download th:text="#{ai.downloadGif}">Download GIF</a>
                 </div>
             </div>
