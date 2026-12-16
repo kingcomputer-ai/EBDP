@@ -6,11 +6,19 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 
+import javax.imageio.IIOImage;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageTypeSpecifier;
+import javax.imageio.ImageWriter;
+import javax.imageio.metadata.IIOMetadata;
+import javax.imageio.metadata.IIOMetadataNode;
+import javax.imageio.stream.ImageOutputStream;
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
+import java.nio.file.*;
 import java.util.Base64;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -23,6 +31,7 @@ public class OpenAiImageService {
     private final RestClient client = RestClient.builder().baseUrl("https://api.openai.com/v1").build();
     private final Path directory = Path.of("uploads", "media", "ai").toAbsolutePath().normalize();
     private final ConcurrentHashMap<Long, Long> lastRequestByUser = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, Long> imageOwners = new ConcurrentHashMap<>();
 
     @Value("${app.openai.api-key:}")
     private String apiKey;
@@ -30,16 +39,15 @@ public class OpenAiImageService {
     @Value("${app.openai.image-model:gpt-image-2.6-sunburst}")
     private String model;
 
-    public record GeneratedMedia(String path, String format) {}
+    public record GeneratedMedia(String path, String imageId) {}
 
-    public GeneratedMedia generate(Long userId, String prompt, String format) {
+    public GeneratedMedia generate(Long userId, String prompt) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException("Image generation is not configured yet. Add OPENAI_API_KEY to the server environment.");
         }
         if (prompt == null || prompt.isBlank() || prompt.trim().length() > MAX_PROMPT_LENGTH) {
             throw new IllegalArgumentException("Enter a prompt between 1 and 1,200 characters.");
         }
-        String outputFormat = "gif".equalsIgnoreCase(format) ? "gif" : "png";
         long now = System.currentTimeMillis();
         Long previous = lastRequestByUser.putIfAbsent(userId, now);
         if (previous != null) {
@@ -49,12 +57,15 @@ public class OpenAiImageService {
             lastRequestByUser.replace(userId, previous, now);
         }
 
-        Map<String, Object> body = outputFormat.equals("gif")
-                ? Map.of("model", model, "prompt", prompt.trim(), "size", "1024x1024",
-                         "quality", "low", "output_format", "gif", "frame_count", 6,
-                         "frame_duration_ms", 200, "moderation", "auto", "n", 1)
-                : Map.of("model", model, "prompt", prompt.trim(), "size", "1024x1024",
-                         "quality", "low", "output_format", "png", "moderation", "auto", "n", 1);
+        Map<String, Object> body = Map.of(
+                "model", model,
+                "prompt", prompt.trim(),
+                "size", "1024x1024",
+                "quality", "low",
+                "output_format", "png",
+                "moderation", "auto",
+                "n", 1
+        );
         try {
             JsonNode response = client.post()
                     .uri("/images/generations")
@@ -68,15 +79,106 @@ public class OpenAiImageService {
             }
             byte[] bytes = Base64.getDecoder().decode(encoded);
             Files.createDirectories(directory);
-            String filename = UUID.randomUUID() + (outputFormat.equals("gif") ? ".gif" : ".png");
-            Path target = directory.resolve(filename).normalize();
+            String imageId = UUID.randomUUID().toString();
+            Path target = directory.resolve(imageId + ".png").normalize();
             if (!target.startsWith(directory)) throw new IllegalStateException("Invalid generated file path.");
             Files.write(target, bytes, StandardOpenOption.CREATE_NEW);
-            return new GeneratedMedia(PUBLIC_PREFIX + filename, outputFormat);
+            imageOwners.put(imageId, userId);
+            return new GeneratedMedia(PUBLIC_PREFIX + imageId + ".png", imageId);
         } catch (RestClientResponseException ex) {
             throw new IllegalStateException("Image generation failed. Check the server API configuration and usage limits.");
         } catch (IOException ex) {
             throw new IllegalStateException("The generated image could not be saved.");
         }
+    }
+
+    public String getImagePath(Long userId, String imageId) {
+        validateOwnership(userId, imageId);
+        return PUBLIC_PREFIX + imageId + ".png";
+    }
+
+    public String animate(Long userId, String imageId) {
+        Path sourcePath = validateOwnership(userId, imageId);
+        Path gifPath = directory.resolve(imageId + "-animated.gif").normalize();
+        if (!gifPath.startsWith(directory)) throw new IllegalArgumentException("Invalid animation path.");
+        try {
+            BufferedImage source = ImageIO.read(sourcePath.toFile());
+            if (source == null) throw new IllegalArgumentException("The source image could not be read.");
+            writeAnimatedGif(source, gifPath);
+            return PUBLIC_PREFIX + imageId + "-animated.gif";
+        } catch (IOException ex) {
+            throw new IllegalStateException("Could not create the animated GIF.");
+        }
+    }
+
+    private Path validateOwnership(Long userId, String imageId) {
+        if (imageId == null || !imageId.matches("[0-9a-fA-F-]{36}")
+                || !userId.equals(imageOwners.get(imageId))) {
+            throw new IllegalArgumentException("That image is not available in your current session.");
+        }
+        Path source = directory.resolve(imageId + ".png").normalize();
+        if (!source.startsWith(directory) || !Files.isRegularFile(source)) {
+            throw new IllegalArgumentException("The source image could not be found.");
+        }
+        return source;
+    }
+
+    private void writeAnimatedGif(BufferedImage source, Path target) throws IOException {
+        Iterator<ImageWriter> writers = ImageIO.getImageWritersBySuffix("gif");
+        if (!writers.hasNext()) throw new IllegalStateException("GIF encoding is unavailable.");
+        ImageWriter writer = writers.next();
+        try (ImageOutputStream output = ImageIO.createImageOutputStream(Files.newOutputStream(target))) {
+            writer.setOutput(output);
+            writer.prepareWriteSequence(null);
+            int width = source.getWidth();
+            int height = source.getHeight();
+            for (int i = 0; i < 8; i++) {
+                double phase = (Math.PI * 2.0 * i) / 8.0;
+                double zoom = 1.0 + 0.025 * (0.5 - 0.5 * Math.cos(phase));
+                int drawWidth = (int) Math.round(width * zoom);
+                int drawHeight = (int) Math.round(height * zoom);
+                int x = (width - drawWidth) / 2 + (int) Math.round(Math.sin(phase) * 4);
+                int y = (height - drawHeight) / 2 + (int) Math.round(Math.cos(phase) * 4);
+                BufferedImage frame = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+                Graphics2D graphics = frame.createGraphics();
+                graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+                graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+                graphics.drawImage(source, x, y, drawWidth, drawHeight, null);
+                graphics.dispose();
+
+                ImageTypeSpecifier type = ImageTypeSpecifier.createFromRenderedImage(frame);
+                IIOMetadata metadata = writer.getDefaultImageMetadata(type, writer.getDefaultWriteParam());
+                String format = metadata.getNativeMetadataFormatName();
+                IIOMetadataNode root = (IIOMetadataNode) metadata.getAsTree(format);
+                IIOMetadataNode control = getNode(root, "GraphicControlExtension");
+                control.setAttribute("disposalMethod", "none");
+                control.setAttribute("userInputFlag", "FALSE");
+                control.setAttribute("transparentColorFlag", "FALSE");
+                control.setAttribute("delayTime", "20");
+                control.setAttribute("transparentColorIndex", "0");
+                if (i == 0) {
+                    IIOMetadataNode extensions = getNode(root, "ApplicationExtensions");
+                    IIOMetadataNode loop = new IIOMetadataNode("ApplicationExtension");
+                    loop.setAttribute("applicationID", "NETSCAPE");
+                    loop.setAttribute("authenticationCode", "2.0");
+                    loop.setUserObject(new byte[]{0x1, 0x0, 0x0});
+                    extensions.appendChild(loop);
+                }
+                metadata.setFromTree(format, root);
+                writer.writeToSequence(new IIOImage(frame, null, metadata), writer.getDefaultWriteParam());
+            }
+            writer.endWriteSequence();
+        } finally {
+            writer.dispose();
+        }
+    }
+
+    private IIOMetadataNode getNode(IIOMetadataNode root, String name) {
+        for (int i = 0; i < root.getLength(); i++) {
+            if (name.equals(root.item(i).getNodeName())) return (IIOMetadataNode) root.item(i);
+        }
+        IIOMetadataNode node = new IIOMetadataNode(name);
+        root.appendChild(node);
+        return node;
     }
 }
