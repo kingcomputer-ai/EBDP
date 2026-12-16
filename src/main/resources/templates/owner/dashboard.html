@@ -15,7 +15,7 @@
             <a th:href="@{/owner/ads}" class="btn btn-ebdp btn-sm">
                 <i class="bi bi-megaphone me-1"></i>Manage Advertisements
             </a>
-            <span class="badge bg-dark px-3 py-2">PLATFORM_OWNER</span>
+            <span class="badge bg-dark px-3 py-2" th:text="#{role.PLATFORM_OWNER}">PLATFORM_OWNER</span>
         </div>
     </div>
 
@@ -165,13 +165,13 @@
                     <tr th:each="pt : ${paymentTransactions}">
                         <td class="fw-semibold small" th:text="${pt.transactionReference}">REF</td>
                         <td class="small" th:text="${pt.user.email}">Email</td>
-                        <td><span class="badge bg-light text-dark border" th:text="${pt.purpose}">PURPOSE</span></td>
+                        <td><span class="badge bg-light text-dark border" th:text="${#messages.msg('purpose.' + pt.purpose.name())}">PURPOSE</span></td>
                         <td class="fw-bold" th:text="'ETB ' + ${pt.amount}">0.00</td>
-                        <td class="small" th:text="${pt.gatewayType}">SANDBOX</td>
+                        <td class="small" th:text="${#messages.msg('gateway.' + pt.gatewayType.name())}">SANDBOX</td>
                         <td>
                             <span class="badge"
                                   th:classappend="${pt.status.name() == 'CONFIRMED' ? 'bg-success' : 'bg-warning text-dark'}"
-                                  th:text="${pt.status}">PENDING</span>
+                                  th:text="${#messages.msg('status.' + pt.status.name())}">PENDING</span>
                         </td>
                         <td class="small" th:text="${#temporals.format(pt.createdAt, 'yyyy-MM-dd HH:mm')}">Date</td>
                     </tr>
