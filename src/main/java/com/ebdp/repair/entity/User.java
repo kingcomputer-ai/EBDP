@@ -5,6 +5,10 @@ import jakarta.persistence.*;
 
 /**
  * Core user account shared by Customers, Technicians, and Administrators.
+ *
+ * The production PostgreSQL database predates the current account model:
+ * users.id remains its primary key (and the target of existing foreign keys),
+ * while role/enabled are retained as compatibility columns during transition.
  */
 @Entity
 @Table(name = "users", indexes = {
@@ -14,12 +18,19 @@ public class User extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "user_id")
+    @Column(name = "id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
+
+    // Legacy columns still required by existing production records/schema.
+    @Column(name = "role", nullable = false, length = 20)
+    private String legacyRole;
+
+    @Column(name = "enabled", nullable = false)
+    private boolean enabled = true;
 
     @Column(name = "full_name", nullable = false, length = 120)
     private String fullName;
@@ -46,6 +57,15 @@ public class User extends BaseEntity {
     public User() {
     }
 
+    @PrePersist
+    @PreUpdate
+    private void synchronizeLegacyColumns() {
+        if (role != null) {
+            legacyRole = role.getRoleName().name();
+        }
+        enabled = accountStatus == AccountStatus.ACTIVE;
+    }
+
     public boolean isActive() {
         return accountStatus == AccountStatus.ACTIVE;
     }
@@ -60,6 +80,7 @@ public class User extends BaseEntity {
 
     public void setRole(Role role) {
         this.role = role;
+        this.legacyRole = role != null ? role.getRoleName().name() : null;
     }
 
     public String getFullName() {
@@ -94,9 +115,13 @@ public class User extends BaseEntity {
         this.passwordHash = passwordHash;
     }
 
-    public String getProfilePhotoPath() { return profilePhotoPath; }
+    public String getProfilePhotoPath() {
+        return profilePhotoPath;
+    }
 
-    public void setProfilePhotoPath(String profilePhotoPath) { this.profilePhotoPath = profilePhotoPath; }
+    public void setProfilePhotoPath(String profilePhotoPath) {
+        this.profilePhotoPath = profilePhotoPath;
+    }
 
     public boolean isEmailVerified() {
         return emailVerified;
@@ -112,5 +137,6 @@ public class User extends BaseEntity {
 
     public void setAccountStatus(AccountStatus accountStatus) {
         this.accountStatus = accountStatus;
+        this.enabled = accountStatus == AccountStatus.ACTIVE;
     }
 }

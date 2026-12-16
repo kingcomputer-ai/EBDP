@@ -84,6 +84,16 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- Versioned database migrations for production PostgreSQL -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
         <!-- H2 Database for Development & Tests -->
         <dependency>
             <groupId>com.h2database</groupId>
