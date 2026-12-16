@@ -20,7 +20,7 @@ public class GlobalExceptionHandler {
         if (isApiRequest(request)) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", ex.getMessage()));
         }
-        model.addAttribute("errorTitle", "Record Not Found");
+        model.addAttribute("errorTitleKey", "error.recordNotFound");
         model.addAttribute("errorMessage", ex.getMessage());
         return "error/custom-error";
     }
@@ -30,7 +30,7 @@ public class GlobalExceptionHandler {
         if (isApiRequest(request)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", ex.getMessage()));
         }
-        model.addAttribute("errorTitle", "Access Denied");
+        model.addAttribute("errorTitleKey", "error.accessDenied");
         model.addAttribute("errorMessage", ex.getMessage());
         return "error/custom-error";
     }
@@ -40,7 +40,7 @@ public class GlobalExceptionHandler {
         if (isApiRequest(request)) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", ex.getMessage()));
         }
-        model.addAttribute("errorTitle", "Action Not Allowed");
+        model.addAttribute("errorTitleKey", "error.actionNotAllowed");
         model.addAttribute("errorMessage", ex.getMessage());
         return "error/custom-error";
     }
