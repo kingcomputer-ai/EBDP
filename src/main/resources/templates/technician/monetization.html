@@ -108,17 +108,17 @@
                     <div class="col-md-2">
                         <label class="form-label small fw-semibold" th:text="#{common.duration}">Duration</label>
                         <select name="durationDays" class="form-select form-select-sm">
-                            <option value="7">7 Days (ETB 150)</option>
-                            <option value="14">14 Days (ETB 300)</option>
-                            <option value="30">30 Days (ETB 750)</option>
+                            <option value="7" th:text="#{monetization.sevenDays}">7 Days (ETB 150)</option>
+                            <option value="14" th:text="#{monetization.fourteenDays}">14 Days (ETB 300)</option>
+                            <option value="30" th:text="#{monetization.thirtyDays}">30 Days (ETB 750)</option>
                         </select>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label small fw-semibold" th:text="#{common.gateway}">Gateway</label>
                         <select name="gatewayType" class="form-select form-select-sm">
-                            <option value="SANDBOX">Sandbox Test</option>
-                            <option value="TELEBIRR">Telebirr</option>
-                            <option value="CBE_BIRR">CBE Birr</option>
+                            <option value="SANDBOX" th:text="#{monetization.sandboxTest}">Sandbox Test</option>
+                            <option value="TELEBIRR" th:text="#{payment.telebirr}">Telebirr</option>
+                            <option value="CBE_BIRR" th:text="#{payment.cbeBirr}">CBE Birr</option>
                         </select>
                     </div>
                     <div class="col-md-2 d-grid">
@@ -143,7 +143,7 @@
                                           method="post" class="d-flex gap-1">
                                         <input type="text" name="providerReference" class="form-control form-control-sm"
                                                placeholder="Confirmation Ref" required>
-                                        <button type="submit" class="btn btn-sm btn-success">Verify</button>
+                                        <button type="submit" class="btn btn-sm btn-success" th:text="#{common.verify}">Verify</button>
                                     </form>
                                 </td>
                             </tr>
