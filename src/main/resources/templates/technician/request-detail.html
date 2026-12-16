@@ -19,7 +19,7 @@
                         <small class="text-muted" th:text="${repairRequest.category.categoryName}">Category</small>
                     </div>
                     <span class="badge fs-6" th:classappend="${repairRequest.status.badgeClass}"
-                          th:text="${repairRequest.status.displayName}">Status</span>
+                          th:text="${#messages.msg('status.' + repairRequest.status.name())}">Status</span>
                 </div>
 
                 <p class="mb-3" th:text="${repairRequest.description}">Description</p>
@@ -30,7 +30,7 @@
                         <strong th:text="#{common.phoneLabel}">Phone:</strong> <span th:text="${repairRequest.customer.user.phone}">Phone</span>
                     </div>
                     <div class="col-md-6">
-                        <strong th:text="#{common.serviceModeLabel}">Mode:</strong> <span th:text="${repairRequest.serviceMode.displayName}">Mode</span><br>
+                        <strong th:text="#{common.serviceModeLabel}">Mode:</strong> <span th:text="${#messages.msg('serviceMode.' + repairRequest.serviceMode.name())}">Mode</span><br>
                         <span th:if="${repairRequest.serviceLocation != null}">
                             <strong th:text="#{common.locationLabel}">Location:</strong> <span th:text="${repairRequest.serviceLocation}">Loc</span>
                         </span>
@@ -97,7 +97,7 @@
                 <div th:each="est : ${estimates}" class="border rounded-3 p-3 mb-2">
                     <div class="d-flex justify-content-between">
                         <strong>Total: ETB <span th:text="${est.totalCost}">0</span></strong>
-                        <span class="badge bg-secondary" th:text="${est.customerDecision}">PENDING</span>
+                        <span class="badge bg-secondary" th:text="${#messages.msg('estimate.' + est.customerDecision.name())}">PENDING</span>
                     </div>
                     <p class="small mb-0" th:text="${est.description}"></p>
                 </div>
@@ -130,7 +130,7 @@
                 <div th:each="appt : ${appointments}" class="border-bottom pb-2 mb-2 small">
                     <div class="fw-semibold" th:text="${#temporals.format(appt.scheduledDatetime, 'yyyy-MM-dd HH:mm')}">Time</div>
                     <div class="text-muted" th:text="${appt.notes}">Notes</div>
-                    <span class="badge bg-info text-dark" th:text="${appt.appointmentStatus}">SCHEDULED</span>
+                    <span class="badge bg-info text-dark" th:text="${#messages.msg('appointment.' + appt.appointmentStatus.name())}">SCHEDULED</span>
                 </div>
                 <form th:if="${!repairRequest.status.terminal && repairRequest.technician != null}"
                       th:action="@{/technician/requests/{id}/appointment(id=${repairRequest.id})}" method="post" class="mt-3">
@@ -144,7 +144,7 @@
             <div class="card ebdp-card p-4">
                 <h5 class="fw-bold mb-3" th:text="#{request.statusHistory}">Status History</h5>
                 <div th:each="h : ${historyList}" class="timeline-item">
-                    <div class="fw-semibold small" th:text="${h.toStatus.displayName}">Status</div>
+                    <div class="fw-semibold small" th:text="${#messages.msg('status.' + h.toStatus.name())}">Status</div>
                     <div class="text-muted small" th:text="${h.note}">Note</div>
                     <small class="text-muted" th:text="${#temporals.format(h.changedAt, 'yyyy-MM-dd HH:mm')}"></small>
                 </div>
