@@ -16,7 +16,7 @@
             <div class="card ebdp-card p-4 mb-4">
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
                     <div>
-                        <h3 class="fw-bold mb-0">Request #<span th:text="${repairRequest.id}">1</span></h3>
+                        <h3 class="fw-bold mb-0"><span th:text="#{request.requestNumber}">Request #</span> <span th:text="${repairRequest.id}">1</span></h3>
                         <small class="text-muted" th:text="${repairRequest.category.categoryName}">Category</small>
                     </div>
                     <span class="badge fs-6" th:classappend="${repairRequest.status.badgeClass}"
@@ -86,7 +86,7 @@
                     </div>
                     <p class="small mb-2" th:text="${est.description}">Details</p>
                     <div class="small text-muted mb-2">
-                        Labor: ETB <span th:text="${est.laborCost}">0</span> | Parts: ETB <span th:text="${est.partsCost}">0</span>
+                        <span th:text="#{request.labor}">Labor</span>: ETB <span th:text="${est.laborCost}">0</span> | <span th:text="#{request.parts}">Parts</span>: ETB <span th:text="${est.partsCost}">0</span>
                     </div>
                     <div th:if="${repairRequest.status.name() == 'ESTIMATE_SENT' && est.customerDecision.name() == 'PENDING'}"
                          class="d-flex gap-2 mt-2">
@@ -134,11 +134,11 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold" th:text="#{common.ratingOneToFive}">Rating (1 to 5)</label>
                         <select th:field="*{rating}" class="form-select w-auto">
-                            <option value="5">5 - Excellent</option>
-                            <option value="4">4 - Very Good</option>
-                            <option value="3">3 - Good</option>
-                            <option value="2">2 - Fair</option>
-                            <option value="1">1 - Poor</option>
+                            <option value="5" th:text="#{review.excellent}">5 - Excellent</option>
+                            <option value="4" th:text="#{review.veryGood}">4 - Very Good</option>
+                            <option value="3" th:text="#{review.good}">3 - Good</option>
+                            <option value="2" th:text="#{review.fair}">2 - Fair</option>
+                            <option value="1" th:text="#{review.poor}">1 - Poor</option>
                         </select>
                     </div>
                     <div class="mb-3">
@@ -165,7 +165,7 @@
                  th:if="${repairRequest.status.name() == 'CUSTOMER_CONFIRMED' || repairRequest.status.name() == 'IN_PROGRESS' || repairRequest.status.name() == 'COMPLETED'}">
                 <h5 class="fw-bold mb-3" th:text="#{request.paymentRecords}">Payment Records</h5>
                 <div th:each="p : ${payments}" class="border-bottom pb-2 mb-2 small">
-                    <strong>ETB <span th:text="${p.amount}">0</span></strong> via <span th:text="${p.paymentMethod}">Method</span>
+                    <strong>ETB <span th:text="${p.amount}">0</span></strong> <span th:text="#{common.via}">via</span> <span th:text="${p.paymentMethod}">Method</span>
                     <span class="badge bg-success ms-1" th:text="${p.paymentStatus}">RECORDED</span>
                 </div>
                 <form th:action="@{/customer/requests/{id}/payment(id=${repairRequest.id})}"
@@ -177,10 +177,10 @@
                     <div class="mb-2">
                         <label class="form-label small fw-semibold" th:text="#{common.paymentMethod}">Payment Method</label>
                         <select th:field="*{paymentMethod}" class="form-select form-select-sm">
-                            <option value="Cash">Cash</option>
-                            <option value="Telebirr">Telebirr</option>
-                            <option value="CBE Birr">CBE Birr</option>
-                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Cash" th:text="#{payment.cash}">Cash</option>
+                            <option value="Telebirr" th:text="#{payment.telebirr}">Telebirr</option>
+                            <option value="CBE Birr" th:text="#{payment.cbeBirr}">CBE Birr</option>
+                            <option value="Bank Transfer" th:text="#{payment.bankTransfer}">Bank Transfer</option>
                         </select>
                     </div>
                     <div class="mb-2">
