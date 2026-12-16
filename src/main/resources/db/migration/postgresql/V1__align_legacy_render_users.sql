@@ -21,7 +21,7 @@ UPDATE public.users
 SET account_status = CASE WHEN enabled THEN 'ACTIVE' ELSE 'SUSPENDED' END;
 
 -- Align the legacy roles check constraint with the application's complete RoleName enum.
-DO $
+DO $$
 DECLARE constraint_record RECORD;
 BEGIN
     FOR constraint_record IN
@@ -33,7 +33,7 @@ BEGIN
     LOOP
         EXECUTE format('ALTER TABLE public.roles DROP CONSTRAINT %I', constraint_record.conname);
     END LOOP;
-END $;
+END $$;
 
 ALTER TABLE public.roles
     ADD CONSTRAINT roles_role_name_check
