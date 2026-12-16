@@ -15,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 
@@ -31,19 +32,22 @@ public class CustomerController {
     private final TechnicianDiscoveryService discoveryService;
     private final NotificationService notificationService;
     private final ReviewRepository reviewRepository;
+    private final ProfilePhotoService profilePhotoService;
 
     public CustomerController(UserService userService,
                               RepairRequestService requestService,
                               RepairCategoryService categoryService,
                               TechnicianDiscoveryService discoveryService,
                               NotificationService notificationService,
-                              ReviewRepository reviewRepository) {
+                              ReviewRepository reviewRepository,
+                              ProfilePhotoService profilePhotoService) {
         this.userService = userService;
         this.requestService = requestService;
         this.categoryService = categoryService;
         this.discoveryService = discoveryService;
         this.notificationService = notificationService;
         this.reviewRepository = reviewRepository;
+        this.profilePhotoService = profilePhotoService;
     }
 
     @GetMapping("/dashboard")
@@ -86,7 +90,21 @@ public class CustomerController {
         dto.setProfileDetails(customer.getProfileDetails());
         model.addAttribute("profileDto", dto);
         model.addAttribute("email", customer.getUser().getEmail());
+        model.addAttribute("profilePhotoPath", customer.getUser().getProfilePhotoPath());
         return "customer/profile";
+    }
+
+    @PostMapping("/profile/photo")
+    public String updateProfilePhoto(@AuthenticationPrincipal CustomUserDetails user,
+                                     @RequestParam("photo") MultipartFile photo,
+                                     RedirectAttributes redirectAttributes) {
+        try {
+            profilePhotoService.updatePhoto(user.getUserId(), photo);
+            redirectAttributes.addFlashAttribute("successMessage", "Profile photo updated.");
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/customer/profile";
     }
 
     @PostMapping("/profile")

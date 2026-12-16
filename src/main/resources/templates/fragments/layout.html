@@ -76,17 +76,25 @@
                     <li class="nav-item" sec:authorize="hasRole('TECHNICIAN')">
                         <a class="nav-link" th:href="@{/technician/dashboard}">Dashboard</a>
                     </li>
+                    <li class="nav-item" sec:authorize="hasRole('TECHNICIAN')">
+                        <a class="nav-link" th:href="@{/technician/profile}">My Profile</a>
+                    </li>
                     <li class="nav-item" sec:authorize="hasRole('ADMIN')">
                         <a class="nav-link" th:href="@{/admin/dashboard}">Admin</a>
                     </li>
                     <li class="nav-item" sec:authorize="hasRole('PLATFORM_OWNER')">
                         <a class="nav-link" th:href="@{/owner/dashboard}">Owner Revenue</a>
                     </li>
+                    <li class="nav-item" sec:authorize="hasRole('PLATFORM_OWNER')">
+                        <a class="nav-link" th:href="@{/owner/profile}">My Profile</a>
+                    </li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/about}">About Us</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
                 </ul>
 
                 <div class="d-flex align-items-center gap-2">
+                    <a class="btn btn-outline-light btn-sm" th:href="@{(lang='en')}">EN</a>
+                    <a class="btn btn-outline-light btn-sm" th:href="@{(lang='am')}">አማ</a>
                     <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/customer/notifications}"
                        class="btn btn-outline-light btn-sm position-relative">
                         <i class="bi bi-bell"></i>

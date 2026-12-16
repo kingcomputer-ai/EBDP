@@ -167,6 +167,17 @@ public class UserService {
         technicianRepository.save(tech);
     }
 
+    @Transactional
+    public void updateBasicProfile(Long userId, String fullName, String phone) {
+        if (fullName == null || fullName.isBlank() || phone == null || phone.isBlank()) {
+            throw new BusinessRuleException("Name and phone are required.");
+        }
+        User user = getUserById(userId);
+        user.setFullName(fullName.trim());
+        user.setPhone(phone.trim());
+        userRepository.save(user);
+    }
+
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }

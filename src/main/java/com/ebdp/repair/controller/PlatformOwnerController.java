@@ -14,6 +14,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -38,6 +39,8 @@ public class PlatformOwnerController {
     private final AdvertisementService advertisementService;
     private final PaymentService paymentService;
     private final RepairRequestRepository repairRequestRepository;
+    private final UserService userService;
+    private final ProfilePhotoService profilePhotoService;
 
     public PlatformOwnerController(CommissionService commissionService,
                                    CommissionTransactionRepository commissionRepo,
@@ -45,7 +48,9 @@ public class PlatformOwnerController {
                                    FeaturedListingService featuredListingService,
                                    AdvertisementService advertisementService,
                                    PaymentService paymentService,
-                                   RepairRequestRepository repairRequestRepository) {
+                                   RepairRequestRepository repairRequestRepository,
+                                   UserService userService,
+                                   ProfilePhotoService profilePhotoService) {
         this.commissionService = commissionService;
         this.commissionRepo = commissionRepo;
         this.subscriptionService = subscriptionService;
@@ -53,6 +58,30 @@ public class PlatformOwnerController {
         this.advertisementService = advertisementService;
         this.paymentService = paymentService;
         this.repairRequestRepository = repairRequestRepository;
+        this.userService = userService;
+        this.profilePhotoService = profilePhotoService;
+    }
+
+    @GetMapping("/profile")
+    public String profile(@AuthenticationPrincipal CustomUserDetails user, Model model) {
+        model.addAttribute("account", userService.getUserById(user.getUserId()));
+        return "owner/profile";
+    }
+
+    @PostMapping("/profile")
+    public String updateProfile(@AuthenticationPrincipal CustomUserDetails user,
+                                @RequestParam String fullName,
+                                @RequestParam String phone,
+                                @RequestParam(required = false) MultipartFile photo,
+                                RedirectAttributes redirectAttributes) {
+        try {
+            userService.updateBasicProfile(user.getUserId(), fullName, phone);
+            if (photo != null && !photo.isEmpty()) profilePhotoService.updatePhoto(user.getUserId(), photo);
+            redirectAttributes.addFlashAttribute("successMessage", "Profile updated.");
+        } catch (IllegalArgumentException | IllegalStateException | BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/owner/profile";
     }
 
     @GetMapping("/dashboard")

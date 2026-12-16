@@ -33,6 +33,9 @@ public class User extends BaseEntity {
     @Column(name = "password_hash", length = 255)
     private String passwordHash;
 
+    @Column(name = "profile_photo_path", length = 500)
+    private String profilePhotoPath;
+
     @Column(name = "email_verified", nullable = false)
     private boolean emailVerified = false;
 
@@ -90,6 +93,10 @@ public class User extends BaseEntity {
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
     }
+
+    public String getProfilePhotoPath() { return profilePhotoPath; }
+
+    public void setProfilePhotoPath(String profilePhotoPath) { this.profilePhotoPath = profilePhotoPath; }
 
     public boolean isEmailVerified() {
         return emailVerified;

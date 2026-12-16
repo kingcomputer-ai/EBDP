@@ -7,9 +7,11 @@ import com.ebdp.repair.exception.BusinessRuleException;
 import com.ebdp.repair.service.AdminService;
 import com.ebdp.repair.service.RepairCategoryService;
 import com.ebdp.repair.service.UserService;
+import com.ebdp.repair.service.ProfilePhotoService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
@@ -22,13 +24,16 @@ public class AdminController {
     private final AdminService adminService;
     private final UserService userService;
     private final RepairCategoryService categoryService;
+    private final ProfilePhotoService profilePhotoService;
 
     public AdminController(AdminService adminService,
                            UserService userService,
-                           RepairCategoryService categoryService) {
+                           RepairCategoryService categoryService,
+                           ProfilePhotoService profilePhotoService) {
         this.adminService = adminService;
         this.userService = userService;
         this.categoryService = categoryService;
+        this.profilePhotoService = profilePhotoService;
     }
 
     @GetMapping("/dashboard")
@@ -58,6 +63,22 @@ public class AdminController {
     public String users(Model model) {
         model.addAttribute("users", userService.getAllUsers());
         return "admin/users";
+    }
+
+    @PostMapping("/users/{id}/profile")
+    public String updateUserProfile(@PathVariable Long id,
+                                    @RequestParam String fullName,
+                                    @RequestParam String phone,
+                                    @RequestParam(required = false) MultipartFile photo,
+                                    RedirectAttributes redirectAttributes) {
+        try {
+            userService.updateBasicProfile(id, fullName, phone);
+            if (photo != null && !photo.isEmpty()) profilePhotoService.updatePhoto(id, photo);
+            redirectAttributes.addFlashAttribute("successMessage", "User profile updated.");
+        } catch (IllegalArgumentException | IllegalStateException | BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/admin/users";
     }
 
     @PostMapping("/users/{id}/toggle-status")

@@ -21,6 +21,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -41,6 +42,7 @@ public class TechnicianController {
     private final CommissionService commissionService;
     private final SubscriptionService subscriptionService;
     private final FeaturedListingService featuredListingService;
+    private final ProfilePhotoService profilePhotoService;
 
     public TechnicianController(UserService userService,
                                 RepairRequestService requestService,
@@ -50,7 +52,8 @@ public class TechnicianController {
                                 ReviewRepository reviewRepository,
                                 CommissionService commissionService,
                                 SubscriptionService subscriptionService,
-                                FeaturedListingService featuredListingService) {
+                                FeaturedListingService featuredListingService,
+                                ProfilePhotoService profilePhotoService) {
         this.userService = userService;
         this.requestService = requestService;
         this.categoryService = categoryService;
@@ -60,6 +63,7 @@ public class TechnicianController {
         this.commissionService = commissionService;
         this.subscriptionService = subscriptionService;
         this.featuredListingService = featuredListingService;
+        this.profilePhotoService = profilePhotoService;
     }
 
     @GetMapping("/dashboard")
@@ -107,8 +111,22 @@ public class TechnicianController {
 
         model.addAttribute("profileDto", dto);
         model.addAttribute("technician", tech);
+        model.addAttribute("profilePhotoPath", tech.getUser().getProfilePhotoPath());
         model.addAttribute("allCategories", categoryService.getActiveCategories());
         return "technician/profile";
+    }
+
+    @PostMapping("/profile/photo")
+    public String updateProfilePhoto(@AuthenticationPrincipal CustomUserDetails user,
+                                     @RequestParam("photo") MultipartFile photo,
+                                     RedirectAttributes redirectAttributes) {
+        try {
+            profilePhotoService.updatePhoto(user.getUserId(), photo);
+            redirectAttributes.addFlashAttribute("successMessage", "Profile photo updated.");
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
+        return "redirect:/technician/profile";
     }
 
     @PostMapping("/profile")

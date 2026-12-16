@@ -12,6 +12,7 @@
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
+                        <th>Photo</th>
                         <th>Name</th>
                         <th>Email</th>
                         <th>Phone</th>
@@ -22,6 +23,7 @@
                 </thead>
                 <tbody>
                     <tr th:each="u : ${users}">
+                        <td><img th:if="${u.profilePhotoPath != null}" th:src="${u.profilePhotoPath}" alt="Profile" class="rounded-circle" style="width:40px;height:40px;object-fit:cover"></td>
                         <td class="fw-semibold" th:text="${u.fullName}">Name</td>
                         <td th:text="${u.email}">Email</td>
                         <td th:text="${u.phone}">Phone</td>
@@ -31,6 +33,14 @@
                                   th:text="${u.accountStatus}">ACTIVE</span>
                         </td>
                         <td>
+                            <details class="mb-2"><summary class="btn btn-sm btn-outline-primary">Edit profile</summary>
+                                <form th:action="@{/admin/users/{id}/profile(id=${u.id})}" method="post" enctype="multipart/form-data" class="mt-2">
+                                    <input class="form-control form-control-sm mb-1" name="fullName" th:value="${u.fullName}" required>
+                                    <input class="form-control form-control-sm mb-1" name="phone" th:value="${u.phone}" required>
+                                    <input class="form-control form-control-sm mb-1" type="file" name="photo" accept="image/png,image/jpeg">
+                                    <button class="btn btn-sm btn-primary" type="submit">Save</button>
+                                </form>
+                            </details>
                             <form th:if="${u.role.roleName.name() != 'ADMIN'}"
                                   th:action="@{/admin/users/{id}/toggle-status(id=${u.id})}" method="post">
                                 <button type="submit" class="btn btn-sm"

@@ -11,6 +11,14 @@
             <div class="card ebdp-card p-4">
                 <h3 class="fw-bold mb-1">My Customer Profile</h3>
                 <p class="text-muted small mb-4">Email: <strong th:text="${email}">email</strong></p>
+                <div class="mb-4">
+                    <img th:if="${profilePhotoPath != null}" th:src="${profilePhotoPath}" alt="Profile photo" class="rounded-circle mb-2" style="width:88px;height:88px;object-fit:cover">
+                    <form th:action="@{/customer/profile/photo}" method="post" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
+                        <input type="file" name="photo" accept="image/png,image/jpeg" class="form-control" required>
+                        <button type="submit" class="btn btn-outline-primary text-nowrap">Change Photo</button>
+                    </form>
+                    <small class="text-muted">PNG or JPEG · Maximum 3 MB</small>
+                </div>
                 <form th:action="@{/customer/profile}" th:object="${profileDto}" method="post">
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Full Name</label>
