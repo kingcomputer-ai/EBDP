@@ -33,7 +33,6 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
                    OR LOWER(COALESCE(t.workshopName, '')) LIKE LOWER(CONCAT('%', :keyword, '%'))
                    OR LOWER(COALESCE(t.serviceArea, '')) LIKE LOWER(CONCAT('%', :keyword, '%'))
                    OR LOWER(COALESCE(t.bio, '')) LIKE LOWER(CONCAT('%', :keyword, '%')))
-            ORDER BY u.fullName ASC
             """)
     List<Technician> searchPublicTechnicians(
             @Param("verified") VerificationStatus verified,
