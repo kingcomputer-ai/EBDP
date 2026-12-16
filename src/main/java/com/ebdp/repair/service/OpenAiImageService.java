@@ -21,7 +21,6 @@ import java.util.Base64;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import org.w3c.dom.NodeList;
 
 @Service
@@ -35,7 +34,6 @@ public class OpenAiImageService {
 
     private Path directory() { return Path.of(mediaStorageDir, "ai").toAbsolutePath().normalize(); }
     private final ConcurrentHashMap<Long, Long> lastRequestByUser = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<String, Long> imageOwners = new ConcurrentHashMap<>();
 
     @Value("${app.openai.api-key:}")
     private String apiKey;
@@ -88,7 +86,11 @@ public class OpenAiImageService {
             Path target = directory.resolve(imageId + ".png").normalize();
             if (!target.startsWith(directory)) throw new IllegalStateException("Invalid generated file path.");
             Files.write(target, bytes, StandardOpenOption.CREATE_NEW);
-            imageOwners.put(imageId, userId);
+            // Persist ownership beside the generated file so it survives application restarts
+            // when the configured media directory is mounted on persistent storage.
+            Path ownerFile = directory.resolve(imageId + ".owner").normalize();
+            if (!ownerFile.startsWith(directory)) throw new IllegalStateException("Invalid generated file path.");
+            Files.writeString(ownerFile, userId.toString(), StandardOpenOption.CREATE_NEW);
             return new GeneratedMedia(PUBLIC_PREFIX + imageId + ".png", imageId);
         } catch (RestClientResponseException ex) {
             throw new IllegalStateException("Image generation failed. Check the server API configuration and usage limits.");
@@ -118,14 +120,23 @@ public class OpenAiImageService {
     }
 
     private Path validateOwnership(Long userId, String imageId) {
-        if (imageId == null || !imageId.matches("[0-9a-fA-F-]{36}")
-                || !userId.equals(imageOwners.get(imageId))) {
-            throw new IllegalArgumentException("That image is not available in your current session.");
+        if (imageId == null || !imageId.matches("[0-9a-fA-F-]{36}") || userId == null) {
+            throw new IllegalArgumentException("That image is not available in your account.");
         }
         Path directory = directory();
         Path source = directory.resolve(imageId + ".png").normalize();
-        if (!source.startsWith(directory) || !Files.isRegularFile(source)) {
+        Path ownerFile = directory.resolve(imageId + ".owner").normalize();
+        if (!source.startsWith(directory) || !ownerFile.startsWith(directory)
+                || !Files.isRegularFile(source) || !Files.isRegularFile(ownerFile)) {
             throw new IllegalArgumentException("The source image could not be found.");
+        }
+        try {
+            String ownerId = Files.readString(ownerFile).trim();
+            if (!userId.toString().equals(ownerId)) {
+                throw new IllegalArgumentException("That image does not belong to your account.");
+            }
+        } catch (IOException ex) {
+            throw new IllegalStateException("Could not verify image ownership.");
         }
         return source;
     }
