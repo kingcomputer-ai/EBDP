@@ -6,9 +6,9 @@
 <div th:replace="~{fragments/layout :: alerts}"></div>
 
 <main class="container py-4">
-    <h3 class="fw-bold mb-3">Review Moderation</h3>
+    <h3 class="fw-bold mb-3" th:text="#{admin.reviewModeration}">Review Moderation</h3>
     <div class="card ebdp-card p-4">
-        <div th:if="${#lists.isEmpty(reviews)}" class="text-muted small">No reviews yet.</div>
+        <div th:if="${#lists.isEmpty(reviews)}" class="text-muted small" th:text="#{admin.noReviews}">No reviews yet.</div>
         <div th:each="r : ${reviews}" class="border-bottom pb-3 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
                 <strong th:text="${r.customer.user.fullName}">Customer</strong> ->
@@ -20,11 +20,11 @@
                 <span class="badge bg-secondary" th:text="${r.moderationStatus}">VISIBLE</span>
                 <form th:action="@{/admin/reviews/{id}/moderate(id=${r.id})}" method="post">
                     <input type="hidden" name="status" value="VISIBLE">
-                    <button type="submit" class="btn btn-sm btn-outline-success">Show</button>
+                    <button type="submit" class="btn btn-sm btn-outline-success" th:text="#{common.show}">Show</button>
                 </form>
                 <form th:action="@{/admin/reviews/{id}/moderate(id=${r.id})}" method="post">
                     <input type="hidden" name="status" value="HIDDEN">
-                    <button type="submit" class="btn btn-sm btn-outline-danger">Hide</button>
+                    <button type="submit" class="btn btn-sm btn-outline-danger" th:text="#{common.hide}">Hide</button>
                 </form>
             </div>
         </div>
