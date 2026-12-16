@@ -9,8 +9,8 @@
         <div class="col-md-7">
             <div class="card ebdp-card p-4 text-center">
                 <div class="text-danger fs-1 mb-2"><i class="bi bi-shield-exclamation"></i></div>
-                <h3 class="fw-bold" th:text="${errorTitle ?: 'Something went wrong'}">Error</h3>
-                <p class="text-muted mb-4" th:text="${errorMessage ?: 'Please try again or return to your dashboard.'}">Message</p>
+                <h3 class="fw-bold" th:text="${errorTitleKey != null ? #messages.msg(errorTitleKey) : (errorTitle ?: #messages.msg('error.generic'))}">Error</h3>
+                <p class="text-muted mb-4" th:text="${errorMessage ?: #messages.msg('error.tryAgain')}">Message</p>
                 <div>
                     <a th:href="@{/dashboard}" class="btn btn-ebdp me-2" th:text="#{common.goToDashboard}">Go to Dashboard</a>
                     <a th:href="@{/}" class="btn btn-outline-secondary" th:text="#{nav.home}">Home</a>
