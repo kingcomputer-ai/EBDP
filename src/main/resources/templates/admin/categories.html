@@ -42,12 +42,12 @@
                             </td>
                             <td>
                                 <span class="badge" th:classappend="${c.active ? 'bg-success' : 'bg-secondary'}"
-                                      th:text="${c.active ? 'Active' : 'Inactive'}">Active</span>
+                                      th:text="${c.active ? #messages.msg('common.active') : #messages.msg('common.inactive')}">Active</span>
                             </td>
                             <td>
                                 <form th:action="@{/admin/categories/{id}/toggle(id=${c.id})}" method="post">
                                     <button type="submit" class="btn btn-sm btn-outline-secondary"
-                                            th:text="${c.active ? 'Deactivate' : 'Activate'}">Toggle</button>
+                                            th:text="${c.active ? #messages.msg('common.deactivate') : #messages.msg('common.activate')}">Toggle</button>
                                 </form>
                             </td>
                         </tr>
