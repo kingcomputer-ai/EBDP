@@ -14,14 +14,14 @@
     <!-- Verification Status Banner -->
     <div th:if="${technician.verificationStatus.name() != 'VERIFIED'}" class="alert alert-warning mb-4">
         <i class="bi bi-hourglass-split me-2"></i>
-        <strong>Verification Status: <span th:text="${technician.verificationStatus}">PENDING</span></strong> —
+        <strong><span th:text="#{admin.verification}">Verification Status:</span> <span th:text="${#messages.msg('status.' + technician.verificationStatus.name())}">PENDING</span></strong> —
         Your profile is not yet visible in public search and cannot accept public booking requests until an administrator verifies your account.
     </div>
 
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <div>
             <h2 class="fw-bold mb-1">Technician Workspace: <span th:text="${technician.user.fullName}">Tech</span></h2>
-            <p class="text-muted small mb-0" th:text="${technician.workshopName ?: 'Update your workshop & specialties in Profile'}">Workshop</p>
+            <p class="text-muted small mb-0" th:text="${technician.workshopName ?: #messages.msg('technician.updateWorkshopProfile')}">Workshop</p>
         </div>
         <a th:href="@{/technician/profile}" class="btn btn-ebdp">
             <i class="bi bi-gear me-1"></i>Edit Profile &amp; Specialties
@@ -78,8 +78,8 @@
                         <td class="fw-semibold" th:text="'#' + ${req.id}">#1</td>
                         <td th:text="${req.customer.user.fullName}">Customer</td>
                         <td th:text="${req.category.categoryName}">Category</td>
-                        <td th:text="${req.serviceMode.displayName}">Mode</td>
-                        <td><span class="badge" th:classappend="${req.status.badgeClass}" th:text="${req.status.displayName}">Status</span></td>
+                        <td th:text="${#messages.msg('serviceMode.' + req.serviceMode.name())}">Mode</td>
+                        <td><span class="badge" th:classappend="${req.status.badgeClass}" th:text="${#messages.msg('status.' + req.status.name())}">Status</span></td>
                         <td class="small" th:text="${#temporals.format(req.preferredDatetime, 'yyyy-MM-dd HH:mm')}">Time</td>
                         <td><a th:href="@{/technician/requests/{id}(id=${req.id})}" class="btn btn-sm btn-ebdp" th:text="#{common.manage}">Manage</a></td>
                     </tr>
@@ -96,11 +96,11 @@
                 <thead class="table-light">
                     <tr>
                         <th>#</th>
-                        <th>Customer</th>
-                        <th>Category</th>
+                        <th th:text="#{common.customer}">Customer</th>
+                        <th th:text="#{common.category}">Category</th>
                         <th th:text="#{common.location}">Location</th>
-                        <th>Preferred Time</th>
-                        <th>Action</th>
+                        <th th:text="#{common.preferredTime}">Preferred Time</th>
+                        <th th:text="#{common.action}">Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -126,7 +126,7 @@
                 <strong th:text="${rev.customer.user.fullName}">Customer</strong>
                 <span class="text-warning fw-bold"><i class="bi bi-star-fill"></i> <span th:text="${rev.rating} + '/5'">5/5</span></span>
             </div>
-            <p class="small mb-0" th:text="${rev.comment}" th:text="#{common.comment}">Comment</p>
+            <p class="small mb-0" th:text="${rev.comment}">Comment</p>
         </div>
     </div>
     </div>
