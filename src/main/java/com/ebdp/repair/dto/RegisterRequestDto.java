@@ -9,23 +9,23 @@ import jakarta.validation.constraints.Size;
  */
 public class RegisterRequestDto {
 
-    @NotBlank(message = "Full name is required")
-    @Size(min = 3, max = 120, message = "Full name must be between 3 and 120 characters")
+    @NotBlank(message = "{validation.fullName.required}")
+    @Size(min = 3, max = 120, message = "{validation.fullName.size}")
     private String fullName;
 
-    @NotBlank(message = "Email is required")
-    @Email(message = "Please enter a valid email address")
+    @NotBlank(message = "{validation.email.required}")
+    @Email(message = "{validation.email.invalid}")
     private String email;
 
-    @NotBlank(message = "Phone number is required")
-    @Size(min = 7, max = 30, message = "Phone number must be between 7 and 30 characters")
+    @NotBlank(message = "{validation.phone.required}")
+    @Size(min = 7, max = 30, message = "{validation.phone.size}")
     private String phone;
 
-    @NotBlank(message = "Password is required")
-    @Size(min = 6, max = 100, message = "Password must be at least 6 characters")
+    @NotBlank(message = "{validation.password.required}")
+    @Size(min = 6, max = 100, message = "{validation.password.size}")
     private String password;
 
-    @NotBlank(message = "Please select an account type")
+    @NotBlank(message = "{validation.accountType.required}")
     private String accountType = "CUSTOMER";
 
     private String address;
