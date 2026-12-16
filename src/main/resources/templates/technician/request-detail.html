@@ -7,7 +7,7 @@
 
 <main class="container py-4">
     <a th:href="@{/technician/dashboard}" class="btn btn-sm btn-outline-secondary mb-3">
-        <i class="bi bi-arrow-left me-1"></i>Back to Workspace
+        <i class="bi bi-arrow-left me-1"></i><span th:text="#{technician.backToWorkspace}">Back to Workspace</span>
     </a>
 
     <div class="row g-4">
@@ -15,7 +15,7 @@
             <div class="card ebdp-card p-4 mb-4">
                 <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
-                        <h3 class="fw-bold mb-0">Request #<span th:text="${repairRequest.id}">1</span></h3>
+                        <h3 class="fw-bold mb-0"><span th:text="#{request.requestNumber}">Request #</span> <span th:text="${repairRequest.id}">1</span></h3>
                         <small class="text-muted" th:text="${repairRequest.category.categoryName}">Category</small>
                     </div>
                     <span class="badge fs-6" th:classappend="${repairRequest.status.badgeClass}"
