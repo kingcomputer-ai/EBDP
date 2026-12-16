@@ -27,10 +27,10 @@
                         <td class="fw-semibold" th:text="${u.fullName}">Name</td>
                         <td th:text="${u.email}">Email</td>
                         <td th:text="${u.phone}">Phone</td>
-                        <td><span class="badge bg-info text-dark" th:text="${u.role.roleName}">ROLE</span></td>
+                        <td><span class="badge bg-info text-dark" th:text="${#messages.msg('role.' + u.role.roleName.name())}">ROLE</span></td>
                         <td>
                             <span class="badge" th:classappend="${u.active ? 'bg-success' : 'bg-danger'}"
-                                  th:text="${u.accountStatus}">ACTIVE</span>
+                                  th:text="${#messages.msg('status.' + u.accountStatus.name())}">ACTIVE</span>
                         </td>
                         <td>
                             <details class="mb-2"><summary class="btn btn-sm btn-outline-primary" th:text="#{profile.edit}">Edit profile</summary>
