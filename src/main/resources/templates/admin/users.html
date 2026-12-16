@@ -6,19 +6,19 @@
 <div th:replace="~{fragments/layout :: alerts}"></div>
 
 <main class="container py-4">
-    <h3 class="fw-bold mb-3">User Account Management</h3>
+    <h3 class="fw-bold mb-3" th:text="#{admin.userManagement}">User Account Management</h3>
     <div class="card ebdp-card p-4">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>Photo</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Role</th>
-                        <th>Status</th>
-                        <th>Action</th>
+                        <th th:text="#{admin.photo}">Photo</th>
+                        <th th:text="#{profile.fullName}">Name</th>
+                        <th th:text="#{profile.email}">Email</th>
+                        <th th:text="#{profile.phone}">Phone</th>
+                        <th th:text="#{admin.role}">Role</th>
+                        <th th:text="#{admin.status}">Status</th>
+                        <th th:text="#{admin.action}">Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -33,12 +33,12 @@
                                   th:text="${u.accountStatus}">ACTIVE</span>
                         </td>
                         <td>
-                            <details class="mb-2"><summary class="btn btn-sm btn-outline-primary">Edit profile</summary>
+                            <details class="mb-2"><summary class="btn btn-sm btn-outline-primary" th:text="#{profile.edit}">Edit profile</summary>
                                 <form th:action="@{/admin/users/{id}/profile(id=${u.id})}" method="post" enctype="multipart/form-data" class="mt-2">
                                     <input class="form-control form-control-sm mb-1" name="fullName" th:value="${u.fullName}" required>
                                     <input class="form-control form-control-sm mb-1" name="phone" th:value="${u.phone}" required>
                                     <input class="form-control form-control-sm mb-1" type="file" name="photo" accept="image/png,image/jpeg">
-                                    <button class="btn btn-sm btn-primary" type="submit">Save</button>
+                                    <button class="btn btn-sm btn-primary" type="submit" th:text="#{profile.save}">Save</button>
                                 </form>
                             </details>
                             <form th:if="${u.role.roleName.name() != 'ADMIN'}"

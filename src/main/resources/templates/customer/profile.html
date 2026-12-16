@@ -9,34 +9,34 @@
     <div class="row justify-content-center">
         <div class="col-lg-7">
             <div class="card ebdp-card p-4">
-                <h3 class="fw-bold mb-1">My Customer Profile</h3>
-                <p class="text-muted small mb-4">Email: <strong th:text="${email}">email</strong></p>
+                <h3 class="fw-bold mb-1" th:text="#{profile.customerTitle}">My Customer Profile</h3>
+                <p class="text-muted small mb-4"><span th:text="#{profile.email}">Email</span>: <strong th:text="${email}">email</strong></p>
                 <div class="mb-4">
                     <img th:if="${profilePhotoPath != null}" th:src="${profilePhotoPath}" alt="Profile photo" class="rounded-circle mb-2" style="width:88px;height:88px;object-fit:cover">
                     <form th:action="@{/customer/profile/photo}" method="post" enctype="multipart/form-data" class="d-flex align-items-center gap-2">
                         <input type="file" name="photo" accept="image/png,image/jpeg" class="form-control" required>
-                        <button type="submit" class="btn btn-outline-primary text-nowrap">Change Photo</button>
+                        <button type="submit" class="btn btn-outline-primary text-nowrap" th:text="#{profile.changePhoto}">Change Photo</button>
                     </form>
                     <small class="text-muted">PNG or JPEG · Maximum 3 MB</small>
                 </div>
                 <form th:action="@{/customer/profile}" th:object="${profileDto}" method="post">
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Full Name</label>
+                        <label class="form-label fw-semibold" th:text="#{profile.fullName}">Full Name</label>
                         <input type="text" th:field="*{fullName}" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Phone</label>
+                        <label class="form-label fw-semibold" th:text="#{profile.phone}">Phone</label>
                         <input type="text" th:field="*{phone}" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Default Address (Debre Berhan)</label>
+                        <label class="form-label fw-semibold" th:text="#{profile.defaultAddress}">Default Address (Debre Berhan)</label>
                         <input type="text" th:field="*{address}" class="form-control">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Additional Notes</label>
+                        <label class="form-label fw-semibold" th:text="#{profile.additionalNotes}">Additional Notes</label>
                         <textarea th:field="*{profileDetails}" class="form-control" rows="3"></textarea>
                     </div>
-                    <button type="submit" class="btn btn-ebdp">Save Changes</button>
+                    <button type="submit" class="btn btn-ebdp" th:text="#{profile.saveChanges}">Save Changes</button>
                 </form>
             </div>
         </div>
