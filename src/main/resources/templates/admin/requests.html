@@ -28,7 +28,7 @@
                     <tr th:each="r : ${requests}">
                         <td class="record-id" th:text="'#' + ${r.id}">#1</td>
                         <td class="fw-semibold" th:text="${r.customer.user.fullName}">Customer</td>
-                        <td th:text="${r.technician != null ? r.technician.user.fullName : 'Unassigned'}">Tech</td>
+                        <td th:text="${r.technician != null ? r.technician.user.fullName : #messages.msg('common.unassigned')}">Tech</td>
                         <td th:text="${r.category.categoryName}">Cat</td>
                         <td th:text="${r.serviceMode.displayName}">Mode</td>
                         <td><span class="badge" th:classappend="${r.status.badgeClass}" th:text="${r.status.displayName}">Status</span></td>
@@ -59,7 +59,7 @@
                         <td class="record-id" th:text="'#' + ${a.repairRequest.id}">#1</td>
                         <td class="text-nowrap" th:text="${#temporals.format(a.scheduledDatetime, 'yyyy-MM-dd HH:mm')}">Time</td>
                         <td><span class="badge appointment-status" th:text="${a.appointmentStatus}">SCHEDULED</span></td>
-                        <td class="appointment-notes" th:text="${a.notes != null and !a.notes.isBlank() ? a.notes : '—'}">Notes</td>
+                        <td class="appointment-notes" th:text="${a.notes != null and !a.notes.isBlank() ? a.notes : #messages.msg('common.notAvailable')}">Notes</td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(appointments)}">
                         <td colspan="4" class="table-empty-state"><i class="bi bi-calendar2-x me-2"></i><span th:text="#{admin.noAppointments}">No appointments to display.</span></td>
