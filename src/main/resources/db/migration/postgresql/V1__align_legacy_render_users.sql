@@ -20,6 +20,25 @@ SET created_at = COALESCE(created_at, CURRENT_TIMESTAMP),
 UPDATE public.users
 SET account_status = CASE WHEN enabled THEN 'ACTIVE' ELSE 'SUSPENDED' END;
 
+-- Align the legacy roles check constraint with the application's complete RoleName enum.
+DO $
+DECLARE constraint_record RECORD;
+BEGIN
+    FOR constraint_record IN
+        SELECT conname
+        FROM pg_constraint
+        WHERE conrelid = 'public.roles'::regclass
+          AND contype = 'c'
+          AND pg_get_constraintdef(oid) ILIKE '%role_name%'
+    LOOP
+        EXECUTE format('ALTER TABLE public.roles DROP CONSTRAINT %I', constraint_record.conname);
+    END LOOP;
+END $;
+
+ALTER TABLE public.roles
+    ADD CONSTRAINT roles_role_name_check
+    CHECK (role_name IN ('CUSTOMER', 'TECHNICIAN', 'ADMIN', 'OWNER', 'PLATFORM_OWNER'));
+
 -- Preserve the distinct business OWNER and platform PLATFORM_OWNER roles.
 INSERT INTO public.roles (role_name)
 SELECT required.role_name
