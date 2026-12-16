@@ -59,6 +59,14 @@ public class TechnicianDiscoveryService {
             results = results.stream()
                     .sorted(Comparator.comparingInt(Technician::getExperienceYears).reversed())
                     .toList();
+        } else {
+            // Sort in memory so PostgreSQL does not need to ORDER BY a non-selected
+            // joined column in the DISTINCT technician query.
+            results = results.stream()
+                    .sorted(Comparator.comparing(
+                            t -> t.getUser().getFullName(),
+                            Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER)))
+                    .toList();
         }
         return results;
     }
