@@ -20,9 +20,9 @@
                 <div class="col-md-3">
                     <select name="status" class="form-select form-select-sm">
                         <option value="OPEN" th:selected="${c.complaintStatus.name() == 'OPEN'}">OPEN</option>
-                        <option value="IN_REVIEW" th:selected="${c.complaintStatus.name() == 'IN_REVIEW'}">IN_REVIEW</option>
-                        <option value="RESOLVED" th:selected="${c.complaintStatus.name() == 'RESOLVED'}">RESOLVED</option>
-                        <option value="DISMISSED" th:selected="${c.complaintStatus.name() == 'DISMISSED'}">DISMISSED</option>
+                        <option value="IN_REVIEW" th:selected="${c.complaintStatus.name() == 'IN_REVIEW'}" th:text="#{complaint.inReview}">IN_REVIEW</option>
+                        <option value="RESOLVED" th:selected="${c.complaintStatus.name() == 'RESOLVED'}" th:text="#{complaint.resolved}">RESOLVED</option>
+                        <option value="DISMISSED" th:selected="${c.complaintStatus.name() == 'DISMISSED'}" th:text="#{complaint.dismissed}">DISMISSED</option>
                     </select>
                 </div>
                 <div class="col-md-7">
