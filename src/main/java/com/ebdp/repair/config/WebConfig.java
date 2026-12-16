@@ -42,7 +42,11 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String uploadPath = Path.of(mediaStorageDir).toAbsolutePath().normalize().toUri().toString();
-        registry.addResourceHandler("/uploads/media/**")
-                .addResourceLocations(uploadPath);
+        // Expose only supported public media formats. Private AI ownership metadata
+        // stored beside generated images must never be served as a static resource.
+        registry.addResourceHandler("/uploads/media/profile/**")
+                .addResourceLocations(uploadPath + "profile/");
+        registry.addResourceHandler("/uploads/media/ai/*.png", "/uploads/media/ai/*-animated.gif")
+                .addResourceLocations(uploadPath + "ai/");
     }
 }
