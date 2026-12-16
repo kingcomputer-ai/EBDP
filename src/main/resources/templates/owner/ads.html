@@ -25,7 +25,7 @@
                         <input type="text" name="title" class="form-control form-control-sm" required>
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small fw-semibold">Image URL (e.g. /images/service-modes.jpg or https://...)</label>
+                        <label class="form-label small fw-semibold" th:text="#{owner.imageUrl}">Image URL (e.g. /images/service-modes.jpg or https://...)</label>
                         <input type="text" name="imageUrl" value="/images/service-modes.jpg" class="form-control form-control-sm" required>
                     </div>
                     <div class="mb-2">
@@ -36,9 +36,9 @@
                         <div class="col-6">
                             <label class="form-label small fw-semibold" th:text="#{owner.placement}">Placement</label>
                             <select name="placement" class="form-select form-select-sm">
-                                <option value="HOME_SIDEBAR">HOME_SIDEBAR</option>
-                                <option value="HOME_TOP">HOME_TOP</option>
-                                <option value="SEARCH_RESULTS">SEARCH_RESULTS</option>
+                                <option value="HOME_SIDEBAR" th:text="#{owner.homeSidebar}">HOME_SIDEBAR</option>
+                                <option value="HOME_TOP" th:text="#{owner.homeTop}">HOME_TOP</option>
+                                <option value="SEARCH_RESULTS" th:text="#{owner.searchResults}">SEARCH_RESULTS</option>
                             </select>
                         </div>
                         <div class="col-6">
