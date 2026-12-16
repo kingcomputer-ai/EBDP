@@ -9,30 +9,30 @@
     <div class="row g-4">
         <div class="col-lg-4">
             <div class="card ebdp-card p-4">
-                <h5 class="fw-bold mb-3">Add Repair Category</h5>
+                <h5 class="fw-bold mb-3" th:text="#{admin.addRepairCategory}">Add Repair Category</h5>
                 <form th:action="@{/admin/categories}" method="post">
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Category Name</label>
+                        <label class="form-label small fw-semibold" th:text="#{common.categoryName}">Category Name</label>
                         <input type="text" name="categoryName" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Description</label>
+                        <label class="form-label small fw-semibold" th:text="#{common.description}">Description</label>
                         <textarea name="description" class="form-control" rows="3"></textarea>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Bootstrap Icon Class</label>
+                        <label class="form-label small fw-semibold" th:text="#{admin.bootstrapIconClass}">Bootstrap Icon Class</label>
                         <input type="text" name="iconClass" class="form-control" value="bi-tools">
                     </div>
-                    <button type="submit" class="btn btn-ebdp w-100">Create Category</button>
+                    <button type="submit" class="btn btn-ebdp w-100" th:text="#{admin.createCategory}">Create Category</button>
                 </form>
             </div>
         </div>
         <div class="col-lg-8">
             <div class="card ebdp-card p-4">
-                <h5 class="fw-bold mb-3">All Repair Categories</h5>
+                <h5 class="fw-bold mb-3" th:text="#{admin.allCategories}">All Repair Categories</h5>
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
-                        <tr><th>Name</th><th>Status</th><th>Action</th></tr>
+                        <tr><th th:text="#{common.name}">Name</th><th th:text="#{common.status}">Status</th><th th:text="#{common.action}">Action</th></tr>
                     </thead>
                     <tbody>
                         <tr th:each="c : ${categories}">
