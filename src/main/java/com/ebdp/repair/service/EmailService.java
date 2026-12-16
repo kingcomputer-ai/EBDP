@@ -35,7 +35,8 @@ public class EmailService {
 
     public void sendEmail(String to, String subject, String body) {
         if (!isSmtpConfigured()) {
-            log.info("[DEV EMAIL PREVIEW] To: {} | Subject: {} | Body: {}", to, subject, body);
+            // Never log email bodies: password-reset and verification links contain live tokens.
+            log.warn("SMTP is not configured; transactional email was not sent.");
             return;
         }
         SimpleMailMessage message = new SimpleMailMessage();
