@@ -30,8 +30,8 @@
                         <td class="fw-semibold" th:text="${r.customer.user.fullName}">Customer</td>
                         <td th:text="${r.technician != null ? r.technician.user.fullName : #messages.msg('common.unassigned')}">Tech</td>
                         <td th:text="${r.category.categoryName}">Cat</td>
-                        <td th:text="${r.serviceMode.displayName}">Mode</td>
-                        <td><span class="badge" th:classappend="${r.status.badgeClass}" th:text="${r.status.displayName}">Status</span></td>
+                        <td th:text="${#messages.msg('serviceMode.' + r.serviceMode.name())}">Mode</td>
+                        <td><span class="badge" th:classappend="${r.status.badgeClass}" th:text="${#messages.msg('status.' + r.status.name())}">Status</span></td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(requests)}">
                         <td colspan="6" class="table-empty-state"><i class="bi bi-inbox me-2"></i><span th:text="#{admin.noRequests}">No repair requests to display.</span></td>
@@ -58,7 +58,7 @@
                     <tr th:each="a : ${appointments}">
                         <td class="record-id" th:text="'#' + ${a.repairRequest.id}">#1</td>
                         <td class="text-nowrap" th:text="${#temporals.format(a.scheduledDatetime, 'yyyy-MM-dd HH:mm')}">Time</td>
-                        <td><span class="badge appointment-status" th:text="${a.appointmentStatus}">SCHEDULED</span></td>
+                        <td><span class="badge appointment-status" th:text="${#messages.msg('appointment.' + a.appointmentStatus.name())}">SCHEDULED</span></td>
                         <td class="appointment-notes" th:text="${a.notes != null and !a.notes.isBlank() ? a.notes : #messages.msg('common.notAvailable')}">Notes</td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(appointments)}">
