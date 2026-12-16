@@ -7,5 +7,6 @@ public enum RoleName {
     CUSTOMER,
     TECHNICIAN,
     ADMIN,
+    OWNER,
     PLATFORM_OWNER
 }
