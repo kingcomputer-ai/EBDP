@@ -29,8 +29,7 @@ SET created_at = COALESCE(created_at, CURRENT_TIMESTAMP),
     updated_at = COALESCE(updated_at, created_at, CURRENT_TIMESTAMP);
 
 UPDATE public.users
-SET account_status = CASE WHEN enabled THEN 'ACTIVE' ELSE 'SUSPENDED' END
-WHERE account_status IS NULL OR account_status NOT IN ('ACTIVE', 'SUSPENDED');
+SET account_status = CASE WHEN enabled THEN 'ACTIVE' ELSE 'SUSPENDED' END;
 
 -- Keep legacy OWNER accounts distinct from the privileged PLATFORM_OWNER role.
 INSERT INTO public.roles (role_name)
