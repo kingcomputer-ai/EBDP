@@ -7,7 +7,7 @@
 
 <main class="container py-4">
     <a th:href="@{/customer/dashboard}" class="btn btn-sm btn-outline-secondary mb-3">
-        <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        <i class="bi bi-arrow-left me-1"></i><span th:text="#{common.backToDashboard}">Back to Dashboard</span>
     </a>
 
     <div class="row g-4">
@@ -29,12 +29,12 @@
                 <div class="mb-3 p-3 bg-light rounded-3"
                      th:if="${repairRequest.status.name() != 'CANCELLED' && repairRequest.status.name() != 'REJECTED'}">
                     <div class="d-flex justify-content-between small fw-semibold text-muted mb-1">
-                        <span>Submitted</span>
-                        <span>Accepted</span>
-                        <span>Estimate</span>
-                        <span>Confirmed</span>
-                        <span>In Progress</span>
-                        <span>Completed</span>
+                        <span th:text="#{request.submitted}">Submitted</span>
+                        <span th:text="#{request.accepted}">Accepted</span>
+                        <span th:text="#{request.estimate}">Estimate</span>
+                        <span th:text="#{request.confirmed}">Confirmed</span>
+                        <span th:text="#{request.inProgress}">In Progress</span>
+                        <span th:text="#{request.completed}">Completed</span>
                     </div>
                     <div class="progress" style="height: 10px;">
                         <div class="progress-bar bg-teal" role="progressbar"
@@ -45,18 +45,18 @@
 
                 <div class="row g-3 small">
                     <div class="col-md-6">
-                        <strong>Service Mode:</strong> <span th:text="${repairRequest.serviceMode.displayName}">Mode</span><br>
+                        <strong th:text="#{common.serviceModeLabel}">Service Mode:</strong> <span th:text="${repairRequest.serviceMode.displayName}">Mode</span><br>
                         <span th:if="${repairRequest.serviceLocation != null}">
-                            <strong>Location:</strong> <span th:text="${repairRequest.serviceLocation}">Loc</span>
+                            <strong th:text="#{common.locationLabel}">Location:</strong> <span th:text="${repairRequest.serviceLocation}">Loc</span>
                         </span>
                         <span th:if="${repairRequest.workshopDetails != null}">
-                            <strong>Workshop:</strong> <span th:text="${repairRequest.workshopDetails}">Workshop</span>
+                            <strong th:text="#{common.workshop}">Workshop:</strong> <span th:text="${repairRequest.workshopDetails}">Workshop</span>
                         </span>
                     </div>
                     <div class="col-md-6">
-                        <strong>Technician:</strong>
+                        <strong th:text="#{common.technicianLabel}">Technician:</strong>
                         <span th:text="${repairRequest.technician != null ? repairRequest.technician.user.fullName : 'Waiting for assignment'}">Tech</span><br>
-                        <strong>Preferred Time:</strong>
+                        <strong th:text="#{common.preferredTimeLabel}">Preferred Time:</strong>
                         <span th:text="${#temporals.format(repairRequest.preferredDatetime, 'yyyy-MM-dd HH:mm')}">Time</span>
                     </div>
                 </div>
@@ -67,7 +67,7 @@
                     <form th:action="@{/customer/requests/{id}/cancel(id=${repairRequest.id})}" method="post" class="d-inline">
                         <button type="submit" class="btn btn-outline-danger btn-sm"
                                 onclick="return confirm('Are you sure you want to cancel this request?')">
-                            Cancel Request
+                            <span th:text="#{request.cancelRequest}">Cancel Request</span>
                         </button>
                     </form>
                 </div>
@@ -75,13 +75,13 @@
 
             <!-- Cost Estimates -->
             <div class="card ebdp-card p-4 mb-4">
-                <h5 class="fw-bold mb-3">Cost Estimates</h5>
-                <div th:if="${#lists.isEmpty(estimates)}" class="text-muted small">
+                <h5 class="fw-bold mb-3" th:text="#{request.costEstimates}">Cost Estimates</h5>
+                <div th:if="${#lists.isEmpty(estimates)}" class="text-muted small" th:text="#{request.noEstimate}">
                     No cost estimate has been sent yet.
                 </div>
                 <div th:each="est : ${estimates}" class="border rounded-3 p-3 mb-2">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <strong class="fs-5 text-info">Total: ETB <span th:text="${est.totalCost}">0.00</span></strong>
+                        <strong class="fs-5 text-info"><span th:text="#{common.totalETB}">Total: ETB</span> <span th:text="${est.totalCost}">0.00</span></strong>
                         <span class="badge bg-secondary" th:text="${est.customerDecision}">PENDING</span>
                     </div>
                     <p class="small mb-2" th:text="${est.description}">Details</p>
@@ -92,11 +92,11 @@
                          class="d-flex gap-2 mt-2">
                         <form th:action="@{/customer/requests/{id}/estimate/decide(id=${repairRequest.id})}" method="post">
                             <input type="hidden" name="accept" value="true">
-                            <button type="submit" class="btn btn-success btn-sm">Confirm Estimate</button>
+                            <button type="submit" class="btn btn-success btn-sm" th:text="#{request.confirmEstimate}">Confirm Estimate</button>
                         </form>
                         <form th:action="@{/customer/requests/{id}/estimate/decide(id=${repairRequest.id})}" method="post">
                             <input type="hidden" name="accept" value="false">
-                            <button type="submit" class="btn btn-outline-danger btn-sm">Decline</button>
+                            <button type="submit" class="btn btn-outline-danger btn-sm" th:text="#{common.decline}">Decline</button>
                         </form>
                     </div>
                 </div>
@@ -104,9 +104,9 @@
 
             <!-- Messages -->
             <div class="card ebdp-card p-4 mb-4" th:if="${repairRequest.technician != null}">
-                <h5 class="fw-bold mb-3">Messages with Technician</h5>
+                <h5 class="fw-bold mb-3" th:text="#{request.messagesWithTechnician}">Messages with Technician</h5>
                 <div class="mb-3" style="max-height: 260px; overflow-y: auto;">
-                    <div th:if="${#lists.isEmpty(messages)}" class="text-muted small">No messages yet.</div>
+                    <div th:if="${#lists.isEmpty(messages)}" class="text-muted small" th:text="#{common.noMessages}">No messages yet.</div>
                     <div th:each="m : ${messages}" class="p-2 rounded-3 mb-2 bg-light">
                         <div class="d-flex justify-content-between small">
                             <strong th:text="${m.sender.fullName}">Sender</strong>
@@ -116,14 +116,14 @@
                     </div>
                 </div>
                 <form th:action="@{/customer/requests/{id}/message(id=${repairRequest.id})}" method="post" class="d-flex gap-2">
-                    <input type="text" name="messageText" class="form-control" placeholder="Write a message..." required>
-                    <button type="submit" class="btn btn-ebdp">Send</button>
+                    <input type="text" name="messageText" class="form-control" th:placeholder="#{common.writeMessage}" placeholder="Write a message..." required>
+                    <button type="submit" class="btn btn-ebdp" th:text="#{common.send}">Send</button>
                 </form>
             </div>
 
             <!-- Review (Only when COMPLETED) -->
             <div class="card ebdp-card p-4 mb-4" th:if="${repairRequest.status.name() == 'COMPLETED'}">
-                <h5 class="fw-bold mb-3">Rate &amp; Review Service</h5>
+                <h5 class="fw-bold mb-3" th:text="#{request.rateReview}">Rate &amp; Review Service</h5>
                 <div th:if="${existingReview != null}" class="alert alert-success mb-0">
                     <strong>Your Rating: <span th:text="${existingReview.rating}">5</span>/5</strong><br>
                     <span th:text="${existingReview.comment}">Comment</span>
@@ -132,7 +132,7 @@
                       th:action="@{/customer/requests/{id}/review(id=${repairRequest.id})}"
                       th:object="${reviewDto}" method="post">
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Rating (1 to 5)</label>
+                        <label class="form-label fw-semibold" th:text="#{common.ratingOneToFive}">Rating (1 to 5)</label>
                         <select th:field="*{rating}" class="form-select w-auto">
                             <option value="5">5 - Excellent</option>
                             <option value="4">4 - Very Good</option>
@@ -142,10 +142,10 @@
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Review Comment</label>
+                        <label class="form-label fw-semibold" th:text="#{common.reviewComment}">Review Comment</label>
                         <textarea th:field="*{comment}" class="form-control" rows="3" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-ebdp">Submit Review</button>
+                    <button type="submit" class="btn btn-ebdp" th:text="#{common.submitReview}">Submit Review</button>
                 </form>
             </div>
         </div>
@@ -153,7 +153,7 @@
         <!-- Right Sidebar: Status Timeline & Payment -->
         <div class="col-lg-4">
             <div class="card ebdp-card p-4 mb-4">
-                <h5 class="fw-bold mb-3">Status History</h5>
+                <h5 class="fw-bold mb-3" th:text="#{request.statusHistory}">Status History</h5>
                 <div th:each="h : ${historyList}" class="timeline-item">
                     <div class="fw-semibold small" th:text="${h.toStatus.displayName}">Status</div>
                     <div class="text-muted small" th:text="${h.note}">Note</div>
@@ -163,7 +163,7 @@
 
             <div class="card ebdp-card p-4"
                  th:if="${repairRequest.status.name() == 'CUSTOMER_CONFIRMED' || repairRequest.status.name() == 'IN_PROGRESS' || repairRequest.status.name() == 'COMPLETED'}">
-                <h5 class="fw-bold mb-3">Payment Records</h5>
+                <h5 class="fw-bold mb-3" th:text="#{request.paymentRecords}">Payment Records</h5>
                 <div th:each="p : ${payments}" class="border-bottom pb-2 mb-2 small">
                     <strong>ETB <span th:text="${p.amount}">0</span></strong> via <span th:text="${p.paymentMethod}">Method</span>
                     <span class="badge bg-success ms-1" th:text="${p.paymentStatus}">RECORDED</span>
@@ -171,11 +171,11 @@
                 <form th:action="@{/customer/requests/{id}/payment(id=${repairRequest.id})}"
                       th:object="${paymentDto}" method="post" class="mt-3">
                     <div class="mb-2">
-                        <label class="form-label small fw-semibold">Amount (ETB)</label>
+                        <label class="form-label small fw-semibold" th:text="#{common.amountETB}">Amount (ETB)</label>
                         <input type="number" step="0.01" th:field="*{amount}" class="form-control form-control-sm" required>
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small fw-semibold">Payment Method</label>
+                        <label class="form-label small fw-semibold" th:text="#{common.paymentMethod}">Payment Method</label>
                         <select th:field="*{paymentMethod}" class="form-select form-select-sm">
                             <option value="Cash">Cash</option>
                             <option value="Telebirr">Telebirr</option>
@@ -184,10 +184,10 @@
                         </select>
                     </div>
                     <div class="mb-2">
-                        <label class="form-label small fw-semibold">Reference (Optional)</label>
+                        <label class="form-label small fw-semibold" th:text="#{common.referenceOptional}">Reference (Optional)</label>
                         <input type="text" th:field="*{transactionReference}" class="form-control form-control-sm">
                     </div>
-                    <button type="submit" class="btn btn-sm btn-ebdp w-100">Record Payment</button>
+                    <button type="submit" class="btn btn-sm btn-ebdp w-100" th:text="#{common.recordPayment}">Record Payment</button>
                 </form>
             </div>
         </div>
