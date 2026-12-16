@@ -17,7 +17,7 @@
                 <p class="small mb-0" th:text="${r.comment}">Comment</p>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-secondary" th:text="${r.moderationStatus}">VISIBLE</span>
+                <span class="badge bg-secondary" th:text="${#messages.msg('status.' + r.moderationStatus.name())}">VISIBLE</span>
                 <form th:action="@{/admin/reviews/{id}/moderate(id=${r.id})}" method="post">
                     <input type="hidden" name="status" value="VISIBLE">
                     <button type="submit" class="btn btn-sm btn-outline-success" th:text="#{common.show}">Show</button>
