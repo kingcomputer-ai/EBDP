@@ -8,32 +8,32 @@
 <main class="container py-5">
     <div class="row g-4">
         <div class="col-lg-5">
-            <h1 class="fw-bold mb-2">Contact Us</h1>
+            <h1 class="fw-bold mb-2" th:text="#{public.contactTitle}">Contact Us</h1>
             <div class="ebdp-accent-bar mb-4"></div>
-            <p class="text-muted">Have questions about booking a technician or verifying your workshop in Debre Berhan? Reach out to our team.</p>
+            <p class="text-muted" th:text="#{public.contactIntro}">Have questions about booking a technician or verifying your workshop in Debre Berhan? Reach out to our team.</p>
             <div class="card ebdp-card p-4">
-                <p class="mb-2"><i class="bi bi-geo-alt text-info me-2"></i><strong>Location:</strong> Debre Berhan, Ethiopia</p>
-                <p class="mb-2"><i class="bi bi-envelope text-info me-2"></i><strong>Email:</strong> support@ebdp.et</p>
-                <p class="mb-0"><i class="bi bi-telephone text-info me-2"></i><strong>Phone:</strong> +251 11 681 0001</p>
+                <p class="mb-2"><i class="bi bi-geo-alt text-info me-2"></i><strong th:text="#{public.location}">Location:</strong> Debre Berhan, Ethiopia</p>
+                <p class="mb-2"><i class="bi bi-envelope text-info me-2"></i><strong th:text="#{profile.email}">Email:</strong> support@ebdp.et</p>
+                <p class="mb-0"><i class="bi bi-telephone text-info me-2"></i><strong th:text="#{profile.phone}">Phone:</strong> +251 11 681 0001</p>
             </div>
         </div>
         <div class="col-lg-7">
             <div class="card ebdp-card p-4">
-                <h4 class="fw-bold mb-3">Send a Message</h4>
+                <h4 class="fw-bold mb-3" th:text="#{public.sendMessage}">Send a Message</h4>
                 <form th:action="@{/contact}" method="post">
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Your Name</label>
+                        <label class="form-label fw-semibold" th:text="#{public.yourName}">Your Name</label>
                         <input type="text" name="name" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Email Address</label>
+                        <label class="form-label fw-semibold" th:text="#{profile.email}">Email Address</label>
                         <input type="email" name="email" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Message</label>
+                        <label class="form-label fw-semibold" th:text="#{public.message}">Message</label>
                         <textarea name="message" class="form-control" rows="4" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-ebdp px-4">Send Message</button>
+                    <button type="submit" class="btn btn-ebdp px-4" th:text="#{public.sendMessage}">Send Message</button>
                 </form>
             </div>
         </div>

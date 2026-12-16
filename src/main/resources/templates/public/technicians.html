@@ -7,23 +7,23 @@
 
 <main class="container py-4">
     <div class="mb-4">
-        <h2 class="fw-bold mb-1">Find Verified Technicians</h2>
+        <h2 class="fw-bold mb-1" th:text="#{public.findTechnicians}">Find Verified Technicians</h2>
         <div class="ebdp-accent-bar mb-2"></div>
-        <p class="text-muted small">Only administrator-verified and active technicians appear in public search.</p>
+        <p class="text-muted small" th:text="#{public.verifiedOnly}">Only administrator-verified and active technicians appear in public search.</p>
     </div>
 
     <!-- Live Search & Filter Bar -->
     <div class="card ebdp-card p-3 mb-4">
         <form th:action="@{/technicians}" method="get" class="row g-3 align-items-end">
             <div class="col-md-4">
-                <label class="form-label small fw-semibold">Search Name, Workshop, or Area</label>
+                <label class="form-label small fw-semibold" th:text="#{public.searchTechnicians}">Search Name, Workshop, or Area</label>
                 <input type="text" id="liveSearchKeyword" name="keyword" th:value="${keyword}"
                        class="form-control" placeholder="e.g. Laptop, Kebele 04, Abebe...">
             </div>
             <div class="col-md-3">
-                <label class="form-label small fw-semibold">Repair Category</label>
+                <label class="form-label small fw-semibold" th:text="#{public.repairCategory}">Repair Category</label>
                 <select id="liveSearchCategory" name="categoryId" class="form-select">
-                    <option value="">All Categories</option>
+                    <option value="" th:text="#{public.allCategories}">All Categories</option>
                     <option th:each="cat : ${categories}"
                             th:value="${cat.id}"
                             th:text="${cat.categoryName}"
@@ -31,19 +31,19 @@
                 </select>
             </div>
             <div class="col-md-2">
-                <label class="form-label small fw-semibold">Min Rating</label>
+                <label class="form-label small fw-semibold" th:text="#{public.minRating}">Min Rating</label>
                 <select id="liveSearchMinRating" name="minRating" class="form-select">
-                    <option value="">Any</option>
+                    <option value="" th:text="#{public.anyRating}">Any</option>
                     <option value="4" th:selected="${minRating != null && minRating == 4.0}">4+ Stars</option>
                     <option value="3" th:selected="${minRating != null && minRating == 3.0}">3+ Stars</option>
                 </select>
             </div>
             <div class="col-md-2">
-                <label class="form-label small fw-semibold">Sort By</label>
+                <label class="form-label small fw-semibold" th:text="#{public.sortBy}">Sort By</label>
                 <select id="liveSearchSort" name="sort" class="form-select">
-                    <option value="name" th:selected="${sort == 'name'}">Name</option>
-                    <option value="rating" th:selected="${sort == 'rating'}">Top Rated</option>
-                    <option value="experience" th:selected="${sort == 'experience'}">Experience</option>
+                    <option value="name" th:selected="${sort == 'name'}" th:text="#{profile.fullName}">Name</option>
+                    <option value="rating" th:selected="${sort == 'rating'}" th:text="#{public.topRated}">Top Rated</option>
+                    <option value="experience" th:selected="${sort == 'experience'}" th:text="#{profile.experience}">Experience</option>
                 </select>
             </div>
             <div class="col-md-1 d-grid">
@@ -58,7 +58,7 @@
     <div id="techniciansGrid" class="row g-3">
         <div class="col-12" th:if="${#lists.isEmpty(technicians)}">
             <div class="alert alert-info mb-0">
-                <i class="bi bi-info-circle me-2"></i>No verified technicians match your search criteria.
+                <i class="bi bi-info-circle me-2"></i><span th:text="#{public.noTechnicians}">No verified technicians match your search criteria.</span>
             </div>
         </div>
         <div class="col-md-6 col-lg-4" th:each="tech : ${technicians}">
@@ -84,7 +84,7 @@
                             <i class="bi bi-star-fill me-1"></i>
                             <span th:text="${ratings[tech.id] > 0 ? ratings[tech.id] + ' / 5.0' : 'New'}">Rating</span>
                         </span>
-                        <a th:href="@{/technicians/{id}(id=${tech.id})}" class="btn btn-sm btn-ebdp">View &amp; Book</a>
+                        <a th:href="@{/technicians/{id}(id=${tech.id})}" class="btn btn-sm btn-ebdp" th:text="#{public.viewBook}">View &amp; Book</a>
                     </div>
                 </div>
             </div>
