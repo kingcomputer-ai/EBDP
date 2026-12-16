@@ -13,14 +13,14 @@
         <div class="col-lg-9">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Administrator Dashboard</h2>
-            <p class="text-muted small mb-0">Live platform statistics calculated directly from the database.</p>
+            <h2 class="fw-bold mb-1" th:text="#{admin.dashboardTitle}">Administrator Dashboard</h2>
+            <p class="text-muted small mb-0" th:text="#{admin.dashboardIntro}">Live platform statistics calculated directly from the database.</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a th:href="@{/admin/technicians}" class="btn btn-ebdp btn-sm">Verify Technicians</a>
-            <a th:href="@{/admin/requests}" class="btn btn-outline-secondary btn-sm">All Requests</a>
-            <a th:href="@{/admin/reviews}" class="btn btn-outline-secondary btn-sm">Moderate Reviews</a>
-            <a th:href="@{/admin/payments}" class="btn btn-outline-secondary btn-sm">Payments</a>
+            <a th:href="@{/admin/technicians}" class="btn btn-ebdp btn-sm" th:text="#{admin.verifyTechnicians}">Verify Technicians</a>
+            <a th:href="@{/admin/requests}" class="btn btn-outline-secondary btn-sm" th:text="#{admin.allRequests}">All Requests</a>
+            <a th:href="@{/admin/reviews}" class="btn btn-outline-secondary btn-sm" th:text="#{admin.moderateReviews}">Moderate Reviews</a>
+            <a th:href="@{/admin/payments}" class="btn btn-outline-secondary btn-sm" th:text="#{admin.payments}">Payments</a>
         </div>
     </div>
 
@@ -28,54 +28,54 @@
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-4 col-lg-2">
             <div class="card ebdp-card stat-card navy p-3">
-                <small class="text-muted">Total Users</small>
+                <small class="text-muted" th:text="#{admin.totalUsers}">Total Users</small>
                 <h3 class="fw-bold mb-0" th:text="${stats['totalUsers']}">0</h3>
             </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
             <div class="card ebdp-card stat-card p-3">
-                <small class="text-muted">Verified Techs</small>
+                <small class="text-muted" th:text="#{admin.verifiedTechs}">Verified Techs</small>
                 <h3 class="fw-bold mb-0" th:text="${stats['verifiedTechnicians']}">0</h3>
             </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
             <div class="card ebdp-card stat-card gold p-3">
-                <small class="text-muted">Pending Techs</small>
+                <small class="text-muted" th:text="#{admin.pendingTechs}">Pending Techs</small>
                 <h3 class="fw-bold mb-0" th:text="${stats['pendingTechnicians']}">0</h3>
             </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
             <div class="card ebdp-card stat-card navy p-3">
-                <small class="text-muted">Total Requests</small>
+                <small class="text-muted" th:text="#{admin.totalRequests}">Total Requests</small>
                 <h3 class="fw-bold mb-0" th:text="${stats['totalRequests']}">0</h3>
             </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
             <div class="card ebdp-card stat-card p-3">
-                <small class="text-muted">Completed</small>
+                <small class="text-muted" th:text="#{common.completed}">Completed</small>
                 <h3 class="fw-bold mb-0" th:text="${stats['completedRequests']}">0</h3>
             </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
             <div class="card ebdp-card stat-card gold p-3">
-                <small class="text-muted">Open Complaints</small>
+                <small class="text-muted" th:text="#{admin.openComplaints}">Open Complaints</small>
                 <h3 class="fw-bold mb-0" th:text="${stats['openComplaints']}">0</h3>
             </div>
         </div>
     </div>
 
     <div class="card ebdp-card p-4">
-        <h5 class="fw-bold mb-3">Recent Repair Requests</h5>
+        <h5 class="fw-bold mb-3" th:text="#{admin.recentRequests}">Recent Repair Requests</h5>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
                         <th>#</th>
-                        <th>Customer</th>
-                        <th>Technician</th>
-                        <th>Category</th>
-                        <th>Mode</th>
-                        <th>Status</th>
+                        <th th:text="#{common.customer}">Customer</th>
+                        <th th:text="#{common.technician}">Technician</th>
+                        <th th:text="#{common.category}">Category</th>
+                        <th th:text="#{common.mode}">Mode</th>
+                        <th th:text="#{common.status}">Status</th>
                     </tr>
                 </thead>
                 <tbody>
