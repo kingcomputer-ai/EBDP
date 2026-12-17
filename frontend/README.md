@@ -38,7 +38,7 @@ Do not deploy with the local fallback. A real Render backend URL and matching ba
 - Homepage imagery is currently requested from the Spring backend; image files have not yet been moved to Vercel's static assets.
 - The React frontend includes the homepage and an `/about` route using the preserved design classes. Category counts, customer reviews, sponsored campaigns, partner ads, and About page statistics are connected; full visual and translation parity still require verification.
 - Search, technician profiles, contact form submission, registration, login, and booking still route to the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
-- The latest completed homepage CI run passed backend packaging, Vite production build, and Playwright browser/responsive smoke tests. The newest run adds an About route assertion and is still pending; Maven tests have also passed on the previous code baseline.
+- CI passed on app commit `425aaf383ece4d29fec16a38f18c4888bfa9d4fb`: backend packaging, Vite production build, Playwright homepage/About browser and responsive smoke tests, and Maven tests.
 
 ## Security and cutover
 
