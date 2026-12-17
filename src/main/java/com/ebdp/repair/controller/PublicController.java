@@ -251,8 +251,14 @@ public class PublicController {
         stats.put("completedRepairs", requestRepository.countByStatus(RepairStatus.COMPLETED));
         stats.put("categories", categories.size());
 
+        Map<Long, Long> sidebarCategoryCounts = new LinkedHashMap<>();
+        technicianRepository.countPublicTechniciansByCategory(
+                VerificationStatus.VERIFIED, com.ebdp.repair.entity.enums.AccountStatus.ACTIVE)
+                .forEach(row -> sidebarCategoryCounts.put((Long) row[0], (Long) row[1]));
+
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("stats", stats);
+        response.put("sidebarCategoryCounts", sidebarCategoryCounts);
         response.put("technicians", technicianItems);
         response.put("categories", categories.stream()
                 .map(category -> {
