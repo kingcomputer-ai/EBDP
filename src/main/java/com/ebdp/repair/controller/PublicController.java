@@ -260,6 +260,19 @@ public class PublicController {
         response.put("stats", stats);
         response.put("sidebarCategoryCounts", sidebarCategoryCounts);
         response.put("technicians", technicianItems);
+        response.put("recentReviews", reviewRepository.findAllByOrderByCreatedAtDesc().stream()
+                .filter(review -> review.getModerationStatus() == ModerationStatus.VISIBLE)
+                .limit(6)
+                .map(review -> {
+                    Map<String, Object> item = new LinkedHashMap<>();
+                    item.put("id", review.getId());
+                    item.put("rating", review.getRating());
+                    item.put("comment", review.getComment());
+                    item.put("customerName", review.getCustomer().getUser().getFullName());
+                    item.put("technicianName", review.getTechnician().getUser().getFullName());
+                    return item;
+                })
+                .toList());
         response.put("categories", categories.stream()
                 .map(category -> {
                     Map<String, Object> item = new LinkedHashMap<>();
