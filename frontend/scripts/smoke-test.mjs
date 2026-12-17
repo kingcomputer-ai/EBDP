@@ -52,6 +52,7 @@ await page.goto("http://127.0.0.1:4173/technicians?keyword=Demo&categoryId=1&min
 await page.getByRole("heading", { name: "Find Verified Technicians" }).waitFor();
 await page.getByText("Demo Technician", { exact: true }).waitFor();
 if (!technicianApiUrl.includes("keyword=Demo") || !technicianApiUrl.includes("categoryId=1") || !technicianApiUrl.includes("minRating=4") || !technicianApiUrl.includes("sort=rating")) throw new Error(`Technician filters were not passed to the public API: ${technicianApiUrl}`);
+await page.setViewportSize({ width: 1365, height: 900 });
 await page.getByRole("button", { name: "አማ" }).click();
 if (!(await page.getByRole("heading", { name: "የተረጋገጡ ቴክኒሻኖችን ያግኙ" }).count())) throw new Error("Technician directory Amharic translation did not render");
 if (errors.length) throw new Error(`Browser errors: ${errors.join("; ")}`);
