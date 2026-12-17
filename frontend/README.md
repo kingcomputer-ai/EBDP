@@ -1,6 +1,6 @@
-# EBDP React frontend prototype
+# EBDP React frontend — original homepage migration in progress
 
-This is a Vite + React prototype for a separate frontend. It is **not yet a complete replacement** for the original Spring Boot + Thymeleaf application. The original production UI remains in `src/main/resources/templates/` and its assets remain in `src/main/resources/static/`.
+This Vite + React frontend is being used to migrate the original public homepage to Vercel while preserving the existing EBDP design system. The original Spring Boot + Thymeleaf application remains the production UI and source of truth until migration and acceptance checks are complete.
 
 ## Local development
 
@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Create a local `.env.local` from `.env.example` if you need to point the prototype at a different backend.
+Set `VITE_BACKEND_URL` in `.env.local` to the Spring Boot backend origin. For local development the app falls back to `http://localhost:8080`.
 
 ## Production build
 
@@ -19,24 +19,31 @@ npm run build
 
 Vite writes the production site to `dist/`.
 
-## Optional Vercel preview
-
-If you intentionally want to publish this prototype for preview, import the repository and set:
+## Vercel preview configuration
 
 - Framework preset: Vite
 - Root directory: `frontend`
 - Build command: `npm run build`
 - Output directory: `dist`
 - Production branch: `main`
+- Environment variable: `VITE_BACKEND_URL` = public HTTPS origin of the deployed Spring Boot backend, without a trailing slash.
 
-Set `VITE_BACKEND_URL` to the public HTTPS origin of the deployed Spring Boot backend, without a trailing slash. The current default in `src/App.jsx` is a fallback only; confirm the real Render service URL before publishing.
+Do not deploy with the local fallback. A real Render backend URL and matching backend CORS origin must be configured first.
 
-## Important limitations
+## Migration status
 
-- The React prototype uses a different visual design. It does not reproduce the original Thymeleaf homepage.
-- Login, registration, technician search, about, and contact links still navigate to Spring Boot-rendered routes on the backend.
-- Authenticated workflows have not been migrated into a secure cross-origin API.
-- Do not treat this Vercel preview as a production cutover or disable Spring Security CSRF to make it work.
-- Do not put database credentials, OAuth secrets, SMTP credentials, or API keys in Vercel frontend variables or source code. Only public configuration such as the backend base URL belongs here.
+- The Vercel homepage now uses the preserved original `ebdp-*` design CSS, design tokens, responsive styles, Bootstrap 5.3.3, and Bootstrap Icons 1.11.3.
+- Homepage statistics, categories, and featured technician data come from `GET /api/public/home`.
+- The category drawer has open/close, backdrop, Escape, and focus-return behavior.
+- Homepage imagery is currently requested from the Spring backend; image files have not yet been moved to Vercel's static assets.
+- This is an initial homepage port, not yet a pixel-identical conversion of every Thymeleaf fragment. Shared navigation/footer, translations, category counts, customer reviews, sponsored campaigns, and partner ads remain to be migrated.
+- Search, technician profiles, registration, login, and booking still route to the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
 
-Keep the existing Thymeleaf UI on Render until the original pages and their behavior have been migrated and tested.
+## Security and cutover
+
+- Do not disable CSRF, weaken role checks, or enable permissive credentialed CORS.
+- Do not place database credentials, OAuth secrets, SMTP credentials, or API keys in Vercel frontend variables or source code.
+- Keep authenticated workflows on the Spring backend until a session-aware migration is designed and tested.
+- Do not point the production domain at this frontend until visual regression, functional, and security acceptance checks pass.
+
+No Render or Vercel deployment has been performed yet.
