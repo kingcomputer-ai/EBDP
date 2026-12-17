@@ -40,7 +40,7 @@ The React homepage now consumes these public fields. It also has an EN/Amharic c
 4. Implement the category drawer, category filtering, locale switching, and responsive navigation using the existing behavior and markup.
 5. Extend the public API only for data the page actually needs. Keep ad click tracking and destination validation on the backend; do not expose ad destinations as arbitrary client redirects.
 6. Verify mobile/desktop screenshots against the current Render homepage, test empty/loading/error states, and verify every link and search query.
-7. Migrate technician directory/profile and public about/contact/auth pages before changing the Vercel domain routing. Authenticated dashboards and forms require a separate session/CSRF-aware plan.
+7. Migrate technician directory/profile and public contact/auth pages before changing the Vercel domain routing. The About page is now available in the React frontend; contact form submission and authenticated dashboards remain on the Spring backend until a session/CSRF-aware plan is implemented.
 
 ## Security and cutover constraints
 
@@ -72,9 +72,9 @@ The React homepage now consumes these public fields. It also has an EN/Amharic c
 - Category drawer grouping now follows the original Thymeleaf name rules (Computer/Mobile/Television; Refrigerator; Electrical/Plumbing/Furniture; Vehicle; remaining categories).
 - Sponsored campaigns and partner ads are rendered only when the API returns eligible active records. Ad clicks pass through the backend tracking endpoint; raw ad destinations remain private.
 - An EN/Amharic toggle is implemented for the hero, main navigation, category directory, process steps, service modes, benefits, platform sections, and the migrated footer/navigation content. Some shared labels and dynamic server-provided content may still require translation parity.
-- A Playwright smoke test now checks homepage content, sponsored modules, category drawer opening, Amharic switching, and mobile horizontal overflow in CI.
+- A Playwright smoke test checks homepage content, sponsored modules, category drawer opening, Amharic switching, mobile horizontal overflow, and the About page's API-backed statistics in CI.
 - Original image files are still served from the Spring backend using `VITE_BACKEND_URL`; they have not yet been copied into Vercel's static asset tree.
-- The React page is an initial port of the homepage structure, not yet a pixel-identical conversion of every Thymeleaf fragment. The shared Thymeleaf navbar/footer and complete message-bundle translation parity still need migration.
+- The React frontend now includes the homepage and an About route using the preserved design classes and shared React navbar/footer. It is not yet a pixel-identical conversion of every Thymeleaf fragment; complete message-bundle translation parity and visual comparison still need migration.
 - Search, profiles, registration, login, and booking links currently route back to the Spring backend. This intentionally preserves the existing authentication and CSRF protections.
-- Playwright CI browser smoke tests passed on commit `a6b3f92854803311029bbae79c396d859f30025d`, including homepage content, category drawer, Amharic toggle, and mobile horizontal-overflow checks. The later accessibility/empty-state changes on `56cde6e7001b9a0724050467a13103309f7303bc` are undergoing a fresh CI run.
+- Playwright CI browser smoke tests passed on commit `a1ce098abfe5b54948d8596755aebc2e380f356f`, including homepage content, category drawer, Amharic toggle, and mobile horizontal-overflow checks. The About route and its dedicated browser assertions are now included in the newest CI run for commit `3ab280719701606a7359e850ff541d9ec7eab049`.
 - No Render or Vercel deployment has been performed.
