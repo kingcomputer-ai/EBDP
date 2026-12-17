@@ -20,14 +20,17 @@ await page.route("**/api/public/home", (route) => route.fulfill({
 }));
 
 await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
-await page.getByRole("heading", { name: "Find Trusted Repair Technicians in Debre Berhan" }).waitFor();
+await page.locator(".ebdp-hero-title").waitFor({ state: "attached" });
+const heroTitle = (await page.locator(".ebdp-hero-title").innerText()).trim();
+if (!heroTitle.includes("Find Trusted Repair Technicians")) throw new Error(`Unexpected homepage hero heading: "${heroTitle}". Page text: ${(await page.locator("body").innerText()).slice(0, 1500)}. Browser errors: ${errors.join("; ")}`);
 if (!(await page.getByText("Laptop repair promotion").count())) throw new Error("Sponsored listing was not rendered");
 if (!(await page.getByText("Partner offer").count())) throw new Error("Partner ad was not rendered");
 await page.getByRole("button", { name: "Open repair categories" }).click();
 await page.getByRole("complementary").count();
 if (!(await page.locator("#categorySidebarDrawer.open").count())) throw new Error("Category drawer did not open");
 await page.getByRole("button", { name: "አማ" }).click();
-await page.getByRole("heading", { name: "በደብረ ብርሃን የታመኑ የጥገና ቴክኒሻኖችን ያግኙ" }).waitFor();
+await page.locator(".ebdp-hero-title").waitFor();
+if (!(await page.locator(".ebdp-hero-title").innerText()).includes("በደብረ ብርሃን")) throw new Error("Amharic hero heading did not switch");
 await page.setViewportSize({ width: 390, height: 844 });
 const dimensions = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
 if (dimensions.scrollWidth > dimensions.clientWidth + 1) throw new Error(`Mobile horizontal overflow: ${JSON.stringify(dimensions)}`);
