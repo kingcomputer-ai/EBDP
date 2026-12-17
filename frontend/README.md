@@ -33,7 +33,7 @@ Do not deploy with the local fallback. A real Render backend URL and matching ba
 
 ## Migration status
 
-- The Vercel homepage now uses the preserved original `ebdp-*` design CSS, design tokens, responsive styles, Bootstrap 5.3.3, and Bootstrap Icons 1.11.3.
+- The Vercel homepage now uses the preserved original `ebdp-*` design CSS, design tokens, responsive styles, Bootstrap 5.3.3, and Bootstrap Icons 1.11.3. The copied `tokens.css`, `style.css`, `category-sidebar.css`, `responsive.css`, `category-sidebar.js`, and `ebdp.js` were compared against the original Spring static assets and are byte-for-byte identical; React currently owns the interactive drawer behavior.
 - Homepage statistics, categories, and featured technician data come from `GET /api/public/home`.
 - The category drawer has open/close, backdrop, Escape, and focus-return behavior.
 - Homepage imagery is currently requested from the Spring backend; image files have not yet been moved to Vercel's static assets.
