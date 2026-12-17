@@ -40,7 +40,7 @@ The React homepage now consumes these public fields. It also has an EN/Amharic c
 4. Implement the category drawer, category filtering, locale switching, and responsive navigation using the existing behavior and markup.
 5. Extend the public API only for data the page actually needs. Keep ad click tracking and destination validation on the backend; do not expose ad destinations as arbitrary client redirects.
 6. Verify mobile/desktop screenshots against the current Render homepage, test empty/loading/error states, and verify every link and search query.
-7. Migrate technician directory/profile and public contact/auth pages before changing the Vercel domain routing. The About, Contact information, Technician Directory, and public Technician Profile pages are now available in the React frontend. Contact message submission, login/register, logout, notifications, and authenticated role-specific navigation remain on Spring until a session/CSRF-aware plan is implemented.
+7. Migrate technician directory/profile and public contact/auth pages before changing the Vercel domain routing. The About, Contact information, Technician Directory, and public Technician Profile pages are now available in the React frontend. Contact message submission, login/register, logout, notifications, and authenticated role-specific navigation remain on Spring until a session/CSRF-aware plan is implemented. An authenticated minimal session endpoint has been added and tested, but is not yet wired to React because cross-origin session and CSRF behavior still needs an explicit deployment design.
 
 ## Security and cutover constraints
 
