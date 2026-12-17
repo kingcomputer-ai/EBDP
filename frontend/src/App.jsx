@@ -35,32 +35,50 @@ function App() {
 
   useEffect(() => {
     let active = true;
-    fetch(`${BACKEND}/api/public/categories`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && Array.isArray(data) && data.length > 0) {
-          setCategories(
-            data.map((c) => ({
-              id: c.id,
-              name: c.name,
-              description: c.description || "",
-              icon: iconForCategory(c.name),
-            }))
-          );
-        }
-      })
-      .catch(() => {});
 
-    fetch(`${BACKEND}/api/public/technicians?sort=rating`)
-      .then((res) => (res.ok ? res.json() : null))
+    // Prefer the combined homepage endpoint to avoid multiple round trips.
+    fetch(`${BACKEND}/api/public/home`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Homepage API unavailable");
+        return res.json();
+      })
       .then((data) => {
-        if (active && Array.isArray(data)) {
-          setTechnicians(data.slice(0, 6));
-          setTechsLoaded(true);
+        if (!active) return;
+        if (Array.isArray(data.categories) && data.categories.length > 0) {
+          setCategories(data.categories.map((category) => ({
+            id: category.id,
+            name: category.name,
+            description: category.description || "",
+            icon: iconForCategory(category.name),
+          })));
         }
+        if (Array.isArray(data.technicians)) {
+          setTechnicians(data.technicians.slice(0, 6));
+        }
+        setTechsLoaded(true);
       })
       .catch(() => {
-        if (active) setTechsLoaded(true);
+        // Keep older backend versions compatible while the new endpoint rolls out.
+        Promise.all([
+          fetch(`${BACKEND}/api/public/categories`).then((res) => res.ok ? res.json() : []),
+          fetch(`${BACKEND}/api/public/technicians?sort=rating`).then((res) => res.ok ? res.json() : []),
+        ])
+          .then(([categoryData, technicianData]) => {
+            if (!active) return;
+            if (Array.isArray(categoryData) && categoryData.length > 0) {
+              setCategories(categoryData.map((category) => ({
+                id: category.id,
+                name: category.name,
+                description: category.description || "",
+                icon: iconForCategory(category.name),
+              })));
+            }
+            if (Array.isArray(technicianData)) setTechnicians(technicianData.slice(0, 6));
+          })
+          .catch(() => {})
+          .finally(() => {
+            if (active) setTechsLoaded(true);
+          });
       });
 
     return () => {
