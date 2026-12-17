@@ -41,6 +41,19 @@ await page.goto("http://127.0.0.1:4173/about", { waitUntil: "domcontentloaded" }
 await page.getByRole("heading", { name: "About EBDP Smart Repair" }).waitFor();
 if (!(await page.getByText("18", { exact: true }).count())) throw new Error("About page verified technician statistic was not rendered");
 if (!(await page.getByText("76", { exact: true }).count())) throw new Error("About page completed repair statistic was not rendered");
+let technicianApiUrl = "";
+await page.route("**/api/public/technicians**", (route) => {
+  technicianApiUrl = route.request().url();
+  return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([
+    { id: 4, fullName: "Demo Technician", workshopName: "Demo Workshop", serviceArea: "Kebele 03", experienceYears: 5, rating: 4.8, specialties: ["Computer & Laptop Repair"] }
+  ]) });
+});
+await page.goto("http://127.0.0.1:4173/technicians?keyword=Demo&categoryId=1&minRating=4&sort=rating", { waitUntil: "domcontentloaded" });
+await page.getByRole("heading", { name: "Find Verified Technicians" }).waitFor();
+await page.getByText("Demo Technician", { exact: true }).waitFor();
+if (!technicianApiUrl.includes("keyword=Demo") || !technicianApiUrl.includes("categoryId=1") || !technicianApiUrl.includes("minRating=4") || !technicianApiUrl.includes("sort=rating")) throw new Error(`Technician filters were not passed to the public API: ${technicianApiUrl}`);
+await page.getByRole("button", { name: "አማ" }).click();
+if (!(await page.getByRole("heading", { name: "የተረጋገጡ ቴክኒሻኖችን ያግኙ" }).count())) throw new Error("Technician directory Amharic translation did not render");
 if (errors.length) throw new Error(`Browser errors: ${errors.join("; ")}`);
 await browser.close();
-console.log("Homepage and About browser smoke tests passed: content, sponsored modules, drawer, Amharic toggle, mobile overflow, About page and live statistics.");
+console.log("Homepage, About, and Technician Directory browser smoke tests passed: content, live filters, Amharic, sponsored modules, drawer, and mobile layout.");
