@@ -36,6 +36,11 @@ if (!(await page.locator(".ebdp-hero-title").innerText()).includes("በደብረ
 await page.setViewportSize({ width: 390, height: 844 });
 const dimensions = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
 if (dimensions.scrollWidth > dimensions.clientWidth + 1) throw new Error(`Mobile horizontal overflow: ${JSON.stringify(dimensions)}`);
+await page.getByRole("button", { name: "EN" }).click();
+await page.goto("http://127.0.0.1:4173/about", { waitUntil: "domcontentloaded" });
+await page.getByRole("heading", { name: "About EBDP Smart Repair" }).waitFor();
+if (!(await page.getByText("18", { exact: true }).count())) throw new Error("About page verified technician statistic was not rendered");
+if (!(await page.getByText("76", { exact: true }).count())) throw new Error("About page completed repair statistic was not rendered");
 if (errors.length) throw new Error(`Browser errors: ${errors.join("; ")}`);
 await browser.close();
-console.log("Homepage browser smoke test passed: content, sponsored modules, drawer, Amharic toggle, mobile overflow.");
+console.log("Homepage and About browser smoke tests passed: content, sponsored modules, drawer, Amharic toggle, mobile overflow, About page and live statistics.");
