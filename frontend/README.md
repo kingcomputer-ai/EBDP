@@ -36,9 +36,9 @@ Do not deploy with the local fallback. A real Render backend URL and matching ba
 - Homepage statistics, categories, and featured technician data come from `GET /api/public/home`.
 - The category drawer has open/close, backdrop, Escape, and focus-return behavior.
 - Homepage imagery is currently requested from the Spring backend; image files have not yet been moved to Vercel's static assets.
-- This is an initial homepage port, not yet a pixel-identical conversion of every Thymeleaf fragment. Category counts, customer reviews, sponsored campaigns, and partner ads are now connected; shared navigation/footer and several homepage strings have been translated, but full visual and translation parity still require verification.
-- Search, technician profiles, registration, login, and booking still route to the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
-- The latest completed CI run passed backend packaging, Vite production build, Playwright browser/responsive smoke tests, and Maven tests. New accessibility and localized empty-state changes are awaiting their own CI result.
+- The React frontend includes the homepage and an `/about` route using the preserved design classes. Category counts, customer reviews, sponsored campaigns, partner ads, and About page statistics are connected; full visual and translation parity still require verification.
+- Search, technician profiles, contact form submission, registration, login, and booking still route to the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
+- The latest completed homepage CI run passed backend packaging, Vite production build, and Playwright browser/responsive smoke tests. The newest run adds an About route assertion and is still pending; Maven tests have also passed on the previous code baseline.
 
 ## Security and cutover
 
