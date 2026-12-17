@@ -37,8 +37,8 @@ const amLoginHref = await page.getByRole("link", { name: "ግባ" }).getAttribut
 const amRegisterHref = await page.getByRole("link", { name: "ይመዝገቡ", exact: true }).getAttribute("href");
 if (!amLoginHref.endsWith("/login?lang=am") || !amRegisterHref.endsWith("/register?lang=am")) throw new Error("Amharic language was not preserved when handing off to secure login/register");
 await page.getByRole("button", { name: "EN" }).click();
-const enLoginHref = await page.getByRole("link", { name: "Login" }).getAttribute("href");
-const enRegisterHref = await page.getByRole("link", { name: "Register" }).getAttribute("href");
+const enLoginHref = await page.getByRole("link", { name: "Login", exact: true }).getAttribute("href");
+const enRegisterHref = await page.getByRole("link", { name: "Register", exact: true }).getAttribute("href");
 if (!enLoginHref.endsWith("/login") || !enRegisterHref.endsWith("/register")) throw new Error("English secure login/register handoff links are incorrect");
 await page.setViewportSize({ width: 390, height: 844 });
 const dimensions = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
