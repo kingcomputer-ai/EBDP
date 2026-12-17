@@ -26,6 +26,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
@@ -37,6 +38,8 @@ import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
@@ -269,6 +272,23 @@ class EbdpBusinessRulesAndSecurityTest {
                 .andExpect(content().string(containsString("/css/dashboard.css")))
                 .andExpect(content().string(containsString("/css/category-sidebar.css")))
                 .andExpect(content().string(containsString("/css/responsive.css")));
+    }
+
+    @Test
+    void authenticatedSessionEndpointReturnsOnlySafeRoleNavigationData() throws Exception {
+        User customer = userRepository.findByEmailIgnoreCase("customer@ebdp.et").orElseThrow();
+        CustomUserDetails principal = new CustomUserDetails(customer);
+        var authentication = new UsernamePasswordAuthenticationToken(
+                principal, null, principal.getAuthorities());
+
+        mockMvc.perform(get("/api/account/session").with(authentication(authentication)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.authenticated").value(true))
+                .andExpect(jsonPath("$.displayName").value(customer.getFullName()))
+                .andExpect(jsonPath("$.role").value("CUSTOMER"))
+                .andExpect(jsonPath("$.unreadNotifications").isNumber())
+                .andExpect(jsonPath("$.email").doesNotExist())
+                .andExpect(jsonPath("$.userId").doesNotExist());
     }
 
     @Test
