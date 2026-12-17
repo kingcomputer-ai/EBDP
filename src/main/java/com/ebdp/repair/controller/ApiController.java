@@ -19,6 +19,21 @@ public class ApiController {
         this.notificationService = notificationService;
     }
 
+    /**
+     * Returns the minimum identity and role information needed to render an
+     * authenticated navigation bar. This endpoint is protected by the
+     * application-wide authenticated-route rule in SecurityConfig.
+     */
+    @GetMapping("/account/session")
+    public Map<String, Object> session(@AuthenticationPrincipal CustomUserDetails user) {
+        return Map.of(
+                "authenticated", true,
+                "displayName", user.getFullName(),
+                "role", user.getRoleName().name(),
+                "unreadNotifications", notificationService.countUnread(user.getUserId())
+        );
+    }
+
     @GetMapping("/notifications/unread-count")
     public Map<String, Long> unreadCount(@AuthenticationPrincipal CustomUserDetails user) {
         if (user == null) {
