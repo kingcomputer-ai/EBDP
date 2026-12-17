@@ -4,7 +4,7 @@ import "./original-ui/style.css";
 import "./original-ui/category-sidebar.css";
 import "./original-ui/responsive.css";
 
-const BACKEND = (import.meta.env.VITE_BACKEND_URL || "https://ebdp-backend-production.onrender.com").replace(/\/$/, "");
+const BACKEND = (import.meta.env.VITE_BACKEND_URL || "http://localhost:8080").replace(/\/$/, "");
 const IMAGE = (path) => path ? (path.startsWith("http") ? path : `${BACKEND}${path.startsWith("/") ? "" : "/"}${path}`) : "";
 
 const groups = [
@@ -92,7 +92,7 @@ function App() {
         </div>
       </header>
 
-      <div className="category-sidebar-backdrop" onClick={closeDrawer} aria-hidden={!drawerOpen} />
+      <div className={`category-sidebar-backdrop ${drawerOpen ? "show" : ""}`} onClick={closeDrawer} aria-hidden={!drawerOpen} />
       <aside ref={drawer} id="categorySidebarDrawer" className={`category-sidebar-drawer ${drawerOpen ? "open" : ""}`} aria-hidden={!drawerOpen} aria-label="Repair categories">
         <div className="category-sidebar-header"><div className="d-flex align-items-center gap-2 fw-semibold"><i className="bi bi-grid" /> All Repair Categories</div><button ref={closeButton} type="button" onClick={closeDrawer} className="category-sidebar-close" aria-label="Close categories"><i className="bi bi-x-lg" /></button></div>
         <div className="category-sidebar-body">
