@@ -1,0 +1,36 @@
+import { chromium } from "playwright";
+
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+const errors = [];
+page.on("pageerror", (error) => errors.push(error.message));
+
+await page.route("**/api/public/home", (route) => route.fulfill({
+  status: 200,
+  contentType: "application/json",
+  body: JSON.stringify({
+    stats: { customers: 120, verifiedTechnicians: 18, completedRepairs: 76, categories: 9 },
+    categories: [{ id: 1, name: "Computer & Laptop Repair", description: "Computer services", iconClass: "bi-laptop", imageUrl: "/images/cat-computer.jpg" }],
+    sidebarCategoryCounts: { "1": 5 },
+    technicians: [{ id: 4, fullName: "Demo Technician", workshopName: "Demo Workshop", serviceArea: "Kebele 03", experienceYears: 5, rating: 4.8, completedJobs: 12 }],
+    recentReviews: [{ id: 8, rating: 5, comment: "Excellent service", customerName: "Demo Customer", technicianName: "Demo Technician" }],
+    featuredListings: [{ id: 2, technicianId: 4, technicianName: "Demo Technician", workshopName: "Demo Workshop", campaignTitle: "Laptop repair promotion" }],
+    homeAds: [{ id: 3, advertiserName: "Demo Partner", title: "Partner offer", imageUrl: "/images/partner.webp", clickUrl: "/ads/click/3" }]
+  })
+}));
+
+await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
+await page.getByRole("heading", { name: "Find Trusted Repair Technicians in Debre Berhan" }).waitFor();
+if (!(await page.getByText("Laptop repair promotion").count())) throw new Error("Sponsored listing was not rendered");
+if (!(await page.getByText("Partner offer").count())) throw new Error("Partner ad was not rendered");
+await page.getByRole("button", { name: "Open repair categories" }).click();
+await page.getByRole("complementary").count();
+if (!(await page.locator("#categorySidebarDrawer.open").count())) throw new Error("Category drawer did not open");
+await page.getByRole("button", { name: "አማ" }).click();
+await page.getByRole("heading", { name: "በደብረ ብርሃን የታመኑ የጥገና ቴክኒሻኖችን ያግኙ" }).waitFor();
+await page.setViewportSize({ width: 390, height: 844 });
+const dimensions = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
+if (dimensions.scrollWidth > dimensions.clientWidth + 1) throw new Error(`Mobile horizontal overflow: ${JSON.stringify(dimensions)}`);
+if (errors.length) throw new Error(`Browser errors: ${errors.join("; ")}`);
+await browser.close();
+console.log("Homepage browser smoke test passed: content, sponsored modules, drawer, Amharic toggle, mobile overflow.");
