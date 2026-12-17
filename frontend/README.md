@@ -22,6 +22,7 @@ Vite writes the production site to `dist/`.
 ## Vercel preview configuration
 
 - Framework preset: Vite
+- `vercel.json` rewrites public React routes such as `/about` and `/technicians` to `index.html` so direct links and refreshes resolve in the SPA.
 - Root directory: `frontend`
 - Build command: `npm run build`
 - Output directory: `dist`
@@ -37,8 +38,8 @@ Do not deploy with the local fallback. A real Render backend URL and matching ba
 - The category drawer has open/close, backdrop, Escape, and focus-return behavior.
 - Homepage imagery is currently requested from the Spring backend; image files have not yet been moved to Vercel's static assets.
 - The React frontend includes the homepage, `/about`, and `/technicians` routes using the preserved design classes. The directory uses the public API for verified technicians and supports keyword, category, minimum-rating, and sort filters in English and Amharic. The public technician profile still routes to Spring; full visual and translation parity remain to be verified.
-- Search, technician profiles, contact form submission, registration, login, and booking still route to the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
-- CI passed on app commit `425aaf383ece4d29fec16a38f18c4888bfa9d4fb`: backend packaging, Vite production build, Playwright homepage/About browser and responsive smoke tests, and Maven tests.
+- Technician directory search now runs in React through the public API. Technician profile detail, contact form submission, registration, login, and booking still use the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
+- CI passed on commit `0fd5cc1de28055e0f03196aa6749cbb05c927470`: backend packaging, Vite production build, Playwright homepage/About/Technician Directory browser tests (including filter query parameters and Amharic rendering), and Maven tests.
 
 ## Security and cutover
 
