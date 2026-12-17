@@ -76,5 +76,5 @@ The React homepage now consumes these public fields. It also has an EN/Amharic c
 - Original image files are still served from the Spring backend using `VITE_BACKEND_URL`; they have not yet been copied into Vercel's static asset tree.
 - The React frontend now includes the homepage and an About route using the preserved design classes and shared React navbar/footer. It is not yet a pixel-identical conversion of every Thymeleaf fragment; complete message-bundle translation parity and visual comparison still need migration.
 - Search, profiles, registration, login, and booking links currently route back to the Spring backend. This intentionally preserves the existing authentication and CSRF protections.
-- Playwright CI browser smoke tests passed on commit `a1ce098abfe5b54948d8596755aebc2e380f356f`, including homepage content, category drawer, Amharic toggle, and mobile horizontal-overflow checks. The About route and its dedicated browser assertions are now included in the newest CI run for commit `3ab280719701606a7359e850ff541d9ec7eab049`.
+- CI passed on app commit `425aaf383ece4d29fec16a38f18c4888bfa9d4fb`: Vite production build, backend compile/package, Playwright homepage/About browser and mobile smoke tests, and Maven tests. The browser test covers About page API-backed stats.
 - No Render or Vercel deployment has been performed.
