@@ -59,11 +59,11 @@ If Google OAuth is enabled, add this authorized redirect URI in Google Cloud:
 
 The original UI is rendered by Thymeleaf templates under `src/main/resources/templates/`. Vercel does not run those templates or Spring MVC controllers. The repository also contains a separate `frontend/` React/Vite project, but it still links back to server-rendered backend pages and is not a complete replacement for the original application.
 
-To preserve the original design, the Thymeleaf pages must be migrated into static/client-rendered pages while retaining the existing CSS, JavaScript behavior, and image assets. Server-rendered values, login/session behavior, role-specific pages, forms, and protected workflows need compatible backend API interactions. The current public JSON API only covers categories and technician search; authenticated workflows are not yet a complete cross-origin API.
+To preserve the original design, the Thymeleaf pages must be migrated into static/client-rendered pages while retaining the existing CSS, JavaScript behavior, and image assets. Server-rendered values, login/session behavior, role-specific pages, forms, and protected workflows need compatible backend API interactions. The public JSON API currently includes `GET /api/public/home` (homepage stats, featured technicians, and categories), `GET /api/public/categories`, and `GET /api/public/technicians`. The separate React/Vite prototype now prefers the combined homepage endpoint and falls back to the two older public endpoints for compatibility. Authenticated workflows are not yet a complete cross-origin API.
 
 Current Spring Security uses form login, server sessions, and CSRF protection. Current CORS mappings are limited to `/api/public/**` and the health endpoint. Do not disable CSRF or enable wildcard credentialed CORS as a shortcut.
 
-Do not point Vercel at the existing `frontend/` folder and treat it as a finished deployment. That would publish an incomplete frontend and could break navigation and user workflows.
+Vercel configuration for the existing prototype, if you intentionally want a non-production preview, is: Root Directory `frontend`, Framework Preset `Vite`, Build Command `npm run build`, Output Directory `dist`, and environment variable `VITE_BACKEND_URL` set to the Render HTTPS origin (for example `https://YOUR-RENDER-HOST`, with no trailing slash). This preview is a separate simplified design, not the original Thymeleaf UI, and several links still lead to backend-rendered pages. Do not use it as the production cutover or describe it as preserving the original design.
 
 ## 3. Safe deployment sequence
 
