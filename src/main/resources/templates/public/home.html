@@ -38,6 +38,29 @@
                         <i class="bi bi-arrow-right ebdp-hero-link-icon" aria-hidden="true"></i>
                     </a>
                 </div>
+
+                <div class="ebdp-hero-concepts">
+                    <a href="#why-choose" class="ebdp-hero-concept-card">
+                        <img th:src="@{/images/hero-concept-home.webp}"
+                             alt="Technician performing on-site home appliance diagnostics"
+                             class="ebdp-hero-concept-img"
+                             fetchpriority="high">
+                        <div class="min-w-0">
+                            <div class="ebdp-hero-concept-title" th:text="#{serviceMode.HOME_SERVICE}">Home Service</div>
+                            <div class="ebdp-hero-concept-sub">On-site diagnostics</div>
+                        </div>
+                    </a>
+                    <a th:href="@{/technicians}" class="ebdp-hero-concept-card">
+                        <img th:src="@{/images/hero-concept-workshop.webp}"
+                             alt="Precision smartphone and laptop component repair in a local workshop"
+                             class="ebdp-hero-concept-img"
+                             fetchpriority="high">
+                        <div class="min-w-0">
+                            <div class="ebdp-hero-concept-title" th:text="#{serviceMode.WORKSHOP_SERVICE}">Workshop Service</div>
+                            <div class="ebdp-hero-concept-sub">Precision bench care</div>
+                        </div>
+                    </a>
+                </div>
             </div>
         </div>
     </section>

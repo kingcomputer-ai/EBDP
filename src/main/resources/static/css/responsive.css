@@ -160,6 +160,10 @@
     flex-direction: column;
   }
 
+  .ebdp-hero-concepts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .ebdp-filter-input {
     width: 100%;
     min-width: 0;

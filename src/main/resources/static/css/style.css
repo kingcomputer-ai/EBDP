@@ -389,6 +389,55 @@ textarea:focus-visible {
   color: var(--accent-cyan);
 }
 
+.ebdp-hero-concepts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ebdp-hero-concept-card {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+  text-decoration: none;
+  min-width: 0;
+  transition: border-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+
+.ebdp-hero-concept-card:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+}
+
+.ebdp-hero-concept-img {
+  width: 84px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.ebdp-hero-concept-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.25;
+}
+
+.ebdp-hero-concept-sub {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 4px;
+  line-height: 1.25;
+}
+
 .ebdp-text-link {
   color: var(--brand);
   font-weight: 500;
