@@ -30,7 +30,7 @@ Move the existing public UI to Vercel without redesigning it. The original Sprin
 - `homeAds`: active, approved homepage ads. The API returns only a backend click-tracking path, never the advertiser's raw destination URL.
 - `stats`: customers, verifiedTechnicians, completedRepairs, categories
 
-The React homepage now consumes these public fields. It also has an EN/Amharic client-side language toggle. Amharic coverage now includes the hero, navigation, category directory, how-it-works steps, service modes, benefits, platform proof headings, and selected status labels. Remaining hard-coded descriptions and footer/navigation parity still need migration; the original Thymeleaf message bundles remain the translation reference.
+The React homepage now consumes these public fields. It also has an EN/Amharic client-side language toggle. Amharic coverage now includes the hero, navigation, category directory, how-it-works steps, service modes, benefits, platform proof headings, selected status labels, homepage footer/navigation labels, contact location, and selected error/empty states. Dynamic category names and descriptions remain supplied by backend data; the original Thymeleaf message bundles remain the translation reference.
 
 ## Migration sequence
 
@@ -71,10 +71,10 @@ The React homepage now consumes these public fields. It also has an EN/Amharic c
 - Homepage statistics, categories, featured technicians, per-category counts, visible reviews, active sponsored technician campaigns, and active approved partner ads are loaded from `GET /api/public/home`.
 - Category drawer grouping now follows the original Thymeleaf name rules (Computer/Mobile/Television; Refrigerator; Electrical/Plumbing/Furniture; Vehicle; remaining categories).
 - Sponsored campaigns and partner ads are rendered only when the API returns eligible active records. Ad clicks pass through the backend tracking endpoint; raw ad destinations remain private.
-- An EN/Amharic toggle is implemented for the hero, main navigation, category directory, process steps, service modes, benefits, and platform sections. Some descriptions and shared footer/navigation content still need translation parity.
+- An EN/Amharic toggle is implemented for the hero, main navigation, category directory, process steps, service modes, benefits, platform sections, and the migrated footer/navigation content. Some shared labels and dynamic server-provided content may still require translation parity.
 - A Playwright smoke test now checks homepage content, sponsored modules, category drawer opening, Amharic switching, and mobile horizontal overflow in CI.
 - Original image files are still served from the Spring backend using `VITE_BACKEND_URL`; they have not yet been copied into Vercel's static asset tree.
 - The React page is an initial port of the homepage structure, not yet a pixel-identical conversion of every Thymeleaf fragment. The shared Thymeleaf navbar/footer and complete message-bundle translation parity still need migration.
 - Search, profiles, registration, login, and booking links currently route back to the Spring backend. This intentionally preserves the existing authentication and CSRF protections.
-- A Playwright browser smoke-test workflow has been added; its result must be checked on the new commit before claiming browser validation.
+- Playwright CI browser smoke tests passed on commit `a6b3f92854803311029bbae79c396d859f30025d`, including homepage content, category drawer, Amharic toggle, and mobile horizontal-overflow checks. The later accessibility/empty-state changes on `56cde6e7001b9a0724050467a13103309f7303bc` are undergoing a fresh CI run.
 - No Render or Vercel deployment has been performed.
