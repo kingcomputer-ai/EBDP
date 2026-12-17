@@ -1,0 +1,127 @@
+/* EBDP Smart Repair — Centralized Design Tokens (WCAG AA Verified) */
+:root {
+  /* Brand & Accent */
+  --brand: #1769e8;
+  --brand-hover: #1256c2;
+  --on-brand: #ffffff;
+  --brand-navy: #102b50;
+  --brand-navy-hover: #173c6e;
+  --on-brand-navy: #ffffff;
+  --on-navy-muted: #cbd5e1;
+  --accent-cyan: #12bceb;
+  --hero-scrim-desktop: rgba(11, 23, 42, 0.72);
+  --hero-scrim: rgba(11, 23, 42, 0.78);
+  --ring: var(--brand);
+
+  /* Pure Neutral Base Surfaces (R=G=B) */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-1: #f7f7f7;
+  --surface-2: #eeeeee;
+  --surface-3: #e4e4e4;
+
+  /* Borders */
+  --border-subtle: #e4e4e4;
+  --border-strong: #c4c4c4;
+  --border-control: #767676;
+
+  /* Pure Neutral Ink */
+  --text-1: #111111;
+  --text-2: #525252;
+  --text-3: #666666;
+
+  /* Semantic States (dots, text, 1px rules — never pastel boxes) */
+  --success: #116947;
+  --warning: #9a4a00;
+  --danger: #b91c1c;
+  --selected: #ebebeb;
+  --thumb: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* System Scales (max 3 radii, max 2 shadows, 4/8px spacing) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 8px 24px -4px rgba(0, 0, 0, 0.14);
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 150ms;
+  --dur-2: 220ms;
+  --dur-3: 400ms;
+}
+
+[data-theme="dark"] {
+  --brand: #60a5fa;
+  --brand-hover: #93c5fd;
+  --on-brand: #0a0a0a;
+
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-1: #141414;
+  --surface-2: #1e1e1e;
+  --surface-3: #282828;
+  --border-subtle: #262626;
+  --border-strong: #3d3d3d;
+  --border-control: #737373;
+  --text-1: #f5f5f5;
+  --text-2: #b3b3b3;
+  --text-3: #949494;
+  --selected: #262626;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+
+/* EBDP Marketing Ink Ramp (Phase 3 palette, WCAG-verified) */
+[data-ramp="ink"] {
+  --bg: #f2f6fc;
+  --surface: #ffffff;
+  --surface-1: #edf1f8;
+  --surface-2: #e6ecf4;
+  --surface-3: #e1e6ef;
+  --border-subtle: #d6e0ec;
+  --border-strong: #bfcce0;
+  --border-control: #62748b;
+  --text-1: #121e33;
+  --text-2: #52647c;
+  --text-3: #495a72;
+  --selected: #e6ecf4;
+  --success: #116947;
+  --warning: #9a4a00;
+  --danger: #b91c1c;
+}
+
+[data-ramp="ink"][data-theme="dark"] {
+  --bg: #090b10;
+  --surface: #11141b;
+  --surface-1: #11141b;
+  --surface-2: #1a1d25;
+  --surface-3: #20242c;
+  --border-subtle: #20242c;
+  --border-strong: #3a4151;
+  --border-control: #78819a;
+  --text-1: #f6f7fa;
+  --text-2: #b0b7c7;
+  --text-3: #939bb0;
+  --selected: #1e232d;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--brand);
+}
