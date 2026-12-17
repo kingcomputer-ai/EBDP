@@ -41,6 +41,13 @@ await page.goto("http://127.0.0.1:4173/about", { waitUntil: "domcontentloaded" }
 await page.getByRole("heading", { name: "About EBDP Smart Repair" }).waitFor();
 if (!(await page.getByText("18", { exact: true }).count())) throw new Error("About page verified technician statistic was not rendered");
 if (!(await page.getByText("76", { exact: true }).count())) throw new Error("About page completed repair statistic was not rendered");
+await page.goto("http://127.0.0.1:4173/contact", { waitUntil: "domcontentloaded" });
+await page.getByRole("heading", { name: "Contact EBDP Support" }).waitFor();
+if (!(await page.getByRole("link", { name: "support@ebdp.et" }).getAttribute("href")).startsWith("mailto:")) throw new Error("Contact email link is missing");
+if (!(await page.getByRole("link", { name: "Open Secure Message Form" }).getAttribute("href")).endsWith("/contact")) throw new Error("Secure backend contact form handoff is missing");
+await page.getByRole("button", { name: "አማ" }).click();
+await page.getByRole("heading", { name: "የEBDP ድጋፍን ያግኙ" }).waitFor();
+await page.getByRole("button", { name: "EN" }).click();
 let technicianApiUrl = "";
 await page.route("**/api/public/technicians**", (route) => {
   technicianApiUrl = route.request().url();
@@ -64,4 +71,4 @@ await page.getByText("Helpful customer comment").waitFor();
 if (!(await page.getByRole("link", { name: "Continue to Secure Booking" }).getAttribute("href")).includes("/technicians/4")) throw new Error("Technician profile secure booking link is missing");
 if (errors.length) throw new Error(`Browser errors: ${errors.join("; ")}`);
 await browser.close();
-console.log("Homepage, About, Technician Directory, and Profile browser smoke tests passed: public API data, filters, reviews, Amharic, and mobile layout.");
+console.log("Homepage, About, Contact, Technician Directory, and Profile browser smoke tests passed: public API data, filters, reviews, secure contact handoff, Amharic, and mobile layout.");
