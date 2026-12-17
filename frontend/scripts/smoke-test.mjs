@@ -69,6 +69,11 @@ if (!technicianApiUrl.includes("keyword=Demo") || !technicianApiUrl.includes("ca
 await page.setViewportSize({ width: 1365, height: 900 });
 await page.getByRole("button", { name: "አማ" }).click();
 if (!(await page.getByRole("heading", { name: "የተረጋገጡ ቴክኒሻኖችን ያግኙ" }).count())) throw new Error("Technician directory Amharic translation did not render");
+const amDirectoryUrl = new URL(page.url());
+if (amDirectoryUrl.searchParams.get("lang") !== "am" || amDirectoryUrl.searchParams.get("keyword") !== "Demo" || amDirectoryUrl.searchParams.get("categoryId") !== "1" || amDirectoryUrl.searchParams.get("minRating") !== "4" || amDirectoryUrl.searchParams.get("sort") !== "rating") throw new Error(`Switching to Amharic discarded technician directory filters: ${amDirectoryUrl}`);
+await page.getByRole("button", { name: "EN" }).click();
+const enDirectoryUrl = new URL(page.url());
+if (enDirectoryUrl.searchParams.get("lang") !== "en" || enDirectoryUrl.searchParams.get("keyword") !== "Demo" || enDirectoryUrl.searchParams.get("categoryId") !== "1" || enDirectoryUrl.searchParams.get("minRating") !== "4" || enDirectoryUrl.searchParams.get("sort") !== "rating") throw new Error(`Switching to English discarded technician directory filters: ${enDirectoryUrl}`);
 await page.route("**/api/public/technicians/4", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
   id: 4, fullName: "Demo Technician", workshopName: "Demo Workshop", bio: "Experienced local repair professional.", workshopAddress: "Kebele 03, Debre Berhan", serviceArea: "Debre Berhan", availability: "Monday - Saturday", experienceYears: 5, rating: 4.8, completedJobs: 12, specialties: ["Computer & Laptop Repair"], reviews: [{ id: 8, rating: 5, comment: "Helpful customer comment", customerName: "Demo Customer", createdAt: "2026-12-01" }]
 }) }));
