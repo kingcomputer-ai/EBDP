@@ -55,6 +55,13 @@ if (!technicianApiUrl.includes("keyword=Demo") || !technicianApiUrl.includes("ca
 await page.setViewportSize({ width: 1365, height: 900 });
 await page.getByRole("button", { name: "አማ" }).click();
 if (!(await page.getByRole("heading", { name: "የተረጋገጡ ቴክኒሻኖችን ያግኙ" }).count())) throw new Error("Technician directory Amharic translation did not render");
+await page.route("**/api/public/technicians/4", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
+  id: 4, fullName: "Demo Technician", workshopName: "Demo Workshop", bio: "Experienced local repair professional.", workshopAddress: "Kebele 03, Debre Berhan", serviceArea: "Debre Berhan", availability: "Monday - Saturday", experienceYears: 5, rating: 4.8, completedJobs: 12, specialties: ["Computer & Laptop Repair"], reviews: [{ id: 8, rating: 5, comment: "Helpful customer comment", customerName: "Demo Customer", createdAt: "2026-12-01" }]
+}) }));
+await page.goto("http://127.0.0.1:4173/technicians/4", { waitUntil: "domcontentloaded" });
+await page.getByRole("heading", { name: "Demo Technician", level: 2 }).waitFor();
+await page.getByText("Helpful customer comment").waitFor();
+if (!(await page.getByRole("link", { name: "Continue to Secure Booking" }).getAttribute("href")).includes("/technicians/4")) throw new Error("Technician profile secure booking link is missing");
 if (errors.length) throw new Error(`Browser errors: ${errors.join("; ")}`);
 await browser.close();
-console.log("Homepage, About, and Technician Directory browser smoke tests passed: content, live filters, Amharic, sponsored modules, drawer, and mobile layout.");
+console.log("Homepage, About, Technician Directory, and Profile browser smoke tests passed: public API data, filters, reviews, Amharic, and mobile layout.");
