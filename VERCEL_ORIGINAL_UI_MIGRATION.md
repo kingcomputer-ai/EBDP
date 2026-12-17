@@ -62,3 +62,16 @@ It also uses translated message keys and Spring Security-aware navigation. Those
 - [ ] No broken image, CSS, JS, or font requests on the Vercel domain.
 - [ ] Search, login, registration, logout, and protected links retain backend security guarantees.
 - [ ] Mobile and desktop visual regression checks pass before cutover.
+
+
+## Current implementation status (2026-12-17)
+
+- The Vercel React entry now imports the preserved original design-token, homepage, drawer, and responsive CSS files from `frontend/src/original-ui/`.
+- The homepage React view uses the original `ebdp-*` class system and Bootstrap 5.3.3 / Bootstrap Icons 1.11.3. The original Thymeleaf template and static files remain unchanged.
+- The category drawer is wired to React state, supports Escape and backdrop closing, and restores focus to its opener.
+- Homepage statistics, categories, and featured technician cards are loaded from `GET /api/public/home`.
+- Original image files are still served from the Spring backend using `VITE_BACKEND_URL`; they have not yet been copied into Vercel's static asset tree.
+- The React page is an initial port of the homepage structure, not yet a pixel-identical conversion of every Thymeleaf fragment. The shared Thymeleaf navbar/footer, translated message bundles, category technician counts, recent reviews, sponsored technician campaigns, and approved partner ads still need proper migration.
+- Search, profiles, registration, login, and booking links currently route back to the Spring backend. This intentionally preserves the existing authentication and CSRF protections.
+- Latest GitHub Actions run for commit `5ede596da7fcc0590fa18e3648349c51d04fad46`: Vite production build PASS, backend Maven package PASS, Maven tests PASS. The later small drawer/default-backend correction is a subsequent commit and should receive its own validation run.
+- No Render or Vercel deployment has been performed.
