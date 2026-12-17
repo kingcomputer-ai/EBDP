@@ -36,8 +36,9 @@ Do not deploy with the local fallback. A real Render backend URL and matching ba
 - Homepage statistics, categories, and featured technician data come from `GET /api/public/home`.
 - The category drawer has open/close, backdrop, Escape, and focus-return behavior.
 - Homepage imagery is currently requested from the Spring backend; image files have not yet been moved to Vercel's static assets.
-- This is an initial homepage port, not yet a pixel-identical conversion of every Thymeleaf fragment. Shared navigation/footer, translations, category counts, customer reviews, sponsored campaigns, and partner ads remain to be migrated.
+- This is an initial homepage port, not yet a pixel-identical conversion of every Thymeleaf fragment. Category counts, customer reviews, sponsored campaigns, and partner ads are now connected; shared navigation/footer and several homepage strings have been translated, but full visual and translation parity still require verification.
 - Search, technician profiles, registration, login, and booking still route to the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
+- The latest completed CI run passed backend packaging, Vite production build, Playwright browser/responsive smoke tests, and Maven tests. New accessibility and localized empty-state changes are awaiting their own CI result.
 
 ## Security and cutover
 
