@@ -238,7 +238,7 @@ function App() {
             <p className="small text-muted mb-2"><i className="bi bi-geo-alt me-1" />{tech.serviceArea || "Debre Berhan"}</p>
             <div className="mb-3">{(tech.specialties || []).map((specialty) => <span key={specialty} className="badge bg-light text-dark border me-1 mb-1">{specialty}</span>)}</div>
             <div className="small text-muted mb-3"><i className="bi bi-briefcase me-1" />{tech.experienceYears ?? 0} {t("years")}</div>
-            <div className="mt-auto d-flex justify-content-between align-items-center pt-2 border-top"><span className="small fw-semibold text-warning"><i className="bi bi-star-fill me-1" />{Number(tech.rating || 0) > 0 ? Number(tech.rating).toFixed(1) + " / 5.0" : t("new")}</span><a href={BACKEND + "/technicians/" + tech.id} className="btn btn-sm btn-ebdp">{t("viewBook")}</a></div>
+            <div className="mt-auto d-flex justify-content-between align-items-center pt-2 border-top"><span className="small fw-semibold text-warning"><i className="bi bi-star-fill me-1" />{Number(tech.rating || 0) > 0 ? Number(tech.rating).toFixed(1) + " / 5.0" : t("new")}</span><a href={"/technicians/" + tech.id} className="btn btn-sm btn-ebdp">{t("viewBook")}</a></div>
           </div></article>
         </div>)}</div>
       </main> : <main>
