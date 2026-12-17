@@ -338,6 +338,39 @@ public class PublicController {
                 .toList();
     }
 
+    @GetMapping("/api/public/technicians/{id}")
+    @ResponseBody
+    public Map<String, Object> apiTechnicianProfile(@PathVariable Long id) {
+        Technician technician = discoveryService.getVerifiedTechnicianOrThrow(id);
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("id", technician.getId());
+        response.put("fullName", technician.getUser().getFullName());
+        response.put("profilePhotoPath", technician.getUser().getProfilePhotoPath());
+        response.put("bio", technician.getBio());
+        response.put("workshopName", technician.getWorkshopName());
+        response.put("workshopAddress", technician.getWorkshopAddress());
+        response.put("serviceArea", technician.getServiceArea());
+        response.put("availability", technician.getAvailability());
+        response.put("experienceYears", technician.getExperienceYears());
+        response.put("rating", discoveryService.getAverageRating(technician.getId()));
+        response.put("completedJobs", discoveryService.getCompletedJobsCount(technician.getId()));
+        response.put("specialties", technician.getSpecialties().stream()
+                .map(specialty -> specialty.getCategory().getCategoryName())
+                .toList());
+        response.put("reviews", discoveryService.getVisibleReviews(technician.getId()).stream()
+                .map(review -> {
+                    Map<String, Object> item = new LinkedHashMap<>();
+                    item.put("id", review.getId());
+                    item.put("rating", review.getRating());
+                    item.put("comment", review.getComment());
+                    item.put("customerName", review.getCustomer().getUser().getFullName());
+                    item.put("createdAt", review.getCreatedAt().toLocalDate().toString());
+                    return item;
+                })
+                .toList());
+        return response;
+    }
+
     @GetMapping("/api/public/categories")
     @ResponseBody
     public List<Map<String, Object>> apiCategories() {
