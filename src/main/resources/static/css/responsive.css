@@ -70,7 +70,8 @@
     gap: 16px;
   }
 
-  .ebdp-split-layout {
+  .ebdp-split-layout,
+  .ebdp-proof-split {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
@@ -195,5 +196,10 @@
   .ebdp-category-tile {
     padding: 16px;
     min-height: 200px;
+  }
+
+  .ebdp-reviews-panel,
+  .ebdp-tech-card {
+    padding: 16px;
   }
 }

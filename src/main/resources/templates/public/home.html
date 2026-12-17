@@ -250,7 +250,7 @@
     </section>
 
     <!-- Section 4: Live Platform Statistics, Verified Technicians & Customer Reviews -->
-    <section class="ebdp-section ebdp-section-surface">
+    <section id="platform-activity" class="ebdp-section ebdp-section-surface">
         <div class="container">
             <div class="ebdp-section-header">
                 <div>
@@ -283,44 +283,93 @@
                 </div>
             </div>
 
-            <!-- Verified Technicians Directory Preview (if present in DB) -->
-            <div class="mb-5" th:unless="${#lists.isEmpty(technicians)}">
-                <div class="ebdp-section-header mb-3">
-                    <h3 class="h5 mb-0" th:text="#{home.featuredTechnicians}">Featured Verified Technicians</h3>
-                    <a th:href="@{/technicians}" class="ebdp-text-link" th:text="#{home.viewAll}">View All</a>
-                </div>
-                <div class="ebdp-two-col-list">
-                    <div class="ebdp-entry-card" th:each="tech : ${technicians}">
-                        <div class="d-flex justify-content-between align-items-start gap-2">
-                            <div class="min-w-0">
-                                <h4 class="h6 mb-1" th:text="${tech.user.fullName}">Technician Name</h4>
-                                <div class="ebdp-meta-line" th:text="${tech.workshopName}">Workshop</div>
+            <!-- Asymmetric Proof Split: Verified Technicians (Left) & Customer Reviews (Right) -->
+            <div class="ebdp-proof-split">
+                <div>
+                    <div class="ebdp-sub-header">
+                        <h3 class="ebdp-sub-title" th:text="#{home.featuredTechnicians}">Featured Verified Technicians</h3>
+                        <a th:href="@{/technicians}" class="ebdp-text-link" th:text="#{home.viewAll}">View All</a>
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(technicians)}" class="ebdp-empty-panel">
+                        No verified technicians are currently listed.
+                    </div>
+
+                    <div class="ebdp-tech-list" th:unless="${#lists.isEmpty(technicians)}">
+                        <div class="ebdp-tech-card" th:each="tech : ${technicians}">
+                            <div class="ebdp-tech-head">
+                                <div class="ebdp-tech-identity">
+                                    <span class="ebdp-tech-monogram" aria-hidden="true"
+                                          th:text="${#strings.substring(tech.user.fullName, 0, 1)}">T</span>
+                                    <div class="min-w-0">
+                                        <h4 class="ebdp-tech-name" th:text="${tech.user.fullName}">Technician Name</h4>
+                                        <div class="ebdp-meta-line">
+                                            <span th:text="${tech.workshopName}">Workshop</span>
+                                            <span th:if="${tech.serviceArea != null && !#strings.isEmpty(tech.serviceArea)}"
+                                                  th:text="' • ' + ${tech.serviceArea}"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="ebdp-status-text">
+                                    <span class="ebdp-status-dot" aria-hidden="true"></span>
+                                    <span th:text="#{common.verified}">Verified</span>
+                                </span>
                             </div>
-                            <span class="ebdp-status-text">
-                                <span class="ebdp-status-dot" aria-hidden="true"></span>
-                                <span th:text="#{common.verified}">Verified</span>
-                            </span>
-                        </div>
-                        <p class="ebdp-category-desc mb-0" th:text="${tech.bio}">Bio</p>
-                        <div class="d-flex justify-content-between align-items-center pt-2 border-top flex-wrap gap-2">
-                            <span class="ebdp-meta-line ebdp-mono">
-                                <span th:text="${tech.experienceYears}">5</span> yrs &bull;
-                                <span th:text="${completedJobs[tech.id]}">0</span> jobs &bull;
-                                <span th:text="${ratings[tech.id] > 0 ? ratings[tech.id] + '/5.0' : #messages.msg('common.new')}">Rating</span>
-                            </span>
-                            <div class="d-flex gap-2">
-                                <a th:href="@{/technicians/{id}(id=${tech.id})}" class="btn-ebdp-outline btn-sm" th:text="#{home.profile}">Profile</a>
-                                <a th:href="@{/customer/requests/new(technicianId=${tech.id})}" class="btn btn-ebdp btn-sm" th:text="#{home.bookService}">Book Service</a>
+
+                            <p class="ebdp-tech-bio" th:text="${tech.bio}">Bio</p>
+
+                            <div class="ebdp-tech-foot">
+                                <span class="ebdp-meta-line ebdp-mono">
+                                    <span th:text="${tech.experienceYears}">5</span> yrs &bull;
+                                    <span th:text="${completedJobs[tech.id]}">0</span> jobs &bull;
+                                    <span th:text="${ratings[tech.id] > 0 ? ratings[tech.id] + '/5.0' : #messages.msg('common.new')}">Rating</span>
+                                </span>
+                                <div class="d-flex gap-2">
+                                    <a th:href="@{/technicians/{id}(id=${tech.id})}" class="btn-ebdp-outline btn-sm" th:text="#{home.profile}">Profile</a>
+                                    <a th:href="@{/customer/requests/new(technicianId=${tech.id})}" class="btn btn-ebdp btn-sm" th:text="#{home.bookService}">Book Service</a>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <aside class="ebdp-reviews-panel" aria-labelledby="recentReviewsHeading">
+                    <div class="ebdp-sub-header">
+                        <h3 id="recentReviewsHeading" class="ebdp-sub-title" th:text="#{home.recentReviews}">Recent Customer Reviews</h3>
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(recentReviews)}" class="ebdp-empty-panel" th:text="#{home.noReviewsYet}">
+                        No customer reviews have been published yet.
+                    </div>
+
+                    <div class="ebdp-review-list" th:unless="${#lists.isEmpty(recentReviews)}">
+                        <article class="ebdp-review-item" th:each="rev : ${recentReviews}">
+                            <div class="ebdp-review-top">
+                                <div class="ebdp-stars" th:aria-label="${rev.rating} + ' out of 5 stars'">
+                                    <i th:each="s : ${#numbers.sequence(1, 5)}"
+                                       class="bi"
+                                       th:classappend="${s <= rev.rating ? 'bi-star-fill is-filled' : 'bi-star'}"
+                                       aria-hidden="true"></i>
+                                </div>
+                                <span class="ebdp-mono ebdp-review-score" th:text="${rev.rating} + '/5'">5/5</span>
+                            </div>
+                            <blockquote class="ebdp-review-quote" th:text="${rev.comment}">Comment</blockquote>
+                            <div class="ebdp-review-author">
+                                <strong class="ebdp-review-customer" th:text="${rev.customer.user.fullName}">Customer</strong>
+                                <span class="ebdp-meta-line">
+                                    <span th:text="#{common.technician}">Technician</span>:
+                                    <span th:text="${rev.technician.user.fullName}">Tech</span>
+                                </span>
+                            </div>
+                        </article>
+                    </div>
+                </aside>
             </div>
 
             <!-- Sponsored / Featured Technicians (only when active campaigns exist) -->
-            <div class="mb-5" th:unless="${#lists.isEmpty(featuredListings)}">
-                <div class="ebdp-section-header mb-3">
-                    <h3 class="h5 mb-0" th:text="#{home.sponsoredTechnicians}">Sponsored Technicians</h3>
+            <div class="mt-5" th:unless="${#lists.isEmpty(featuredListings)}">
+                <div class="ebdp-sub-header">
+                    <h3 class="ebdp-sub-title" th:text="#{home.sponsoredTechnicians}">Sponsored Technicians</h3>
                     <span class="ebdp-meta-line">Sponsored</span>
                 </div>
                 <div class="ebdp-two-col-list">
@@ -343,31 +392,10 @@
                 </div>
             </div>
 
-            <!-- Real Customer Reviews + Honest Empty State -->
-            <div>
-                <h3 class="h5 mb-3" th:text="#{home.recentReviews}">Recent Customer Reviews</h3>
-                <div th:if="${#lists.isEmpty(recentReviews)}" class="ebdp-empty-panel" th:text="#{home.noReviewsYet}">
-                    No customer reviews have been published yet.
-                </div>
-                <div class="ebdp-two-col-list" th:unless="${#lists.isEmpty(recentReviews)}">
-                    <article class="ebdp-entry-card" th:each="rev : ${recentReviews}">
-                        <div class="d-flex justify-content-between align-items-center gap-2">
-                            <strong class="fw-semibold" th:text="${rev.customer.user.fullName}">Customer</strong>
-                            <span class="ebdp-mono ebdp-meta-line" th:text="${rev.rating} + '/5'">5/5</span>
-                        </div>
-                        <p class="ebdp-category-desc mb-0" th:text="${rev.comment}">Comment</p>
-                        <div class="ebdp-meta-line">
-                            <span th:text="#{common.technician}">Technician</span>:
-                            <span th:text="${rev.technician.user.fullName}">Tech</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-
             <!-- Partner Highlights (only when active approved ads exist) -->
             <div class="mt-5" th:unless="${#lists.isEmpty(homeAds)}">
-                <div class="ebdp-section-header mb-3">
-                    <h3 class="h5 mb-0" th:text="#{home.partnerHighlights}">Local Partner Highlights</h3>
+                <div class="ebdp-sub-header">
+                    <h3 class="ebdp-sub-title" th:text="#{home.partnerHighlights}">Local Partner Highlights</h3>
                     <span class="ebdp-meta-line">Sponsored</span>
                 </div>
                 <div class="ebdp-two-col-list">
@@ -376,7 +404,7 @@
                        target="_blank" rel="noopener noreferrer"
                        class="ebdp-entry-card text-decoration-none">
                         <div class="d-flex align-items-center gap-3">
-                            <img th:src="@{${ad.imageUrl}}" th:alt="${ad.title}" class="ebdp-category-thumb">
+                            <img th:src="@{${ad.imageUrl}}" th:alt="${ad.title}" class="ebdp-partner-thumb">
                             <div class="min-w-0">
                                 <div class="ebdp-meta-line" th:text="${ad.advertiserName}">Advertiser</div>
                                 <h4 class="h6 mb-0" th:text="${ad.title}">Ad Title</h4>
