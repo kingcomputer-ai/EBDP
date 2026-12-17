@@ -78,7 +78,7 @@ function App() {
             <button type="button" onClick={openDrawer} className="ebdp-icon-btn" aria-label={t("openCategories")}><i className="bi bi-list" /></button>
             <a className="navbar-brand m-0" href={BACKEND + "/"}><span className="ebdp-brand-mark"><i className="bi bi-tools" /></span><span>EBDP <span className="ebdp-brand-sub">Smart Repair</span></span></a>
           </div>
-          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ebdpNav" aria-controls="ebdpNav" aria-expanded="false" aria-label="Toggle navigation"><span className="navbar-toggler-icon" /></button>
+          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ebdpNav" aria-controls="ebdpNav" aria-expanded="false" aria-label={language === "am" ? "የአሰሳ ምናሌን ክፈት" : "Toggle navigation"}><span className="navbar-toggler-icon" /></button>
           <div className="collapse navbar-collapse" id="ebdpNav">
             <ul className="navbar-nav mx-lg-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
               <li className="nav-item"><a className="nav-link" href={BACKEND + "/"}>{t("home")}</a></li>
@@ -88,7 +88,7 @@ function App() {
               <li className="nav-item"><a className="nav-link" href={BACKEND + "/contact"}>{t("contact")}</a></li>
             </ul>
             <div className="d-flex align-items-center flex-wrap flex-lg-nowrap gap-2 mt-2 mt-lg-0">
-              <div className="ebdp-lang-group" role="group" aria-label="Language selection"><button type="button" className={`ebdp-lang-link ${language === "en" ? "is-active" : ""}`} onClick={() => { setLanguage("en"); window.history.replaceState({}, "", "?lang=en"); }}>EN</button><button type="button" className={`ebdp-lang-link ${language === "am" ? "is-active" : ""}`} onClick={() => { setLanguage("am"); window.history.replaceState({}, "", "?lang=am"); }}>አማ</button></div>
+              <div className="ebdp-lang-group" role="group" aria-label={language === "am" ? "ቋንቋ ይምረጡ" : "Language selection"}><button type="button" className={`ebdp-lang-link ${language === "en" ? "is-active" : ""}`} onClick={() => { setLanguage("en"); window.history.replaceState({}, "", "?lang=en"); }}>EN</button><button type="button" className={`ebdp-lang-link ${language === "am" ? "is-active" : ""}`} onClick={() => { setLanguage("am"); window.history.replaceState({}, "", "?lang=am"); }}>አማ</button></div>
               <div className="d-flex align-items-center gap-2"><a href={BACKEND + "/login"} className="ebdp-login-link">{t("login")}</a><a href={BACKEND + "/register"} className="btn btn-ebdp btn-sm">{t("register")}</a></div>
             </div>
           </div>
@@ -96,11 +96,11 @@ function App() {
       </header>
 
       <div className={`category-sidebar-backdrop ${drawerOpen ? "show" : ""}`} onClick={closeDrawer} aria-hidden={!drawerOpen} />
-      <aside ref={drawer} id="categorySidebarDrawer" className={`category-sidebar-drawer ${drawerOpen ? "open" : ""}`} aria-hidden={!drawerOpen} aria-label={t("drawerTitle")}>
+      <aside ref={drawer} id="categorySidebarDrawer" className={`category-sidebar-drawer ${drawerOpen ? "open" : ""}`} aria-hidden={!drawerOpen} inert={!drawerOpen} aria-label={t("drawerTitle")}>
         <div className="category-sidebar-header"><div className="d-flex align-items-center gap-2 fw-semibold"><i className="bi bi-grid" /> {t("drawerTitle")}</div><button ref={closeButton} type="button" onClick={closeDrawer} className="category-sidebar-close" aria-label={t("closeCategories")}><i className="bi bi-x-lg" /></button></div>
         <div className="category-sidebar-body">
           {groups.map((group) => <div key={group.id}>
-            <button type="button" className={`category-group-header ${collapsed[group.id] ? "collapsed" : ""}`} data-group-target={group.id} onClick={() => setCollapsed((old) => ({ ...old, [group.id]: !old[group.id] }))}>
+            <button type="button" className={`category-group-header ${collapsed[group.id] ? "collapsed" : ""}`} data-group-target={group.id} aria-expanded={!collapsed[group.id]} aria-controls={group.id} onClick={() => setCollapsed((old) => ({ ...old, [group.id]: !old[group.id] }))}>
               <span><i className={`bi ${group.icon} me-2`} />{language === "am" ? group.titleAm : group.title}</span><i className="bi bi-chevron-down category-group-chevron" />
             </button>
             {!collapsed[group.id] && <ul id={group.id} className="category-group-list">
@@ -128,9 +128,9 @@ function App() {
 
         <section id="categories" className="ebdp-section"><div className="container">
           <div className="ebdp-section-header"><div><h2 className="ebdp-section-title">{t("categories")}</h2><p className="ebdp-section-desc">{t("browseCategoriesDesc")}</p></div><div className="d-flex flex-wrap gap-2 align-items-center"><label htmlFor="homeCategoryFilter" className="visually-hidden">{t("filterCategories")}</label><input id="homeCategoryFilter" type="search" className="ebdp-filter-input" placeholder={t("filter")} value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} /><a href={BACKEND + "/technicians"} className="btn-ebdp-outline">{t("allTechs")}</a></div></div>
-          {error && <div className="ebdp-empty-panel" role="status">{error}</div>}
+          {error && <div className="ebdp-empty-panel" role="status">{t("noLiveData")}</div>}
           {!error && data && categories.length === 0 && <div className="ebdp-empty-panel">{t("noCategories")}</div>}
-          <div className="ebdp-category-directory">{visibleCategories.map((cat) => <a key={cat.id} href={categoryLink(cat.id)} data-category-text={`${cat.name} ${cat.description || ""}`} className="ebdp-category-tile home-category-item"><img src={IMAGE(cat.imageUrl)} alt={cat.name} className="ebdp-category-bg" loading="lazy" /><span className="ebdp-category-scrim" aria-hidden="true" /><div className="ebdp-category-content"><h3 className="ebdp-category-name"><i className={`bi ebdp-category-icon ${cat.iconClass || "bi-wrench"}`} /><span>{cat.name}</span></h3><p className="ebdp-category-desc">{cat.description}</p><div className="ebdp-category-foot"><span className="ebdp-category-count"><i className="bi bi-people" />{data?.sidebarCategoryCounts?.[cat.id] ?? 0} {t("techs")}</span><span className="ebdp-category-arrow"><i className="bi bi-arrow-right" /></span></div></div></a>)}</div>
+          {categoryFilter && visibleCategories.length === 0 && <div className="ebdp-empty-panel" role="status">{language === "am" ? "ከፍለጋዎ ጋር የሚዛመድ ምድብ አልተገኘም።" : "No categories match your search."}</div>}<div className="ebdp-category-directory">{visibleCategories.map((cat) => <a key={cat.id} href={categoryLink(cat.id)} data-category-text={`${cat.name} ${cat.description || ""}`} className="ebdp-category-tile home-category-item"><img src={IMAGE(cat.imageUrl)} alt={cat.name} className="ebdp-category-bg" loading="lazy" /><span className="ebdp-category-scrim" aria-hidden="true" /><div className="ebdp-category-content"><h3 className="ebdp-category-name"><i className={`bi ebdp-category-icon ${cat.iconClass || "bi-wrench"}`} /><span>{cat.name}</span></h3><p className="ebdp-category-desc">{cat.description}</p><div className="ebdp-category-foot"><span className="ebdp-category-count"><i className="bi bi-people" />{data?.sidebarCategoryCounts?.[cat.id] ?? 0} {t("techs")}</span><span className="ebdp-category-arrow"><i className="bi bi-arrow-right" /></span></div></div></a>)}</div>
           {data && categories.length > 0 && <div className="ebdp-category-footer-action"><button type="button" onClick={openDrawer} className="btn btn-ebdp-navy">{t("allCategories")} <i className="bi bi-chevron-right" /></button></div>}
         </div></section>
 
