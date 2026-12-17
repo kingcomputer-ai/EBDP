@@ -37,6 +37,8 @@ import java.util.Map;
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
@@ -272,6 +274,19 @@ class EbdpBusinessRulesAndSecurityTest {
                 .andExpect(content().string(containsString("/css/dashboard.css")))
                 .andExpect(content().string(containsString("/css/category-sidebar.css")))
                 .andExpect(content().string(containsString("/css/responsive.css")));
+    }
+
+    @Test
+    void accountSessionEndpointRequiresAuthentication() throws Exception {
+        mockMvc.perform(get("/api/account/session"))
+                .andExpect(status().is3xxRedirection());
+    }
+
+    @Test
+    @WithMockUser(username = "customer@ebdp.et", roles = {"CUSTOMER"})
+    void notificationReadEndpointRequiresCsrfToken() throws Exception {
+        mockMvc.perform(post("/api/notifications/999999/read"))
+                .andExpect(status().isForbidden());
     }
 
     @Test
