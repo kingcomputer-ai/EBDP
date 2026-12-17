@@ -290,7 +290,7 @@ function App() {
         </div></section>
 
         <section id="how-it-works" className="ebdp-section ebdp-section-surface"><div className="container">
-          <div className="ebdp-section-header"><div><h2 className="ebdp-section-title">{t("how")}</h2><p className="ebdp-section-desc">{t("howModes")}</p></div><a href={BACKEND + "/register"} className="ebdp-text-link">{t("register")} <i className="bi bi-arrow-right" /></a></div>
+          <div className="ebdp-section-header"><div><h2 className="ebdp-section-title">{t("how")}</h2><p className="ebdp-section-desc">{t("howModes")}</p></div><a href={backendAuthUrl("/register")} className="ebdp-text-link">{t("register")} <i className="bi bi-arrow-right" /></a></div>
           <ol className="ebdp-process-list">
             {[
               ["bi-search",t("step1"),t("step1Desc"),"/images/cat-computer.jpg"],
