@@ -29,6 +29,7 @@ if (!(await page.getByText("Partner offer").count())) throw new Error("Partner a
 await page.getByRole("button", { name: "Open repair categories" }).click();
 await page.getByRole("complementary").count();
 if (!(await page.locator("#categorySidebarDrawer.open").count())) throw new Error("Category drawer did not open");
+await page.getByRole("button", { name: "Close categories" }).click();
 await page.getByRole("button", { name: "አማ" }).click();
 await page.locator(".ebdp-hero-title").waitFor();
 if (!(await page.locator(".ebdp-hero-title").innerText()).includes("በደብረ ብርሃን")) throw new Error("Amharic hero heading did not switch");
