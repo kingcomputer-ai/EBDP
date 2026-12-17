@@ -20,7 +20,7 @@ await page.route("**/api/public/home", (route) => route.fulfill({
 }));
 
 await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
-await page.locator(".ebdp-hero-title").waitFor({ state: "attached" });
+try { await page.locator(".ebdp-hero-title").waitFor({ state: "attached", timeout: 10000 }); } catch { throw new Error(`Homepage failed to render hero. Page text: ${(await page.locator("body").innerText()).slice(0, 1500)}. Browser errors: ${errors.join("; ")}`); }
 const heroTitle = (await page.locator(".ebdp-hero-title").innerText()).trim();
 if (!heroTitle.includes("Find Trusted Repair Technicians")) throw new Error(`Unexpected homepage hero heading: "${heroTitle}". Page text: ${(await page.locator("body").innerText()).slice(0, 1500)}. Browser errors: ${errors.join("; ")}`);
 if (!(await page.getByText("Laptop repair promotion").count())) throw new Error("Sponsored listing was not rendered");
