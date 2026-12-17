@@ -65,7 +65,7 @@ The React homepage now consumes these public fields. It also has an EN/Amharic c
 
 ## Current implementation status (2026-12-17)
 
-- The Vercel React entry now imports the preserved original design-token, homepage, drawer, and responsive CSS files from `frontend/src/original-ui/`.
+- The Vercel React entry now imports the preserved original design-token, homepage, drawer, and responsive CSS files from `frontend/src/original-ui/`. A content comparison against the original Spring static assets confirmed the four CSS files and both JavaScript files (`category-sidebar.js`, `ebdp.js`) are byte-for-byte identical; React state handles the migrated drawer interaction.
 - The homepage React view uses the original `ebdp-*` class system and Bootstrap 5.3.3 / Bootstrap Icons 1.11.3. The original Thymeleaf template and static files remain unchanged.
 - The category drawer is wired to React state, supports Escape and backdrop closing, and restores focus to its opener.
 - Homepage statistics, categories, featured technicians, per-category counts, visible reviews, active sponsored technician campaigns, and active approved partner ads are loaded from `GET /api/public/home`.
