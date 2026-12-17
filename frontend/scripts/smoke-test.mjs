@@ -34,7 +34,7 @@ await page.getByRole("button", { name: "አማ" }).click();
 await page.locator(".ebdp-hero-title").waitFor();
 if (!(await page.locator(".ebdp-hero-title").innerText()).includes("በደብረ ብርሃን")) throw new Error("Amharic hero heading did not switch");
 const amLoginHref = await page.getByRole("link", { name: "ግባ" }).getAttribute("href");
-const amRegisterHref = await page.getByRole("link", { name: "ተመዝገብ" }).getAttribute("href");
+const amRegisterHref = await page.getByRole("link", { name: "ይመዝገቡ" }).getAttribute("href");
 if (!amLoginHref.endsWith("/login?lang=am") || !amRegisterHref.endsWith("/register?lang=am")) throw new Error("Amharic language was not preserved when handing off to secure login/register");
 await page.getByRole("button", { name: "EN" }).click();
 const enLoginHref = await page.getByRole("link", { name: "Login" }).getAttribute("href");
