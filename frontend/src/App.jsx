@@ -103,7 +103,7 @@ function App() {
   function search(event) {
     event.preventDefault();
     const value = keyword.trim();
-    window.location.href = `${BACKEND}/technicians${value ? `?keyword=${encodeURIComponent(value)}` : ""}`;
+    window.location.href = `/technicians${value ? `?keyword=${encodeURIComponent(value)}` : ""}`;
   }
 
   return (
