@@ -75,14 +75,14 @@ function App() {
       <header className="navbar navbar-expand-lg navbar-light ebdp-navbar sticky-top">
         <div className="container">
           <div className="d-flex align-items-center gap-2 me-lg-3">
-            <button type="button" onClick={openDrawer} className="ebdp-icon-btn" aria-label="Open repair categories"><i className="bi bi-list" /></button>
+            <button type="button" onClick={openDrawer} className="ebdp-icon-btn" aria-label={t("openCategories")}><i className="bi bi-list" /></button>
             <a className="navbar-brand m-0" href={BACKEND + "/"}><span className="ebdp-brand-mark"><i className="bi bi-tools" /></span><span>EBDP <span className="ebdp-brand-sub">Smart Repair</span></span></a>
           </div>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ebdpNav" aria-controls="ebdpNav" aria-expanded="false" aria-label="Toggle navigation"><span className="navbar-toggler-icon" /></button>
           <div className="collapse navbar-collapse" id="ebdpNav">
             <ul className="navbar-nav mx-lg-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
               <li className="nav-item"><a className="nav-link" href={BACKEND + "/"}>{t("home")}</a></li>
-              <li className="nav-item"><button type="button" onClick={openDrawer} className="ebdp-nav-trigger my-1 my-lg-0"><i className="bi bi-grid" /> All Categories</button></li>
+              <li className="nav-item"><button type="button" onClick={openDrawer} className="ebdp-nav-trigger my-1 my-lg-0"><i className="bi bi-grid" /> {t("allCategories")}</button></li>
               <li className="nav-item"><a className="nav-link" href={BACKEND + "/technicians"}>{t("find")}</a></li>
               <li className="nav-item"><a className="nav-link" href={BACKEND + "/about"}>{t("about")}</a></li>
               <li className="nav-item"><a className="nav-link" href={BACKEND + "/contact"}>{t("contact")}</a></li>
@@ -96,8 +96,8 @@ function App() {
       </header>
 
       <div className={`category-sidebar-backdrop ${drawerOpen ? "show" : ""}`} onClick={closeDrawer} aria-hidden={!drawerOpen} />
-      <aside ref={drawer} id="categorySidebarDrawer" className={`category-sidebar-drawer ${drawerOpen ? "open" : ""}`} aria-hidden={!drawerOpen} aria-label="Repair categories">
-        <div className="category-sidebar-header"><div className="d-flex align-items-center gap-2 fw-semibold"><i className="bi bi-grid" /> All Repair Categories</div><button ref={closeButton} type="button" onClick={closeDrawer} className="category-sidebar-close" aria-label="Close categories"><i className="bi bi-x-lg" /></button></div>
+      <aside ref={drawer} id="categorySidebarDrawer" className={`category-sidebar-drawer ${drawerOpen ? "open" : ""}`} aria-hidden={!drawerOpen} aria-label={t("drawerTitle")}>
+        <div className="category-sidebar-header"><div className="d-flex align-items-center gap-2 fw-semibold"><i className="bi bi-grid" /> {t("drawerTitle")}</div><button ref={closeButton} type="button" onClick={closeDrawer} className="category-sidebar-close" aria-label={t("closeCategories")}><i className="bi bi-x-lg" /></button></div>
         <div className="category-sidebar-body">
           {groups.map((group) => <div key={group.id}>
             <button type="button" className={`category-group-header ${collapsed[group.id] ? "collapsed" : ""}`} data-group-target={group.id} onClick={() => setCollapsed((old) => ({ ...old, [group.id]: !old[group.id] }))}>
@@ -117,7 +117,7 @@ function App() {
           <div className="container ebdp-hero-inner"><div className="ebdp-hero-content">
             <h1 className="ebdp-hero-title">{t("hero")}</h1>
             <p className="ebdp-hero-subtitle">{t("heroSub")}</p>
-            <form onSubmit={search} className="ebdp-hero-search" role="search"><label htmlFor="heroKeywordInput" className="visually-hidden">Search technicians or kebele...</label><input id="heroKeywordInput" type="search" value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder={t("search")} /><button type="submit" className="btn btn-ebdp-navy"><i className="bi bi-search" /><span>{language === "am" ? "ፈልግ" : "Search"}</span></button></form>
+            <form onSubmit={search} className="ebdp-hero-search" role="search"><label htmlFor="heroKeywordInput" className="visually-hidden">{t("searchLabel")}</label><input id="heroKeywordInput" type="search" value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder={t("search")} /><button type="submit" className="btn btn-ebdp-navy"><i className="bi bi-search" /><span>{t("searchButton")}</span></button></form>
             <div className="ebdp-hero-actions"><a href="#categories" className="btn btn-ebdp">{t("browse")}</a><a href={BACKEND + "/technicians"} className="ebdp-hero-link"><span>{t("findTechnician")}</span><i className="bi bi-arrow-right ebdp-hero-link-icon" /></a></div>
             <div className="ebdp-hero-concepts">
               <a href="#why-choose" className="ebdp-hero-concept-card"><img src={IMAGE("/images/hero-concept-home.webp")} alt="Technician performing on-site home appliance diagnostics" className="ebdp-hero-concept-img" /><div className="min-w-0"><div className="ebdp-hero-concept-title">{t("homeService")}</div><div className="ebdp-hero-concept-sub">{t("onSite")}</div></div></a>
@@ -149,9 +149,9 @@ function App() {
         <section id="why-choose" className="ebdp-section"><div className="container"><div className="ebdp-split-layout">
           <div className="ebdp-modes-frame"><img src={IMAGE("/images/service-modes.jpg")} alt="Repair tools prepared for Debre Berhan home visits and workshop drop-offs" className="ebdp-modes-img" loading="lazy" /><div className="ebdp-modes-caption">{t("howModes")}</div></div>
           <div><h2 className="ebdp-section-title">{t("why")}</h2><p className="ebdp-section-desc">{t("whyIntro")}</p><ul className="ebdp-guarantee-list">
-            <li className="ebdp-guarantee-item"><i className="bi bi-patch-check" /><div><h3 className="ebdp-step-title">Verified Technicians</h3><p className="ebdp-step-desc">Every technician is reviewed and approved by an administrator before appearing publicly.</p></div></li>
-            <li className="ebdp-guarantee-item"><i className="bi bi-cash-coin" /><div><h3 className="ebdp-step-title">{t("estimates")}</h3><p className="ebdp-step-desc">Technicians send clear ETB labor &amp; parts estimates that you must confirm before work starts.</p></div></li>
-            <li className="ebdp-guarantee-item"><i className="bi bi-activity" /><div><h3 className="ebdp-step-title">{t("progress")}</h3><p className="ebdp-step-desc">Follow every step from PENDING to COMPLETED with full status audit history.</p></div></li>
+            <li className="ebdp-guarantee-item"><i className="bi bi-patch-check" /><div><h3 className="ebdp-step-title">{t("verifiedTechs")}</h3><p className="ebdp-step-desc">{t("verifiedDesc")}</p></div></li>
+            <li className="ebdp-guarantee-item"><i className="bi bi-cash-coin" /><div><h3 className="ebdp-step-title">{t("estimates")}</h3><p className="ebdp-step-desc">{t("estimateDesc")}</p></div></li>
+            <li className="ebdp-guarantee-item"><i className="bi bi-activity" /><div><h3 className="ebdp-step-title">{t("progress")}</h3><p className="ebdp-step-desc">{t("progressDesc")}</p></div></li>
           </ul></div>
         </div></div></section>
 
@@ -160,7 +160,7 @@ function App() {
           <div className="ebdp-stats-strip">
             {[[stats.customers,t("customers")],[stats.verifiedTechnicians,t("verified")],[stats.completedRepairs,t("completed")],[stats.categories,t("categories")]].map(([value,label]) => <div className="ebdp-stat-cell" key={label}><p className="ebdp-stat-value">{value ?? "—"}</p><div className="ebdp-stat-label">{label}</div></div>)}
           </div>
-          <div className="ebdp-proof-split"><div><div className="ebdp-sub-header"><h3 className="ebdp-sub-title">{t("featured")}</h3><a href={BACKEND + "/technicians"} className="ebdp-text-link">View All</a></div>
+          <div className="ebdp-proof-split"><div><div className="ebdp-sub-header"><h3 className="ebdp-sub-title">{t("featured")}</h3><a href={BACKEND + "/technicians"} className="ebdp-text-link">{t("viewAll")}</a></div>
             {data && technicians.length === 0 && <div className="ebdp-empty-panel">{t("noVerified")}</div>}
             <div className="ebdp-tech-list">{technicians.map((tech) => <article className="ebdp-tech-card" key={tech.id}><div className="ebdp-tech-head"><div className="ebdp-tech-identity"><span className="ebdp-tech-monogram">{(tech.fullName || "T").slice(0,1).toUpperCase()}</span><div className="min-w-0"><h4 className="ebdp-tech-name">{tech.fullName}</h4><div className="ebdp-meta-line">{tech.workshopName}{tech.serviceArea ? " • " + tech.serviceArea : ""}</div></div></div><span className="ebdp-status-text"><span className="ebdp-status-dot" />{t("verifiedLabel")}</span></div><p className="ebdp-tech-bio">{tech.experienceYears ?? 0} {t("years")}</p><div className="ebdp-tech-foot"><span className="ebdp-meta-line">{tech.experienceYears ?? 0} yrs • {tech.completedJobs ?? 0} jobs • {Number(tech.rating || 0) > 0 ? Number(tech.rating).toFixed(1) + "/5.0" : "New"}</span><div className="d-flex gap-2"><a href={BACKEND + "/technicians/" + tech.id} className="btn-ebdp-outline btn-sm">{t("profile")}</a><a href={BACKEND + "/customer/requests/new?technicianId=" + tech.id} className="btn btn-ebdp btn-sm">{t("book")}</a></div></div></article>)}</div>
           </div><aside className="ebdp-reviews-panel"><div className="ebdp-sub-header"><h3 className="ebdp-sub-title">{t("reviews")}</h3></div>{(data?.recentReviews || []).length === 0 ? <div className="ebdp-empty-panel">{t("noReviews")}</div> : <div className="ebdp-review-list">{data.recentReviews.map((review) => <article className="ebdp-review-item" key={review.id}><div className="ebdp-review-top"><div className="ebdp-stars" aria-label={`${review.rating} out of 5 stars`}>{[1,2,3,4,5].map((star) => <i key={star} className={`bi ${star <= review.rating ? "bi-star-fill is-filled" : "bi-star"}`} aria-hidden="true" />)}</div><span className="ebdp-mono ebdp-review-score">{review.rating}/5</span></div>{review.comment && <blockquote className="ebdp-review-quote">{review.comment}</blockquote>}<div className="ebdp-review-author"><strong className="ebdp-review-customer">{review.customerName}</strong><span className="ebdp-meta-line">{t("technician")} {review.technicianName}</span></div></article>)}</div>}</aside></div>
@@ -172,9 +172,9 @@ function App() {
       <footer className="ebdp-footer"><div className="container"><div className="row g-4 pb-4 ebdp-footer-divider">
         <div className="col-md-4"><h5 className="ebdp-footer-title"><i className="bi bi-tools me-2" />EBDP Smart Repair</h5><p className="small mb-0">Ethiopian Business Digital Platform — connecting Debre Berhan residents with verified local repair technicians for transparent, reliable home and workshop services.</p></div>
         <div className="col-6 col-md-2"><h6 className="ebdp-footer-title">Quick Links</h6><ul className="list-unstyled mb-0"><li><a href={BACKEND + "/"} className="ebdp-footer-link">Home</a></li><li><a href={BACKEND + "/technicians"} className="ebdp-footer-link">Find Technicians</a></li><li><a href={BACKEND + "/about"} className="ebdp-footer-link">About Us</a></li><li><a href={BACKEND + "/contact"} className="ebdp-footer-link">Contact</a></li></ul></div>
-        <div className="col-6 col-md-3"><h6 className="ebdp-footer-title">Popular Services</h6><ul className="list-unstyled mb-0"><li><a href={BACKEND + "/technicians"} className="ebdp-footer-link">Computer &amp; Laptop Repair</a></li><li><a href={BACKEND + "/technicians"} className="ebdp-footer-link">Mobile Phone Repair</a></li><li><a href={BACKEND + "/technicians"} className="ebdp-footer-link">Electrical &amp; Plumbing</a></li><li><a href={BACKEND + "/technicians"} className="ebdp-footer-link">Appliance &amp; Vehicle Repair</a></li></ul></div>
-        <div className="col-md-3"><h6 className="ebdp-footer-title">Contact Info</h6><p className="small mb-1"><i className="bi bi-geo-alt me-2" />Debre Berhan, Amhara Region, Ethiopia</p><p className="small mb-1"><i className="bi bi-envelope me-2" />support@ebdp.et</p><p className="small mb-0"><i className="bi bi-telephone me-2" />+251 11 681 0001</p></div>
-      </div><div className="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 small gap-2"><div>© 2026 EBDP — Debre Berhan Smart Repair Service Management System. All rights reserved.</div><div>Department of Computer Science | 3rd Year Project</div></div></div></footer>
+        <div className="col-6 col-md-3"><h6 className="ebdp-footer-title">{t("popularServices")}</h6><ul className="list-unstyled mb-0"><li><a href={BACKEND + "/technicians"} className="ebdp-footer-link">{t("computerRepair")}</a></li><li><a href={BACKEND + "/technicians"} className="ebdp-footer-link">{t("mobileRepair")}</a></li><li><a href={BACKEND + "/technicians"} className="ebdp-footer-link">{t("electricalRepair")}</a></li><li><a href={BACKEND + "/technicians"} className="ebdp-footer-link">{t("applianceRepair")}</a></li></ul></div>
+        <div className="col-md-3"><h6 className="ebdp-footer-title">{t("contactInfo")}</h6><p className="small mb-1"><i className="bi bi-geo-alt me-2" />{t("location")}</p><p className="small mb-1"><i className="bi bi-envelope me-2" />support@ebdp.et</p><p className="small mb-0"><i className="bi bi-telephone me-2" />+251 11 681 0001</p></div>
+      </div><div className="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 small gap-2"><div>{t("copyright")}</div><div>{t("department")}</div></div></div></footer>
     </div>
   );
 }
