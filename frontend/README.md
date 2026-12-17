@@ -37,9 +37,9 @@ Do not deploy with the local fallback. A real Render backend URL and matching ba
 - Homepage statistics, categories, and featured technician data come from `GET /api/public/home`.
 - The category drawer has open/close, backdrop, Escape, and focus-return behavior.
 - Homepage imagery is currently requested from the Spring backend; image files have not yet been moved to Vercel's static assets.
-- The React frontend includes the homepage, `/about`, and `/technicians` routes using the preserved design classes. The directory uses the public API for verified technicians and supports keyword, category, minimum-rating, and sort filters in English and Amharic. The public technician profile still routes to Spring; full visual and translation parity remain to be verified.
-- Technician directory search now runs in React through the public API. Technician profile detail, contact form submission, registration, login, and booking still use the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
-- CI passed on commit `0fd5cc1de28055e0f03196aa6749cbb05c927470`: backend packaging, Vite production build, Playwright homepage/About/Technician Directory browser tests (including filter query parameters and Amharic rendering), and Maven tests.
+- The React frontend includes the homepage, `/about`, `/technicians`, and `/technicians/:id` routes using the preserved design classes. Directory filters and profile details/reviews use public backend APIs; the profile's secure booking handoff returns to the Spring page so existing authentication and role checks remain in force. Full visual and translation parity remain to be verified.
+- Technician directory search and public technician profile details/reviews now run in React through public APIs. The secure booking handoff, contact form submission, registration, and login still use the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
+- CI passed on commit `31f71d7ab8e1f473890fd895070af333f0e99ba4`: backend packaging, Vite production build, Playwright homepage/About/Technician Directory/Profile browser tests (including filter query parameters, visible reviews, Amharic rendering, and mobile layout), and Maven tests.
 
 ## Security and cutover
 
