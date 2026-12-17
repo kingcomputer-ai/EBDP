@@ -24,14 +24,13 @@ Move the existing public UI to Vercel without redesigning it. The original Sprin
 - `stats`: customers, verifiedTechnicians, completedRepairs, categories
 - `categories`: id, name, description, iconClass, imageUrl
 - `technicians`: id, fullName, workshopName, serviceArea, experienceYears, rating, completedJobs
+- `sidebarCategoryCounts`: public verified/active technician counts by category
+- `recentReviews`: latest visible reviews only, with rating/comment and public names
+- `featuredListings`: currently active paid campaigns for eligible verified technicians
+- `homeAds`: active, approved homepage ads. The API returns only a backend click-tracking path, never the advertiser's raw destination URL.
+- `stats`: customers, verifiedTechnicians, completedRepairs, categories
 
-The existing Thymeleaf homepage uses additional server-rendered data not yet exposed by this endpoint:
-- per-category technician counts (`sidebarCategoryCounts`)
-- recent visible customer reviews (`recentReviews`)
-- active sponsored technician listings (`featuredListings`)
-- active approved homepage ads (`homeAds`)
-
-It also uses translated message keys and Spring Security-aware navigation. Those behaviors must be deliberately replaced or kept on the Spring backend before a Vercel cutover.
+The React homepage now consumes these public fields. It also has an EN/Amharic client-side language toggle for the main navigation and homepage headings. The original Thymeleaf bundles remain the complete translation source; the React copy is still partial and must be expanded before cutover.
 
 ## Migration sequence
 
@@ -57,8 +56,8 @@ It also uses translated message keys and Spring Security-aware navigation. Those
 - [ ] Category drawer opens/closes by button, backdrop, and Escape; focus returns to the trigger.
 - [ ] Category filtering and category links work with live API data.
 - [ ] Homepage stats and featured technician cards use live values.
-- [ ] Reviews, category counts, sponsored listings, and ads are either supported correctly or intentionally omitted with product approval.
-- [ ] EN/Amharic switching is functional.
+- [x] Reviews, category counts, sponsored listings, and ads are exposed through the public API and rendered in the React homepage.
+- [ ] EN/Amharic switching covers all visible homepage copy and navigation, not only the main headings.
 - [ ] No broken image, CSS, JS, or font requests on the Vercel domain.
 - [ ] Search, login, registration, logout, and protected links retain backend security guarantees.
 - [ ] Mobile and desktop visual regression checks pass before cutover.
@@ -69,9 +68,13 @@ It also uses translated message keys and Spring Security-aware navigation. Those
 - The Vercel React entry now imports the preserved original design-token, homepage, drawer, and responsive CSS files from `frontend/src/original-ui/`.
 - The homepage React view uses the original `ebdp-*` class system and Bootstrap 5.3.3 / Bootstrap Icons 1.11.3. The original Thymeleaf template and static files remain unchanged.
 - The category drawer is wired to React state, supports Escape and backdrop closing, and restores focus to its opener.
-- Homepage statistics, categories, and featured technician cards are loaded from `GET /api/public/home`.
+- Homepage statistics, categories, featured technicians, per-category counts, visible reviews, active sponsored technician campaigns, and active approved partner ads are loaded from `GET /api/public/home`.
+- Category drawer grouping now follows the original Thymeleaf name rules (Computer/Mobile/Television; Refrigerator; Electrical/Plumbing/Furniture; Vehicle; remaining categories).
+- Sponsored campaigns and partner ads are rendered only when the API returns eligible active records. Ad clicks pass through the backend tracking endpoint; raw ad destinations remain private.
+- An EN/Amharic toggle is implemented for the main headings, navigation, and selected homepage labels. Full translation parity is not complete.
+- A Playwright smoke test now checks homepage content, sponsored modules, category drawer opening, Amharic switching, and mobile horizontal overflow in CI.
 - Original image files are still served from the Spring backend using `VITE_BACKEND_URL`; they have not yet been copied into Vercel's static asset tree.
-- The React page is an initial port of the homepage structure, not yet a pixel-identical conversion of every Thymeleaf fragment. The shared Thymeleaf navbar/footer, translated message bundles, category technician counts, recent reviews, sponsored technician campaigns, and approved partner ads still need proper migration.
+- The React page is an initial port of the homepage structure, not yet a pixel-identical conversion of every Thymeleaf fragment. The shared Thymeleaf navbar/footer and complete message-bundle translation parity still need migration.
 - Search, profiles, registration, login, and booking links currently route back to the Spring backend. This intentionally preserves the existing authentication and CSRF protections.
-- Latest GitHub Actions run for commit `5ede596da7fcc0590fa18e3648349c51d04fad46`: Vite production build PASS, backend Maven package PASS, Maven tests PASS. The later small drawer/default-backend correction is a subsequent commit and should receive its own validation run.
+- A Playwright browser smoke-test workflow has been added; its result must be checked on the new commit before claiming browser validation.
 - No Render or Vercel deployment has been performed.
