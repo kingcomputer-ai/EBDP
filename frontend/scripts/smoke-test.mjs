@@ -41,6 +41,7 @@ await page.goto("http://127.0.0.1:4173/about", { waitUntil: "domcontentloaded" }
 await page.getByRole("heading", { name: "About EBDP Smart Repair" }).waitFor();
 if (!(await page.getByText("18", { exact: true }).count())) throw new Error("About page verified technician statistic was not rendered");
 if (!(await page.getByText("76", { exact: true }).count())) throw new Error("About page completed repair statistic was not rendered");
+await page.setViewportSize({ width: 1365, height: 900 });
 await page.goto("http://127.0.0.1:4173/contact", { waitUntil: "domcontentloaded" });
 await page.getByRole("heading", { name: "Contact EBDP Support" }).waitFor();
 if (!(await page.getByRole("link", { name: "support@ebdp.et" }).getAttribute("href")).startsWith("mailto:")) throw new Error("Contact email link is missing");
