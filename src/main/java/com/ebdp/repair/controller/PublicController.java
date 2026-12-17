@@ -273,6 +273,30 @@ public class PublicController {
                     return item;
                 })
                 .toList());
+        response.put("featuredListings", featuredListingService.getActiveFeaturedListings().stream()
+                .map(listing -> {
+                    Map<String, Object> item = new LinkedHashMap<>();
+                    Technician tech = listing.getTechnician();
+                    item.put("id", listing.getId());
+                    item.put("technicianId", tech.getId());
+                    item.put("technicianName", tech.getUser().getFullName());
+                    item.put("workshopName", tech.getWorkshopName() != null ? tech.getWorkshopName() : "");
+                    item.put("campaignTitle", listing.getCampaignTitle());
+                    return item;
+                })
+                .toList());
+        response.put("homeAds", advertisementService.getActiveApprovedAds(AdPlacement.HOME_SIDEBAR).stream()
+                .map(ad -> {
+                    Map<String, Object> item = new LinkedHashMap<>();
+                    item.put("id", ad.getId());
+                    item.put("advertiserName", ad.getAdvertiserName());
+                    item.put("title", ad.getTitle());
+                    item.put("imageUrl", ad.getImageUrl());
+                    // Keep the destination private; clicks must pass through backend validation/tracking.
+                    item.put("clickUrl", "/ads/click/" + ad.getId());
+                    return item;
+                })
+                .toList());
         response.put("categories", categories.stream()
                 .map(category -> {
                     Map<String, Object> item = new LinkedHashMap<>();
