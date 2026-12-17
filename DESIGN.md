@@ -6,13 +6,14 @@
 Product:   EBDP connects Debre Berhan residents with verified local repair technicians for transparent home and workshop services.
 Character: calm, exact, trustworthy
 World:     technical service ledger and workshop daylight
-Moments:   real Debre Berhan technician workshop photo in the split hero + live 9-category repair directory and database metrics
+Moments:   full-bleed EBDP workshop hero (ebdp-hero.webp) with readable left navy scrim + live 9-category repair directory and database metrics
 Signature: tabular-nums service figures, 6px solid status dots without pill boxes, and 1px hairline rule rows
 ```
 
 - **Tokens:** `src/main/resources/static/css/tokens.css`
-- **Brand:** `--brand: #2563eb` (primary CTAs, active navigation links, focus rings), `--brand-navy: #172b4d` (brand mark and grounded dark footer)
-- **Surfaces:** `--bg: #f5f7fa` page canvas, `--surface: #ffffff` navigation and primary cards, `--surface-1: #eef2f6` subtle nested steps
+- **Brand:** `--brand: #1769e8` (primary CTAs, active navigation links, focus rings), `--brand-navy: #102b50` (brand mark, hero scrim, grounded footer), `--accent-cyan: #12bceb` (restrained accent highlights exclusively on `--brand-navy` surfaces)
+- **Surfaces:** `--bg: #f2f6fc` page canvas, `--surface: #ffffff` navigation and primary cards, `--surface-1: #eaf0f8` subtle nested steps
+- **Ink:** `--text-1: #121e33` (ink-adjusted from `#152238` for >=13:1 on stepped surfaces), `--text-2: #52647c`, `--text-3: #495a72`; semantic states `--success: #116947`, `--warning: #9a4a00`, `--danger: #b91c1c` (WCAG >= 4.5:1 verified across stepped surfaces)
 - **Typography:** `Plus Jakarta Sans` (weights 400–600) + `JetBrains Mono` for `tabular-nums` request IDs, ratings, ETB figures, and category counts
 
 ## Removed patterns

@@ -24,7 +24,7 @@ public class RepairCategory {
     private String iconClass = "bi-tools";
 
     @Column(name = "image_url", length = 255)
-    private String imageUrl = "/images/cat-other.svg";
+    private String imageUrl = "/images/cat-other.jpg";
 
     @Column(name = "active", nullable = false)
     private boolean active = true;
@@ -36,7 +36,7 @@ public class RepairCategory {
         this.categoryName = categoryName;
         this.description = description;
         this.iconClass = iconClass;
-        this.imageUrl = (imageUrl != null && !imageUrl.isBlank()) ? imageUrl : "/images/cat-other.svg";
+        this.imageUrl = (imageUrl != null && !imageUrl.isBlank()) ? imageUrl : "/images/cat-other.jpg";
     }
 
     public Long getId() {

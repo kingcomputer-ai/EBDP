@@ -31,13 +31,17 @@
 }
 
 @media (max-width: 1024px) {
-  .ebdp-hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 32px;
+  .ebdp-home-hero {
+    min-height: 460px;
+    padding: 56px 0;
   }
 
-  .ebdp-hero-img {
-    height: 360px;
+  .ebdp-hero-bg {
+    object-position: 68% center;
+  }
+
+  .ebdp-hero-content {
+    max-width: 480px;
   }
 
   .ebdp-split-layout {
@@ -46,7 +50,26 @@
 }
 
 @media (max-width: 991.98px) {
-  .ebdp-hero-grid,
+  .ebdp-hero-scrim {
+    background-color: var(--hero-scrim);
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .ebdp-hero-content {
+    max-width: 100%;
+  }
+
+  .ebdp-category-directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ebdp-process-card {
+    grid-template-columns: 48px minmax(0, 1fr) 180px;
+    gap: 16px;
+  }
+
   .ebdp-split-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -68,15 +91,16 @@
 
 @media (max-width: 767.98px) {
   .ebdp-home-hero {
-    padding: 32px 0;
+    min-height: 0;
+    padding: 40px 0;
+  }
+
+  .ebdp-hero-bg {
+    object-position: center 18%;
   }
 
   .ebdp-section {
     padding: 40px 0;
-  }
-
-  .ebdp-hero-img {
-    height: 240px;
   }
 
   .ebdp-category-directory,
@@ -84,8 +108,51 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .ebdp-category-row:first-child {
-    grid-column: span 1;
+  .ebdp-category-tile {
+    min-height: 220px;
+  }
+
+  .ebdp-process-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .ebdp-process-row:not(:last-child)::before {
+    display: none;
+  }
+
+  .ebdp-process-track {
+    justify-content: flex-start;
+  }
+
+  .ebdp-process-num {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .ebdp-process-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    gap: 0;
+  }
+
+  .ebdp-process-icon {
+    display: none;
+  }
+
+  .ebdp-process-copy {
+    padding: 16px;
+  }
+
+  .ebdp-process-media {
+    min-height: 150px;
+    height: 150px;
+    clip-path: none;
+  }
+
+  .ebdp-modes-img {
+    height: 220px;
   }
 
   .ebdp-hero-search {
@@ -125,15 +192,8 @@
     border-bottom: 0;
   }
 
-  .ebdp-category-row,
-  .ebdp-category-row:first-child {
-    padding: 12px;
-    gap: 12px;
-  }
-
-  .ebdp-category-thumb,
-  .ebdp-category-row:first-child .ebdp-category-thumb {
-    width: 56px;
-    height: 56px;
+  .ebdp-category-tile {
+    padding: 16px;
+    min-height: 200px;
   }
 }

@@ -103,7 +103,7 @@ public class DataInitializer {
             RepairCategory catElectrical = ensureCategory(categoryRepo,
                     "Electrical Repair",
                     "Home wiring, circuit breakers, lighting and socket installations.",
-                    "bi-lightning-charge", "/images/cat-electrical.svg");
+                    "bi-lightning-charge", "/images/cat-electrical.jpg");
             RepairCategory catPlumbing = ensureCategory(categoryRepo,
                     "Plumbing Repair",
                     "Pipe leaks, water heaters, bathroom fixtures and drainage repair.",
@@ -115,11 +115,11 @@ public class DataInitializer {
             ensureCategory(categoryRepo,
                     "Furniture Repair",
                     "Woodwork restoration, hinges, upholstery and structural repairs.",
-                    "bi-hammer", "/images/cat-furniture.svg");
+                    "bi-hammer", "/images/cat-furniture.jpg");
             ensureCategory(categoryRepo,
                     "Other Repair Services",
                     "General technical maintenance and specialized local repair needs.",
-                    "bi-wrench-adjustable", "/images/cat-other.svg");
+                    "bi-wrench-adjustable", "/images/cat-other.jpg");
 
             // Optional env-configured bootstrap admin for production environments without demo data.
             if (bootstrapAdminEmail != null && !bootstrapAdminEmail.isBlank()
@@ -343,6 +343,15 @@ public class DataInitializer {
                                           String iconClass,
                                           String imageUrl) {
         return categoryRepo.findByCategoryNameIgnoreCase(name)
+                .map(existing -> {
+                    String currentUrl = existing.getImageUrl();
+                    if (currentUrl == null || currentUrl.isBlank()
+                            || (currentUrl.endsWith(".svg") && !currentUrl.equalsIgnoreCase(imageUrl))) {
+                        existing.setImageUrl(imageUrl);
+                        return categoryRepo.save(existing);
+                    }
+                    return existing;
+                })
                 .orElseGet(() -> categoryRepo.save(new RepairCategory(name, description, iconClass, imageUrl)));
     }
 }

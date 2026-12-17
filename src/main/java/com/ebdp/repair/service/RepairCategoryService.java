@@ -102,7 +102,7 @@ public class RepairCategoryService {
                 name.trim(),
                 description != null ? description.trim() : "",
                 (iconClass != null && !iconClass.isBlank()) ? iconClass.trim() : "bi-tools",
-                "/images/cat-other.svg"
+                "/images/cat-other.jpg"
         );
         return categoryRepository.save(category);
     }

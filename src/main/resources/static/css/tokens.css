@@ -1,13 +1,16 @@
 /* EBDP Smart Repair — Centralized Design Tokens (WCAG AA Verified) */
 :root {
   /* Brand & Accent */
-  --brand: #2563eb;
-  --brand-hover: #1d4ed8;
+  --brand: #1769e8;
+  --brand-hover: #1256c2;
   --on-brand: #ffffff;
-  --brand-navy: #172b4d;
-  --brand-navy-hover: #1f3966;
+  --brand-navy: #102b50;
+  --brand-navy-hover: #173c6e;
   --on-brand-navy: #ffffff;
   --on-navy-muted: #cbd5e1;
+  --accent-cyan: #12bceb;
+  --hero-scrim-desktop: rgba(11, 23, 42, 0.72);
+  --hero-scrim: rgba(11, 23, 42, 0.78);
   --ring: var(--brand);
 
   /* Pure Neutral Base Surfaces (R=G=B) */
@@ -77,18 +80,18 @@
 
 /* EBDP Marketing Ink Ramp (Phase 3 palette, WCAG-verified) */
 [data-ramp="ink"] {
-  --bg: #f5f7fa;
+  --bg: #f2f6fc;
   --surface: #ffffff;
-  --surface-1: #eef2f6;
-  --surface-2: #e7ebf1;
-  --surface-3: #e3e7ed;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-control: #64748b;
-  --text-1: #172033;
-  --text-2: #475569;
-  --text-3: #525e70;
-  --selected: #e7ebf1;
+  --surface-1: #edf1f8;
+  --surface-2: #e6ecf4;
+  --surface-3: #e1e6ef;
+  --border-subtle: #d6e0ec;
+  --border-strong: #bfcce0;
+  --border-control: #62748b;
+  --text-1: #121e33;
+  --text-2: #52647c;
+  --text-3: #495a72;
+  --selected: #e6ecf4;
   --success: #116947;
   --warning: #9a4a00;
   --danger: #b91c1c;

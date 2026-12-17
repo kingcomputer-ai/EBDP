@@ -6,40 +6,37 @@
 <div th:replace="~{fragments/layout :: alerts}"></div>
 
 <main>
-    <!-- Hero: Asymmetric Split -->
+    <!-- Hero: Full-Bleed Workshop Backdrop with Readable Left Navy Scrim -->
     <section class="ebdp-home-hero">
-        <div class="container">
-            <div class="ebdp-hero-grid">
-                <div>
-                    <h1 class="ebdp-hero-title" th:text="#{home.heroTitle}">Find Trusted Repair Technicians in Debre Berhan</h1>
-                    <p class="ebdp-hero-subtitle" th:text="#{home.heroSubtitle}">
-                        Connect with verified local technicians for home and workshop repairs.
-                    </p>
+        <img th:src="@{/images/ebdp-hero.webp}"
+             alt="EBDP Smart Repair technician servicing electronic hardware in Debre Berhan"
+             class="ebdp-hero-bg"
+             fetchpriority="high">
+        <div class="ebdp-hero-scrim" aria-hidden="true"></div>
 
-                    <form th:action="@{/technicians}" method="get" class="ebdp-hero-search" role="search">
-                        <label for="heroKeywordInput" class="visually-hidden" th:text="#{home.searchPlaceholder}">Search technician, workshop, or kebele</label>
-                        <input type="search" id="heroKeywordInput" name="keyword"
-                               th:placeholder="#{home.searchPlaceholder}" placeholder="Search technician, workshop, or kebele...">
-                        <button type="submit" class="btn btn-ebdp">
-                            <i class="bi bi-search" aria-hidden="true"></i>
-                            <span th:text="#{common.search}">Search</span>
-                        </button>
-                    </form>
+        <div class="container ebdp-hero-inner">
+            <div class="ebdp-hero-content">
+                <h1 class="ebdp-hero-title" th:text="#{home.heroTitle}">Find Trusted Repair Technicians in Debre Berhan</h1>
+                <p class="ebdp-hero-subtitle" th:text="#{home.heroSubtitle}">
+                    Connect with verified local technicians for home and workshop repairs.
+                </p>
 
-                    <div class="ebdp-hero-actions">
-                        <a href="#categories" class="btn btn-ebdp" th:text="#{home.browseServices}">Browse Services</a>
-                        <a th:href="@{/technicians}" class="ebdp-text-link">
-                            <span th:text="#{home.findTechnician}">Find a Technician</span>
-                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
+                <form th:action="@{/technicians}" method="get" class="ebdp-hero-search" role="search">
+                    <label for="heroKeywordInput" class="visually-hidden" th:text="#{home.searchPlaceholder}">Search technicians or kebele...</label>
+                    <input type="search" id="heroKeywordInput" name="keyword"
+                           th:placeholder="#{home.searchPlaceholder}" placeholder="Search technicians or kebele...">
+                    <button type="submit" class="btn btn-ebdp-navy">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <span th:text="#{common.search}">Search</span>
+                    </button>
+                </form>
 
-                <div class="ebdp-hero-media">
-                    <img th:src="@{/images/hero-repair.jpg}"
-                         alt="Verified repair technician inspecting electronic hardware at a Debre Berhan workshop"
-                         class="ebdp-hero-img"
-                         fetchpriority="high">
+                <div class="ebdp-hero-actions">
+                    <a href="#categories" class="btn btn-ebdp" th:text="#{home.browseServices}">Browse Services</a>
+                    <a th:href="@{/technicians}" class="ebdp-hero-link">
+                        <span th:text="#{home.findTechnician}">Find a Technician</span>
+                        <i class="bi bi-arrow-right ebdp-hero-link-icon" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
         </div>
@@ -69,71 +66,160 @@
                 <a th:each="cat : ${categories}"
                    th:href="@{/technicians(categoryId=${cat.id})}"
                    th:attr="data-category-text=${cat.categoryName + ' ' + cat.description}"
-                   class="ebdp-category-row home-category-item">
-                    <img th:src="@{${cat.imageUrl}}" th:alt="${cat.categoryName}" class="ebdp-category-thumb">
-                    <div class="ebdp-category-meta">
+                   class="ebdp-category-tile home-category-item">
+                    <img th:src="@{${cat.imageUrl}}"
+                         th:alt="${cat.categoryName}"
+                         class="ebdp-category-bg"
+                         loading="lazy">
+                    <span class="ebdp-category-scrim" aria-hidden="true"></span>
+                    <div class="ebdp-category-content">
                         <h3 class="ebdp-category-name">
-                            <i class="bi" th:classappend="${cat.iconClass}" aria-hidden="true"></i>
+                            <i class="bi ebdp-category-icon" th:classappend="${cat.iconClass}" aria-hidden="true"></i>
                             <span th:text="${cat.categoryName}">Category</span>
                         </h3>
                         <p class="ebdp-category-desc" th:text="${cat.description}">Description</p>
+                        <div class="ebdp-category-foot">
+                            <span class="ebdp-category-count">
+                                <i class="bi bi-people" aria-hidden="true"></i>
+                                <span th:text="(${sidebarCategoryCounts[cat.id] ?: 0}) + ' techs'">0 techs</span>
+                            </span>
+                            <span class="ebdp-category-arrow" aria-hidden="true">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </div>
                     </div>
-                    <span class="ebdp-category-count"
-                          th:text="(${sidebarCategoryCounts[cat.id] ?: 0}) + ' techs'">0 techs</span>
                 </a>
+            </div>
+
+            <div class="ebdp-category-footer-action" th:unless="${#lists.isEmpty(categories)}">
+                <button type="button" data-open-category-sidebar class="btn btn-ebdp-navy">
+                    <span th:text="#{home.allRepairCategories}">All Repair Categories</span>
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- Section 2: How It Works & Why Choose EBDP (Split Editorial Layout) -->
+    <!-- Section 2: How It Works (Full-Width Visual Process Timeline) -->
     <section id="how-it-works" class="ebdp-section ebdp-section-surface">
         <div class="container">
-            <div class="ebdp-split-layout">
+            <div class="ebdp-section-header">
                 <div>
                     <h2 class="ebdp-section-title" th:text="#{home.howItWorks}">How It Works</h2>
                     <p class="ebdp-section-desc" th:text="#{home.serviceModes}">Home Service &amp; Workshop Service</p>
-
-                    <ol class="ebdp-step-list">
-                        <li class="ebdp-step-item">
-                            <span class="ebdp-step-num">01</span>
-                            <div>
-                                <h3 class="ebdp-step-title" th:text="#{home.step1}">1. Find a Repair Service</h3>
-                                <p class="ebdp-step-desc" th:text="#{home.step1Desc}">Browse the 9 repair categories to match your exact device or home issue.</p>
-                            </div>
-                        </li>
-                        <li class="ebdp-step-item">
-                            <span class="ebdp-step-num">02</span>
-                            <div>
-                                <h3 class="ebdp-step-title" th:text="#{home.step2}">2. Choose a Verified Technician</h3>
-                                <p class="ebdp-step-desc" th:text="#{home.step2Desc}">Compare verified Debre Berhan technicians, ratings, and workshops.</p>
-                            </div>
-                        </li>
-                        <li class="ebdp-step-item">
-                            <span class="ebdp-step-num">03</span>
-                            <div>
-                                <h3 class="ebdp-step-title" th:text="#{home.step3}">3. Submit Your Repair Request</h3>
-                                <p class="ebdp-step-desc" th:text="#{home.step3Desc}">Pick Home Service or Workshop Service and choose your preferred date.</p>
-                            </div>
-                        </li>
-                        <li class="ebdp-step-item">
-                            <span class="ebdp-step-num">04</span>
-                            <div>
-                                <h3 class="ebdp-step-title" th:text="#{home.step4Confirm}">4. Confirm the Estimate and Track Progress</h3>
-                                <p class="ebdp-step-desc" th:text="#{home.step4Desc}">Review the ETB cost estimate, confirm, track progress, and leave a review.</p>
-                            </div>
-                        </li>
-                    </ol>
                 </div>
+                <a th:href="@{/register}" class="ebdp-text-link">
+                    <span th:text="#{nav.register}">Register</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
 
-                <div class="ebdp-assurance-panel">
+            <ol class="ebdp-process-list">
+                <li class="ebdp-process-row">
+                    <div class="ebdp-process-track" aria-hidden="true">
+                        <span class="ebdp-process-num">01</span>
+                    </div>
+                    <div class="ebdp-process-card">
+                        <div class="ebdp-process-icon" aria-hidden="true">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <div class="ebdp-process-copy">
+                            <h3 class="ebdp-step-title" th:text="#{home.step1}">1. Find a Repair Service</h3>
+                            <p class="ebdp-step-desc" th:text="#{home.step1Desc}">Browse the 9 repair categories to match your exact device or home issue.</p>
+                        </div>
+                        <div class="ebdp-process-media">
+                            <img th:src="@{/images/cat-computer.jpg}"
+                                 alt="Browsing electronics and laptop repair categories on EBDP"
+                                 class="ebdp-process-img"
+                                 loading="lazy">
+                        </div>
+                    </div>
+                </li>
+
+                <li class="ebdp-process-row">
+                    <div class="ebdp-process-track" aria-hidden="true">
+                        <span class="ebdp-process-num">02</span>
+                    </div>
+                    <div class="ebdp-process-card">
+                        <div class="ebdp-process-icon" aria-hidden="true">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="ebdp-process-copy">
+                            <h3 class="ebdp-step-title" th:text="#{home.step2}">2. Choose a Verified Technician</h3>
+                            <p class="ebdp-step-desc" th:text="#{home.step2Desc}">Compare verified Debre Berhan technicians, ratings, and workshops.</p>
+                        </div>
+                        <div class="ebdp-process-media">
+                            <img th:src="@{/images/ebdp-hero.webp}"
+                                 alt="Verified EBDP technician inspecting repair hardware"
+                                 class="ebdp-process-img"
+                                 loading="lazy">
+                        </div>
+                    </div>
+                </li>
+
+                <li class="ebdp-process-row">
+                    <div class="ebdp-process-track" aria-hidden="true">
+                        <span class="ebdp-process-num">03</span>
+                    </div>
+                    <div class="ebdp-process-card">
+                        <div class="ebdp-process-icon" aria-hidden="true">
+                            <i class="bi bi-calendar2-check"></i>
+                        </div>
+                        <div class="ebdp-process-copy">
+                            <h3 class="ebdp-step-title" th:text="#{home.step3}">3. Submit Your Repair Request</h3>
+                            <p class="ebdp-step-desc" th:text="#{home.step3Desc}">Pick Home Service or Workshop Service and choose your preferred date.</p>
+                        </div>
+                        <div class="ebdp-process-media">
+                            <img th:src="@{/images/cat-phone.jpg}"
+                                 alt="Submitting a repair request on mobile or desktop"
+                                 class="ebdp-process-img"
+                                 loading="lazy">
+                        </div>
+                    </div>
+                </li>
+
+                <li class="ebdp-process-row">
+                    <div class="ebdp-process-track" aria-hidden="true">
+                        <span class="ebdp-process-num">04</span>
+                    </div>
+                    <div class="ebdp-process-card">
+                        <div class="ebdp-process-icon" aria-hidden="true">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <div class="ebdp-process-copy">
+                            <h3 class="ebdp-step-title" th:text="#{home.step4Confirm}">4. Confirm the Estimate and Track Progress</h3>
+                            <p class="ebdp-step-desc" th:text="#{home.step4Desc}">Review the ETB cost estimate, confirm, track progress, and leave a review.</p>
+                        </div>
+                        <div class="ebdp-process-media">
+                            <img th:src="@{/images/service-modes.jpg}"
+                                 alt="Confirming ETB cost estimates and tracking repair progress"
+                                 class="ebdp-process-img"
+                                 loading="lazy">
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Section 3: Why Choose EBDP? (Split Editorial Band Below How It Works) -->
+    <section id="why-choose" class="ebdp-section">
+        <div class="container">
+            <div class="ebdp-split-layout">
+                <div class="ebdp-modes-frame">
                     <img th:src="@{/images/service-modes.jpg}"
                          alt="Repair tools prepared for Debre Berhan home visits and workshop drop-offs"
-                         class="ebdp-modes-img">
-                    <h2 class="ebdp-section-title" th:text="#{home.whyChoose}">Why Choose EBDP?</h2>
-                    <p class="ebdp-section-desc">
+                         class="ebdp-modes-img"
+                         loading="lazy">
+                    <div class="ebdp-modes-caption">
                         <span th:text="#{customer.homeService}">Home Service</span> &bull;
                         <span th:text="#{customer.workshopService}">Workshop Service</span>
-                    </p>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="ebdp-section-title" th:text="#{home.whyChoose}">Why Choose EBDP?</h2>
+                    <p class="ebdp-section-desc">Debre Berhan Smart Repair — transparent workflow built for local accountability.</p>
 
                     <ul class="ebdp-guarantee-list">
                         <li class="ebdp-guarantee-item">
@@ -163,8 +249,8 @@
         </div>
     </section>
 
-    <!-- Section 3: Live Platform Statistics, Verified Technicians & Customer Reviews -->
-    <section class="ebdp-section">
+    <!-- Section 4: Live Platform Statistics, Verified Technicians & Customer Reviews -->
+    <section class="ebdp-section ebdp-section-surface">
         <div class="container">
             <div class="ebdp-section-header">
                 <div>

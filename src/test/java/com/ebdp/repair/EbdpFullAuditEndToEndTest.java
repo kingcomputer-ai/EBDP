@@ -307,7 +307,7 @@ class EbdpFullAuditEndToEndTest {
         RepairCategory createdCat = categoryService.createCategory(
                 "Solar & Inverter Repair", "Solar panels and backup inverters", "bi-sun");
         categoryService.updateCategory(createdCat.getId(), "Solar & UPS Repair",
-                "Updated description", "bi-sun-fill", "/images/cat-electrical.svg");
+                "Updated description", "bi-sun-fill", "/images/cat-electrical.jpg");
         assertEquals("Solar & UPS Repair", categoryService.getById(createdCat.getId()).getCategoryName());
         categoryService.toggleActive(createdCat.getId());
         assertFalse(categoryService.getById(createdCat.getId()).isActive());
