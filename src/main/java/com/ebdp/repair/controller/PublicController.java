@@ -218,6 +218,56 @@ public class PublicController {
         };
     }
 
+    /**
+     * Public homepage data for a future standalone frontend.
+     * Keeps the existing Thymeleaf homepage unchanged.
+     */
+    @GetMapping("/api/public/home")
+    @ResponseBody
+    public Map<String, Object> apiHome() {
+        var categories = categoryService.getActiveCategories();
+        List<Technician> featured = discoveryService.searchVerifiedTechnicians(null, null, null, "rating")
+                .stream().limit(6).toList();
+
+        List<Map<String, Object>> technicianItems = featured.stream()
+                .map(t -> {
+                    Map<String, Object> item = new LinkedHashMap<>();
+                    item.put("id", t.getId());
+                    item.put("fullName", t.getUser().getFullName());
+                    item.put("workshopName", t.getWorkshopName() != null ? t.getWorkshopName() : "");
+                    item.put("serviceArea", t.getServiceArea() != null ? t.getServiceArea() : "");
+                    item.put("experienceYears", t.getExperienceYears());
+                    item.put("rating", discoveryService.getAverageRating(t.getId()));
+                    item.put("completedJobs", discoveryService.getCompletedJobsCount(t.getId()));
+                    return item;
+                })
+                .toList();
+
+        Map<String, Object> stats = new LinkedHashMap<>();
+        stats.put("customers", customerRepository.count());
+        stats.put("verifiedTechnicians", technicianRepository
+                .countByVerificationStatusAndAvailableTrueAndUserAccountStatus(
+                        VerificationStatus.VERIFIED, com.ebdp.repair.entity.enums.AccountStatus.ACTIVE));
+        stats.put("completedRepairs", requestRepository.countByStatus(RepairStatus.COMPLETED));
+        stats.put("categories", categories.size());
+
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("stats", stats);
+        response.put("technicians", technicianItems);
+        response.put("categories", categories.stream()
+                .map(category -> {
+                    Map<String, Object> item = new LinkedHashMap<>();
+                    item.put("id", category.getId());
+                    item.put("name", category.getCategoryName());
+                    item.put("description", category.getDescription());
+                    item.put("iconClass", category.getIconClass());
+                    item.put("imageUrl", category.getImageUrl());
+                    return item;
+                })
+                .toList());
+        return response;
+    }
+
     @GetMapping("/api/public/technicians")
     @ResponseBody
     public List<Map<String, Object>> apiSearchTechnicians(
