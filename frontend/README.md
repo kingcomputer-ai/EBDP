@@ -36,7 +36,7 @@ Do not deploy with the local fallback. A real Render backend URL and matching ba
 - Homepage statistics, categories, and featured technician data come from `GET /api/public/home`.
 - The category drawer has open/close, backdrop, Escape, and focus-return behavior.
 - Homepage imagery is currently requested from the Spring backend; image files have not yet been moved to Vercel's static assets.
-- The React frontend includes the homepage and an `/about` route using the preserved design classes. Category counts, customer reviews, sponsored campaigns, partner ads, and About page statistics are connected; full visual and translation parity still require verification.
+- The React frontend includes the homepage, `/about`, and `/technicians` routes using the preserved design classes. The directory uses the public API for verified technicians and supports keyword, category, minimum-rating, and sort filters in English and Amharic. The public technician profile still routes to Spring; full visual and translation parity remain to be verified.
 - Search, technician profiles, contact form submission, registration, login, and booking still route to the Spring backend. This deliberately retains the existing Spring Security session and CSRF behavior.
 - CI passed on app commit `425aaf383ece4d29fec16a38f18c4888bfa9d4fb`: backend packaging, Vite production build, Playwright homepage/About browser and responsive smoke tests, and Maven tests.
 
