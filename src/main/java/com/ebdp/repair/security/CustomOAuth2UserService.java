@@ -53,6 +53,7 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         String providerUserId = String.valueOf(attributes.get("sub"));
         String email = attributes.get("email") != null ? String.valueOf(attributes.get("email")).trim().toLowerCase() : null;
         String fullName = attributes.get("name") != null ? String.valueOf(attributes.get("name")).trim() : "Google User";
+        String picture = attributes.get("picture") != null ? String.valueOf(attributes.get("picture")).trim() : null;
         Boolean emailVerifiedAttr = attributes.get("email_verified") instanceof Boolean b ? b : Boolean.FALSE;
 
         if (email == null || email.isBlank() || !Boolean.TRUE.equals(emailVerifiedAttr)) {
@@ -87,6 +88,10 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
                         "Privileged ADMIN / PLATFORM_OWNER accounts must sign in with password authentication.");
             }
             existingUser.setEmailVerified(true);
+            if ((existingUser.getProfileImageUrl() == null || existingUser.getProfileImageUrl().isBlank())
+                    && picture != null && picture.startsWith("https://")) {
+                existingUser.setProfileImageUrl(picture);
+            }
             userRepository.save(existingUser);
             linkOAuth(existingUser, provider, providerUserId, email);
             return new CustomUserDetails(existingUser, attributes, false);
@@ -102,6 +107,9 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         newUser.setPhone("Not provided");
         newUser.setPasswordHash(null); // Google-only user
         newUser.setEmailVerified(true);
+        if (picture != null && picture.startsWith("https://")) {
+            newUser.setProfileImageUrl(picture);
+        }
         newUser.setAccountStatus(AccountStatus.ACTIVE);
         User savedUser = userRepository.save(newUser);
 

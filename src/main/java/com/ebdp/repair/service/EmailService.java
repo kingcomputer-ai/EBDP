@@ -22,7 +22,7 @@ public class EmailService {
     @Value("${spring.mail.host:}")
     private String mailHost;
 
-    @Value("${spring.mail.username:noreply@ebdp.et}")
+    @Value("${app.mail.from:noreply@ebdp.et}")
     private String fromAddress;
 
     public EmailService(ObjectProvider<JavaMailSender> mailSenderProvider) {

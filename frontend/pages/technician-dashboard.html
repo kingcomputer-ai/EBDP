@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Dashboard | EBDP Smart Repair</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div id="ebdpHeader"></div>
+
+<main class="container dashboard-shell">
+    <aside class="sidebar-dark">
+        <div class="sidebar-profile">
+            <div class="sidebar-avatar">T</div>
+            <div>
+                <div style="font-weight:700;font-size:0.95rem;">Technician</div>
+                <small style="color:rgba(255,255,255,0.6);">Workspace</small>
+            </div>
+        </div>
+        <a class="sidebar-link active" data-tab="overview">Overview</a>
+        <a class="sidebar-link" data-tab="requests">Incoming Requests</a>
+        <a class="sidebar-link" data-tab="estimates">Cost Estimates</a>
+        <a class="sidebar-link" data-tab="appointments">Appointments</a>
+        <a class="sidebar-link" data-tab="completed">Completed &amp; Earnings</a>
+        <a class="sidebar-link" data-tab="profile">Specialties &amp; Workshop</a>
+    </aside>
+
+    <section>
+        <div id="tab-overview" class="tab-panel">
+            <h1 class="section-title">Technician Workspace</h1>
+            <div class="accent-bar" style="margin-bottom:1.25rem;"></div>
+            <div class="grid-4" style="margin-bottom:1.5rem;">
+                <div class="card card-body"><small style="color:var(--muted);">Assigned</small><h2 style="margin:0.2rem 0 0;">—</h2></div>
+                <div class="card card-body"><small style="color:var(--muted);" data-i18n="lbl_in_progress">In Progress</small><h2 style="margin:0.2rem 0 0;">—</h2></div>
+                <div class="card card-body"><small style="color:var(--muted);" data-i18n="lbl_completed">Completed</small><h2 style="margin:0.2rem 0 0;">—</h2></div>
+                <div class="card card-body"><small style="color:var(--muted);">Earnings (ETB)</small><h2 style="margin:0.2rem 0 0;">—</h2></div>
+            </div>
+            <div class="card card-body" style="text-align:center;">
+                <img src="../assets/images/workshop.svg" alt="Technician workshop overview" style="width:180px;margin:0 auto 0.75rem;border-radius:12px;">
+                <p style="margin:0;color:var(--muted);">Technician requests, estimates, and earnings connect to <code>/api/technician/**</code> in Stage 7.</p>
+            </div>
+        </div>
+        <div id="tab-requests" class="tab-panel" style="display:none;"><div class="card card-body"><h2>Incoming Repair Requests</h2><p style="color:var(--muted);">Accept or reject assigned requests.</p></div></div>
+        <div id="tab-estimates" class="tab-panel" style="display:none;"><div class="card card-body"><h2>Send Cost Estimates</h2><p style="color:var(--muted);">Labor + Parts calculation in ETB.</p></div></div>
+        <div id="tab-appointments" class="tab-panel" style="display:none;"><div class="card card-body"><h2>Appointments</h2><p style="color:var(--muted);">Manage scheduled service times.</p></div></div>
+        <div id="tab-completed" class="tab-panel" style="display:none;"><div class="card card-body"><h2>Completed Repairs &amp; Earnings</h2><p style="color:var(--muted);">View completed jobs and net earnings.</p></div></div>
+        <div id="tab-profile" class="tab-panel" style="display:none;"><div class="card card-body"><h2>Specialties, Workshop &amp; Availability</h2><p style="color:var(--muted);">Update workshop address and repair specialties.</p></div></div>
+    </section>
+</main>
+
+<div id="ebdpFooter"></div>
+
+<script src="../js/translations.js"></script>
+<script src="../js/language.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/main.js"></script>
+<script>
+document.querySelectorAll(".sidebar-link[data-tab]").forEach(link => {
+    link.addEventListener("click", () => {
+        document.querySelectorAll(".sidebar-link[data-tab]").forEach(l => l.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.style.display = "none");
+        link.classList.add("active");
+        const target = document.getElementById("tab-" + link.getAttribute("data-tab"));
+        if (target) target.style.display = "block";
+    });
+});
+</script>
+</body>
+</html>

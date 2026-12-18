@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Technicians | EBDP Smart Repair</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div id="ebdpHeader"></div>
+
+<main class="container" style="padding:2.5rem 1.25rem;">
+    <div class="section-header">
+        <div>
+            <h1 class="section-title" data-i18n="nav_technicians">Find Technicians</h1>
+            <div class="accent-bar"></div>
+        </div>
+    </div>
+
+    <div class="card card-body" style="margin-bottom:1.5rem;">
+        <div class="grid-4" style="align-items:end;">
+            <div class="form-group" style="margin:0;">
+                <label for="searchKeyword" data-i18n="search_btn">Search</label>
+                <input type="text" id="searchKeyword" class="form-control" data-i18n-placeholder="search_placeholder" placeholder="Search technician, workshop, or kebele...">
+            </div>
+            <div class="form-group" style="margin:0;">
+                <label for="searchCategory" data-i18n="sec_categories">Category</label>
+                <select id="searchCategory" class="form-control">
+                    <option value="" data-i18n="search_all_cats">All Repair Categories</option>
+                    <option value="1" data-i18n="cat_computer">Computer and Laptop Repair</option>
+                    <option value="2" data-i18n="cat_phone">Mobile Phone Repair</option>
+                    <option value="3" data-i18n="cat_tv">Television and Electronics Repair</option>
+                    <option value="4" data-i18n="cat_appliance">Refrigerator and Washing Machine Repair</option>
+                    <option value="5" data-i18n="cat_electrical">Electrical Repair</option>
+                    <option value="6" data-i18n="cat_plumbing">Plumbing Repair</option>
+                    <option value="7" data-i18n="cat_vehicle">Vehicle and Motorcycle Repair</option>
+                    <option value="8" data-i18n="cat_furniture">Furniture Repair</option>
+                    <option value="9" data-i18n="cat_other">Other Repair Services</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+                <label for="searchMinRating">Min Rating</label>
+                <select id="searchMinRating" class="form-control">
+                    <option value="">Any</option>
+                    <option value="4">4+ Stars</option>
+                    <option value="3">3+ Stars</option>
+                </select>
+            </div>
+            <div>
+                <button type="button" id="runTechSearchBtn" class="btn btn-primary" style="width:100%;" data-i18n="search_btn">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="techResultsGrid" class="grid-3">
+        <div class="card card-body" style="grid-column:1 / -1;text-align:center;">
+            <img src="../assets/images/empty-state.svg" alt="Technician directory" style="width:180px;margin:0 auto 1rem;">
+            <p style="color:var(--muted);margin:0;">Loading verified technicians from the EBDP API...</p>
+        </div>
+    </div>
+</main>
+
+<div id="ebdpFooter"></div>
+
+<script src="../js/translations.js"></script>
+<script src="../js/language.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const grid = document.getElementById("techResultsGrid");
+    const kw = document.getElementById("searchKeyword");
+    const cat = document.getElementById("searchCategory");
+    const minRating = document.getElementById("searchMinRating");
+    const btn = document.getElementById("runTechSearchBtn");
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("categoryId")) cat.value = params.get("categoryId");
+    if (params.get("keyword")) kw.value = params.get("keyword");
+
+    async function loadTechnicians() {
+        try {
+            const items = await window.EbdpApi.searchTechnicians({
+                categoryId: cat.value,
+                keyword: kw.value.trim(),
+                minRating: minRating.value
+            });
+            if (!items || !items.length) {
+                grid.innerHTML = `<div class="card card-body" style="grid-column:1/-1;text-align:center;">
+                    <img src="../assets/images/empty-state.svg" alt="No technicians found" style="width:160px;margin:0 auto 0.75rem;">
+                    <p style="margin:0;color:var(--muted);">No verified technicians match your filter.</p>
+                </div>`;
+                return;
+            }
+            grid.innerHTML = items.map(t => `
+                <div class="card card-body card-hover">
+                    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+                        <img src="../assets/images/tech-placeholder.svg" alt="${t.fullName}" style="width:48px;height:48px;border-radius:50%;">
+                        <div>
+                            <h3 style="margin:0;font-size:1.05rem;color:var(--navy);">${t.fullName}</h3>
+                            <small style="color:var(--muted);">${t.workshopName || "Mobile Service"}</small>
+                        </div>
+                        <span class="badge badge-success" style="margin-left:auto;">Verified</span>
+                    </div>
+                    <p style="font-size:0.86rem;color:var(--muted);margin:0 0 0.75rem;">${t.serviceArea || "Debre Berhan"}</p>
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:0.75rem;">
+                        <span style="font-weight:600;color:var(--primary-dark);">★ ${t.rating > 0 ? t.rating : "New"}</span>
+                        <a href="technician-profile.html?id=${t.id}" class="btn btn-primary btn-sm">View Profile</a>
+                    </div>
+                </div>
+            `).join("");
+        } catch (err) {
+            grid.innerHTML = `<div class="card card-body" style="grid-column:1/-1;text-align:center;">
+                <img src="../assets/images/empty-state.svg" alt="Backend connection pending" style="width:160px;margin:0 auto 0.75rem;">
+                <p style="margin:0;color:var(--muted);">Connect the Spring Boot REST API at <code>${window.EBDP_API_BASE}</code> to load live verified technicians.</p>
+            </div>`;
+        }
+    }
+
+    btn.addEventListener("click", loadTechnicians);
+    cat.addEventListener("change", loadTechnicians);
+    minRating.addEventListener("change", loadTechnicians);
+    loadTechnicians();
+});
+</script>
+</body>
+</html>

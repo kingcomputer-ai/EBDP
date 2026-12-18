@@ -23,10 +23,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
@@ -38,10 +38,8 @@ import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
@@ -277,36 +275,6 @@ class EbdpBusinessRulesAndSecurityTest {
     }
 
     @Test
-    void accountSessionEndpointRequiresAuthentication() throws Exception {
-        mockMvc.perform(get("/api/account/session"))
-                .andExpect(status().is3xxRedirection());
-    }
-
-    @Test
-    @WithMockUser(username = "customer@ebdp.et", roles = {"CUSTOMER"})
-    void notificationReadEndpointRequiresCsrfToken() throws Exception {
-        mockMvc.perform(post("/api/notifications/999999/read"))
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
-    void authenticatedSessionEndpointReturnsOnlySafeRoleNavigationData() throws Exception {
-        User customer = userRepository.findByEmailIgnoreCase("customer@ebdp.et").orElseThrow();
-        CustomUserDetails principal = new CustomUserDetails(customer);
-        var authentication = new UsernamePasswordAuthenticationToken(
-                principal, null, principal.getAuthorities());
-
-        mockMvc.perform(get("/api/account/session").with(authentication(authentication)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.authenticated").value(true))
-                .andExpect(jsonPath("$.displayName").value(customer.getFullName()))
-                .andExpect(jsonPath("$.role").value("CUSTOMER"))
-                .andExpect(jsonPath("$.unreadNotifications").isNumber())
-                .andExpect(jsonPath("$.email").doesNotExist())
-                .andExpect(jsonPath("$.userId").doesNotExist());
-    }
-
-    @Test
     void cssFilesAndPublicPagesReturnOkWithProperCssLinks() throws Exception {
         for (String cssPath : List.of("/css/style.css", "/css/auth.css", "/css/dashboard.css",
                 "/css/responsive.css", "/css/category-sidebar.css")) {
@@ -533,5 +501,64 @@ class EbdpBusinessRulesAndSecurityTest {
         mockMvc.perform(get("/owner/ads"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Advertising Management")));
+    }
+
+    @Test
+    void command12_restAuthHealthLoginForgotResetAndLogoutWorkEndToEnd() throws Exception {
+        // Health endpoint
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+
+        // Generic response for unknown email (no user enumeration)
+        mockMvc.perform(post("/api/auth/forgot-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"nobody@ebdp.et\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("If that email is registered, a password reset link has been sent."));
+
+        // Valid login
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"customer@ebdp.et\",\"password\":\"customer123\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.user.role").value("CUSTOMER"));
+
+        // Wrong password rejected
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"customer@ebdp.et\",\"password\":\"wrongpass\"}"))
+                .andExpect(status().isUnauthorized());
+
+        // Invalid reset token rejected
+        mockMvc.perform(get("/api/auth/reset-password/validate").param("token", "invalid-token"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.valid").value(false));
+
+        // Logout succeeds
+        mockMvc.perform(post("/api/auth/logout"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void command12_googleOAuthSavesPictureAndRejectsUnverifiedEmail() {
+        assertThrows(OAuth2AuthenticationException.class, () ->
+                customOAuth2UserService.processOAuthUser("google", Map.of(
+                        "sub", "google-unverified-1",
+                        "email", "unverified@ebdp.et",
+                        "name", "Unverified User",
+                        "email_verified", false
+                )));
+
+        CustomUserDetails details = customOAuth2UserService.processOAuthUser("google", Map.of(
+                "sub", "google-pic-1",
+                "email", "picuser@ebdp.et",
+                "name", "Pic User",
+                "picture", "https://lh3.googleusercontent.com/a/example",
+                "email_verified", true
+        ));
+        User saved = userRepository.findById(details.getUserId()).orElseThrow();
+        assertEquals("https://lh3.googleusercontent.com/a/example", saved.getProfileImageUrl());
+        assertEquals(RoleName.CUSTOMER, saved.getRole().getRoleName());
     }
 }

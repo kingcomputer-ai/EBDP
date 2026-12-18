@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Profile | EBDP Smart Repair</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div id="ebdpHeader"></div>
+
+<main class="container" style="padding:2.5rem 1.25rem;">
+    <a href="technicians.html" class="btn btn-outline btn-sm" style="margin-bottom:1rem;">← Back to Directory</a>
+    <div class="card card-body">
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <img src="../assets/images/tech-placeholder.svg" alt="Verified Technician Profile" style="width:72px;height:72px;border-radius:50%;">
+            <div>
+                <h1 style="margin:0;color:var(--navy);">Verified Technician Profile</h1>
+                <span class="badge badge-success" data-i18n="lbl_verified">Verified</span>
+            </div>
+            <a href="customer-dashboard.html" class="btn btn-primary" style="margin-left:auto;" data-i18n="btn_book_service">Book Service</a>
+        </div>
+        <p style="color:var(--muted);">Technician details, specialties, workshop location, and customer reviews load from the Spring Boot REST API.</p>
+    </div>
+</main>
+
+<div id="ebdpFooter"></div>
+
+<script src="../js/translations.js"></script>
+<script src="../js/language.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/animations.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

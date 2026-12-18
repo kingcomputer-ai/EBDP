@@ -1,20 +1,144 @@
-<!doctype html>
-<html lang="en" data-ramp="ink">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#102b50" />
-    <meta name="description" content="EBDP Smart Repair connects Debre Berhan residents with trusted local repair technicians." />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EBDP Smart Repair | Debre Berhan</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="ebdpHeader"></div>
+
+<main class="container">
+    <!-- Hero Section -->
+    <section class="hero animate-hero">
+        <div>
+            <span class="hero-badge" data-i18n="hero_badge">Debre Berhan, Ethiopia</span>
+            <h1 data-i18n="hero_title">Find Trusted Repair Technicians in Debre Birhan</h1>
+            <p data-i18n="hero_subtitle">Connect with qualified professionals for reliable home and workshop repair services.</p>
+
+            <form action="pages/technicians.html" method="get" class="hero-search">
+                <input type="text" name="keyword" data-i18n-placeholder="search_placeholder" placeholder="Search technician, workshop, or kebele...">
+                <select name="categoryId" aria-label="Repair Category">
+                    <option value="" data-i18n="search_all_cats">All Repair Categories</option>
+                    <option value="1" data-i18n="cat_computer">Computer and Laptop Repair</option>
+                    <option value="2" data-i18n="cat_phone">Mobile Phone Repair</option>
+                    <option value="3" data-i18n="cat_tv">Television and Electronics Repair</option>
+                    <option value="4" data-i18n="cat_appliance">Refrigerator and Washing Machine Repair</option>
+                    <option value="5" data-i18n="cat_electrical">Electrical Repair</option>
+                    <option value="6" data-i18n="cat_plumbing">Plumbing Repair</option>
+                    <option value="7" data-i18n="cat_vehicle">Vehicle and Motorcycle Repair</option>
+                    <option value="8" data-i18n="cat_furniture">Furniture Repair</option>
+                    <option value="9" data-i18n="cat_other">Other Repair Services</option>
+                </select>
+                <button type="submit" class="btn btn-primary pulse-btn" data-i18n="search_btn">Search</button>
+            </form>
+
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <a href="#categories" class="btn btn-light" data-i18n="btn_browse_services">Browse Services</a>
+                <a href="pages/technicians.html" class="btn btn-primary" data-i18n="btn_find_tech">Find a Technician</a>
+            </div>
+        </div>
+        <div class="hero-media float-element">
+            <img src="assets/images/hero-repair.jpg" alt="Verified Ethiopian technician repairing electronics in Debre Berhan">
+        </div>
+    </section>
+
+    <!-- Repair Categories (9 Categories with AI Images) -->
+    <section id="categories" class="section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title" data-i18n="sec_categories">Repair Service Categories</h2>
+                <div class="accent-bar"></div>
+            </div>
+            <a href="pages/categories.html" class="btn btn-outline btn-sm" data-i18n="btn_browse_services">Browse Services</a>
+        </div>
+        <div id="ebdpCategoriesGrid" class="grid-3"></div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title" data-i18n="sec_how_it_works">How It Works</h2>
+                <div class="accent-bar"></div>
+            </div>
+        </div>
+        <div class="grid-4">
+            <div class="card card-body reveal">
+                <h3 style="margin:0 0 0.4rem;color:var(--navy);font-size:1rem;" data-i18n="step1_title">1. Find a Repair Service</h3>
+                <p style="margin:0;font-size:0.88rem;color:var(--muted);" data-i18n="step1_desc">Browse 9 repair categories to match your device or home issue.</p>
+            </div>
+            <div class="card card-body reveal">
+                <h3 style="margin:0 0 0.4rem;color:var(--navy);font-size:1rem;" data-i18n="step2_title">2. Choose a Verified Technician</h3>
+                <p style="margin:0;font-size:0.88rem;color:var(--muted);" data-i18n="step2_desc">Compare verified Debre Berhan technicians, ratings, and workshops.</p>
+            </div>
+            <div class="card card-body reveal">
+                <h3 style="margin:0 0 0.4rem;color:var(--navy);font-size:1rem;" data-i18n="step3_title">3. Submit Your Repair Request</h3>
+                <p style="margin:0;font-size:0.88rem;color:var(--muted);" data-i18n="step3_desc">Select Home Service or Workshop Service and preferred date.</p>
+            </div>
+            <div class="card card-body reveal">
+                <h3 style="margin:0 0 0.4rem;color:var(--navy);font-size:1rem;" data-i18n="step4_title">4. Confirm Estimate &amp; Complete</h3>
+                <p style="margin:0;font-size:0.88rem;color:var(--muted);" data-i18n="step4_desc">Review the ETB cost estimate, confirm, track progress, and review.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Service & Workshop Service -->
+    <section class="section card card-body reveal">
+        <div class="grid-2" style="align-items:center;">
+            <div>
+                <img src="assets/images/service-modes.jpg" alt="Repair tools for Home Service and Workshop Service" style="border-radius:14px;">
+            </div>
+            <div>
+                <h2 class="section-title" data-i18n="sec_modes">Home Service &amp; Workshop Service</h2>
+                <div class="accent-bar" style="margin-bottom:1.25rem;"></div>
+                <div class="card card-body" style="margin-bottom:1rem;border-left:4px solid var(--primary);">
+                    <h3 style="margin:0 0 0.3rem;color:var(--navy);" data-i18n="mode_home">Home Service</h3>
+                    <p style="margin:0;font-size:0.9rem;color:var(--muted);" data-i18n="mode_home_desc">The verified technician visits your location in Debre Berhan.</p>
+                </div>
+                <div class="card card-body" style="border-left:4px solid var(--navy);">
+                    <h3 style="margin:0 0 0.3rem;color:var(--navy);" data-i18n="mode_workshop">Workshop Service</h3>
+                    <p style="margin:0;font-size:0.9rem;color:var(--muted);" data-i18n="mode_workshop_desc">Visit a verified technician's registered workshop directly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title" data-i18n="sec_why">Why Choose EBDP?</h2>
+                <div class="accent-bar"></div>
+            </div>
+        </div>
+        <div class="grid-3">
+            <div class="card card-body reveal">
+                <h3 style="margin:0 0 0.35rem;color:var(--navy);" data-i18n="why_1">Verified Technicians</h3>
+                <p style="margin:0;font-size:0.9rem;color:var(--muted);">Every technician is approved by an administrator before public booking.</p>
+            </div>
+            <div class="card card-body reveal">
+                <h3 style="margin:0 0 0.35rem;color:var(--navy);" data-i18n="why_2">Transparent ETB Estimates</h3>
+                <p style="margin:0;font-size:0.9rem;color:var(--muted);">Customers review and confirm cost estimates before repair work starts.</p>
+            </div>
+            <div class="card card-body reveal">
+                <h3 style="margin:0 0 0.35rem;color:var(--navy);" data-i18n="why_3">Live Progress Tracking</h3>
+                <p style="margin:0;font-size:0.9rem;color:var(--muted);">Follow every request from PENDING to COMPLETED with full history.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="ebdpFooter"></div>
+
+<script src="js/translations.js"></script>
+<script src="js/language.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+</body>
 </html>

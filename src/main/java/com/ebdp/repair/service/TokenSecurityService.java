@@ -38,6 +38,9 @@ public class TokenSecurityService {
     @Value("${app.base-url:http://localhost:8080}")
     private String baseUrl;
 
+    @Value("${app.frontend-url:}")
+    private String frontendUrl;
+
     @Value("${app.security.reset-token-minutes:30}")
     private long resetTokenMinutes;
 
@@ -123,26 +126,33 @@ public class TokenSecurityService {
         }
 
         User user = userOpt.get();
+        String resetTargetBase = (frontendUrl != null && !frontendUrl.isBlank())
+                ? frontendUrl.replaceAll("/+$", "") + "/pages/reset-password.html?token="
+                : baseUrl.replaceAll("/+$", "") + "/reset-password?token=";
+
         if (user.getPasswordHash() == null || user.getPasswordHash().isBlank()) {
             // Google-only user without a local password: explain recovery & optional local password setup
             String rawToken = createResetTokenEntity(user);
-            String setupLink = baseUrl + "/reset-password?token=" + rawToken;
+            String setupLink = resetTargetBase + rawToken;
             emailService.sendEmail(user.getEmail(),
-                    "EBDP Account Recovery (Google Sign-In Account)",
+                    "EBDP Smart Repair — Account Recovery (Google Sign-In)",
                     "Hello " + user.getFullName() + ",\n\n"
-                            + "Your account uses Google Sign-In and does not have a local password yet.\n"
-                            + "You can sign in directly with 'Continue with Google', or set a local password using this single-use link:\n"
-                            + setupLink + "\n\nThis link expires in " + resetTokenMinutes + " minutes.");
+                            + "Your EBDP Smart Repair account uses Google Sign-In and does not have a local password yet.\n"
+                            + "You can sign in directly using 'Continue with Google', or set a local password using this single-use link:\n"
+                            + setupLink + "\n\nThis link expires in " + resetTokenMinutes + " minutes.\n\n"
+                            + "SECURITY NOTICE: If you did not request this, please ignore this email.");
             return Optional.of(rawToken);
         }
 
         String rawToken = createResetTokenEntity(user);
-        String resetLink = baseUrl + "/reset-password?token=" + rawToken;
+        String resetLink = resetTargetBase + rawToken;
         emailService.sendEmail(user.getEmail(),
-                "EBDP Password Reset Request",
+                "EBDP Smart Repair — Password Reset Request",
                 "Hello " + user.getFullName() + ",\n\n"
-                        + "Click the single-use link below to reset your password:\n"
-                        + resetLink + "\n\nThis link expires in " + resetTokenMinutes + " minutes.");
+                        + "We received a request to reset your EBDP Smart Repair account password.\n"
+                        + "Click the secure single-use link below to set a new password:\n"
+                        + resetLink + "\n\nThis link expires in " + resetTokenMinutes + " minutes.\n\n"
+                        + "SECURITY NOTICE: If you did not request a password reset, you can safely ignore this email.");
         return Optional.of(rawToken);
     }
 
